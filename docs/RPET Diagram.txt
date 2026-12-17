@@ -1,0 +1,74 @@
+                    ┌──────────────────────────────┐
+                    │ Sparse Observations / Context │
+                    │  (x,y,t,u,v,p)               │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │ Patch + Position Embedding   │
+                    │ Feature Tokens + Coordinates │
+                    └──────────────┬───────────────┘
+                                   │
+                 ┌─────────────────┴─────────────────┐
+                 │                                   │
+                 ▼                                   ▼
+     ┌───────────────────────┐          ┌─────────────────────────┐
+     │ Known Physics Module  │          │ Residual Physics Module │
+     │ Approximate PDE       │          │ Learn Missing Physics   │
+     │ Navier–Stokes Terms   │          │ Δφ(x,y,t,u,v,p,∇u,∇v)   │
+     └───────────┬───────────┘          └───────────┬─────────────┘
+                 │                                   │
+                 ▼                                   ▼
+     ┌───────────────────────┐          ┌─────────────────────────┐
+     │ Physics Bias Γ_known  │          │ Residual Bias Γ_residual│
+     │ Heat/Diffusion Kernel │          │ Learned Attention Bias  │
+     └───────────┬───────────┘          └───────────┬─────────────┘
+                 │                                   │
+                 └─────────────────┬─────────────────┘
+                                   ▼
+                 ┌──────────────────────────────────┐
+                 │ Physics-Residual Attention       │
+                 │                                  │
+                 │ Attention =                     │
+                 │ softmax(QKᵀ/√d + Γ_known        │
+                 │                + βΓ_residual)V  │
+                 └─────────────────┬────────────────┘
+                                   │
+                                   ▼
+                 ┌──────────────────────────────────┐
+                 │ Transformer Encoder Blocks       │
+                 │ Physics-Guided Token Learning    │
+                 └─────────────────┬────────────────┘
+                                   │
+                                   ▼
+                 ┌──────────────────────────────────┐
+                 │ Cross Attention Decoder          │
+                 │ Query (x,y,t) ↔ Context Tokens   │
+                 └─────────────────┬────────────────┘
+                                   │
+                                   ▼
+                 ┌──────────────────────────────────┐
+                 │ FiLM-SIREN INR Decoder           │
+                 │ Continuous Field Reconstruction  │
+                 └─────────────────┬────────────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │ Predicted Fields             │
+                    │ u(x,y,t), v(x,y,t), p(x,y,t)│
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                 ┌──────────────────────────────────┐
+                 │ Corrected PDE                    │
+                 │                                  │
+                 │ F_known + Δφ = 0                │
+                 └─────────────────┬────────────────┘
+                                   │
+                                   ▼
+                 ┌──────────────────────────────────┐
+                 │ Loss Functions                   │
+                 │                                  │
+                 │ L = L_data + λ_pde L_corrected  │
+                 │     + λ_reg ||Δφ||²             │
+                 └──────────────────────────────────┘

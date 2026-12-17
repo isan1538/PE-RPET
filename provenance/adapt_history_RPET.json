@@ -1,0 +1,2151 @@
+[
+ {
+  "commit": "b2b6546",
+  "date": "2026-05-19T14:56:37-05:00",
+  "subject": "rnet",
+  "scripts": {
+   "RPET_NS.py": "f8d5ec87",
+   "rpet_model.py": "c5422090",
+   "rpet_utils.py": "3166829a"
+  },
+  "changed": [
+   "RPET_NS.py",
+   "rpet_model.py",
+   "rpet_utils.py"
+  ]
+ },
+ {
+  "commit": "1ef7163",
+  "date": "2026-05-19T15:00:58-05:00",
+  "subject": "RPET",
+  "scripts": {
+   "RPET_NS.py": "80935f90",
+   "rpet_model.py": "c5422090",
+   "rpet_utils.py": "3166829a"
+  },
+  "changed": [
+   "RPET_NS.py"
+  ]
+ },
+ {
+  "commit": "fa3c4ae",
+  "date": "2026-05-19T15:02:24-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "37f67f39",
+   "rpet_model.py": "c5422090",
+   "rpet_utils.py": "3166829a"
+  },
+  "changed": [
+   "RPET_NS.py"
+  ]
+ },
+ {
+  "commit": "ae9a660",
+  "date": "2026-05-19T15:04:02-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "80935f90",
+   "rpet_model.py": "c5422090",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3"
+  },
+  "changed": [
+   "RPET_NS.py",
+   "utils.py"
+  ]
+ },
+ {
+  "commit": "438ca61",
+  "date": "2026-05-19T15:16:31-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "80935f90",
+   "rpet_model.py": "c5422090",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": [
+   "pet_model.py"
+  ]
+ },
+ {
+  "commit": "d43a8c1",
+  "date": "2026-05-19T15:40:49-05:00",
+  "subject": "OOM",
+  "scripts": {
+   "RPET_NS.py": "80935f90",
+   "rpet_model.py": "f8eb458f",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": [
+   "rpet_model.py"
+  ]
+ },
+ {
+  "commit": "24bec89",
+  "date": "2026-05-19T16:06:05-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "80935f90",
+   "rpet_model.py": "bb9355ff",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": [
+   "rpet_model.py"
+  ]
+ },
+ {
+  "commit": "cedc569",
+  "date": "2026-05-19T18:04:48-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "f634859b",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": [
+   "RPET_NS.py",
+   "rpet_model.py"
+  ]
+ },
+ {
+  "commit": "1e2f800",
+  "date": "2026-05-19T19:15:51-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "f634859b",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": [
+   "Test1/predictions_residual.png",
+   "Test1/training_curves_residual.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "c3586e5",
+  "date": "2026-05-19T19:58:15-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "f634859b",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": [
+   "Test2/predictions_physics.png",
+   "Test2/training_curves_physics.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "61e686b",
+  "date": "2026-05-22T11:42:46-05:00",
+  "subject": "RPET diagram",
+  "scripts": {
+   "RPET_NS.py": "f634859b",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": [
+   "RPET Diagram.txt"
+  ]
+ },
+ {
+  "commit": "974d73e",
+  "date": "2026-05-22T18:52:32-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "f634859b",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": [
+   "Test1/predictions_pure.png",
+   "Test1/training_curves_pure.png",
+   "Test3/predictions_residual.png",
+   "Test3/training_curves_residual.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "9d33510",
+  "date": "2026-05-24T19:10:52-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "f634859b",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": [
+   "Test1_Pure/predictions_pure.png",
+   "Test1_Pure/training_curves_pure.png",
+   "Test1_Residual/predictions_residual.png",
+   "Test1_Residual/training_curves_residual.png",
+   "Test2/predictions_physics.png",
+   "Test2/training_curves_physics.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "9482f61",
+  "date": "2026-05-24T19:20:58-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "f634859b",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": [
+   "Test2-PET/predictions_residual.png",
+   "Test2-PET/training_curves_residual.png",
+   "Test3_Residual/predictions_residual.png",
+   "Test3_Residual/training_curves_residual.png"
+  ]
+ },
+ {
+  "commit": "69727b0",
+  "date": "2026-05-24T19:24:27-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": [
+   "RPET_NS.py"
+  ]
+ },
+ {
+  "commit": "0d12a13",
+  "date": "2026-05-25T12:13:09-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": [
+   "Test1_Pure/predictions_pure.png",
+   "Test1_Pure/training_curves_pure.png",
+   "Test2_PET/predictions_physics.png",
+   "Test2_PET/training_curves_physics.png",
+   "Test3_RPET/predictions_residual.png",
+   "Test3_RPET/training_curves_residual.png",
+   "Test3_Residual/predictions_residual.png",
+   "Test3_Residual/training_curves_residual.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "6baf5f2",
+  "date": "2026-05-25T12:26:02-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": []
+ },
+ {
+  "commit": "19972d8",
+  "date": "2026-05-25T14:01:41-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": [
+   "Test1_Pure/predictions_pure.png",
+   "Test1_Pure/training_curves_pure.png",
+   "Test2_PET/predictions_physics.png",
+   "Test2_PET/training_curves_physics.png",
+   "Test3_RPET/predictions_residual.png",
+   "Test3_RPET/training_curves_residual.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "cdad383",
+  "date": "2026-05-25T17:14:32-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87"
+  },
+  "changed": [
+   "Test1_Pure/predictions_pure.png",
+   "Test1_Pure/training_curves_pure.png",
+   "Test2_PET/predictions_physics.png",
+   "Test2_PET/training_curves_physics.png",
+   "Test3_RPET/predictions_residual.png",
+   "Test3_RPET/training_curves_residual.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "fb46dab",
+  "date": "2026-05-30T21:05:31-05:00",
+  "subject": "estimator code",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "68972452"
+  },
+  "changed": [
+   "RPET_NS_parameter_estimator.py"
+  ]
+ },
+ {
+  "commit": "1aa0991",
+  "date": "2026-05-30T21:41:57-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "68972452"
+  },
+  "changed": [
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy",
+   "outputs_rpet/predictions_physics.png",
+   "outputs_rpet/training_curves_physics.png"
+  ]
+ },
+ {
+  "commit": "2517d53",
+  "date": "2026-05-30T21:55:50-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "68972452"
+  },
+  "changed": [
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy",
+   "outputs_rpet/predictions_residual.png",
+   "outputs_rpet/training_curves_residual.png"
+  ]
+ },
+ {
+  "commit": "6f28651",
+  "date": "2026-05-30T22:13:18-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "68972452",
+   "RPET_NS_parameter_estimator_final.py": "963f6697"
+  },
+  "changed": [
+   "RPET_NS_parameter_estimator_final.py"
+  ]
+ },
+ {
+  "commit": "fcfc528",
+  "date": "2026-05-30T22:19:07-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "68972452",
+   "RPET_NS_parameter_estimator_final.py": "963f6697"
+  },
+  "changed": [
+   "Test1_est_physics/predictions_physics.png",
+   "Test1_est_physics/training_curves_physics.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "470a3e6",
+  "date": "2026-05-30T22:28:46-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "68972452",
+   "RPET_NS_parameter_estimator_final.py": "963f6697"
+  },
+  "changed": [
+   "Test1_est_physics/predictions_residual.png",
+   "Test1_est_physics/training_curves_residual.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "c3489e8",
+  "date": "2026-05-30T22:31:40-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "68972452",
+   "RPET_NS_parameter_estimator_final.py": "963f6697",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492"
+  },
+  "changed": [
+   "RPET_NS_parameter_estimator_final_fixed.py"
+  ]
+ },
+ {
+  "commit": "1f7831c",
+  "date": "2026-05-30T22:31:48-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "963f6697",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492"
+  },
+  "changed": [
+   "RPET_NS_parameter_estimator.py"
+  ]
+ },
+ {
+  "commit": "0027d14",
+  "date": "2026-05-30T22:38:39-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "963f6697",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492"
+  },
+  "changed": [
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy",
+   "outputs_rpet/predictions_residual.png",
+   "outputs_rpet/training_curves_residual.png"
+  ]
+ },
+ {
+  "commit": "2f52a40",
+  "date": "2026-05-31T00:40:37-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "963f6697",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492"
+  },
+  "changed": [
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy",
+   "outputs_rpet/predictions_residual.png",
+   "outputs_rpet/training_curves_residual.png"
+  ]
+ },
+ {
+  "commit": "0b0a4ff",
+  "date": "2026-05-31T14:18:55-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "963f6697",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492"
+  },
+  "changed": [
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy",
+   "outputs_rpet/predictions_physics.png",
+   "outputs_rpet/predictions_residual.png",
+   "outputs_rpet/training_curves_physics.png",
+   "outputs_rpet/training_curves_residual.png"
+  ]
+ },
+ {
+  "commit": "bc3d21a",
+  "date": "2026-05-31T14:21:16-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "963f6697",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492"
+  },
+  "changed": [
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "ecb665b",
+  "date": "2026-05-31T14:30:26-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "963f6697",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492"
+  },
+  "changed": [
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy",
+   "plotTest/nu_estimation_curve.png",
+   "plotTest/predictions_physics.png",
+   "plotTest/re_estimation_curve.png",
+   "plotTest/training_curves_physics.png"
+  ]
+ },
+ {
+  "commit": "360f68e",
+  "date": "2026-05-31T14:56:38-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "963f6697",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492"
+  },
+  "changed": [
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy",
+   "plotTest/nu_estimation_curve.png",
+   "plotTest/predictions_residual.png",
+   "plotTest/re_estimation_curve.png",
+   "plotTest/training_curves_residual.png"
+  ]
+ },
+ {
+  "commit": "b624604",
+  "date": "2026-05-31T19:40:39-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "963f6697",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492"
+  },
+  "changed": [
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy",
+   "plotTest/nu_estimation_curve.png",
+   "plotTest/predictions_residual.png",
+   "plotTest/re_estimation_curve.png",
+   "plotTest/training_curves_residual.png"
+  ]
+ },
+ {
+  "commit": "ad29286",
+  "date": "2026-05-31T20:07:51-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "963f6697",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492"
+  },
+  "changed": [
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy",
+   "outputs_rpet/nu_estimation_curve.png",
+   "outputs_rpet/predictions_physics.png",
+   "outputs_rpet/predictions_residual.png",
+   "outputs_rpet/re_estimation_curve.png",
+   "outputs_rpet/training_curves_physics.png",
+   "outputs_rpet/training_curves_residual.png"
+  ]
+ },
+ {
+  "commit": "910c554",
+  "date": "2026-05-31T20:19:14-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "963f6697",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492"
+  },
+  "changed": [
+   "EstTest1_RPET_delta1e1/nu_estimation_curve.png",
+   "EstTest1_RPET_delta1e1/predictions_residual.png",
+   "EstTest1_RPET_delta1e1/re_estimation_curve.png",
+   "EstTest1_RPET_delta1e1/training_curves_residual.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "25dc204",
+  "date": "2026-05-31T20:29:35-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "3166829a",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "963f6697",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492"
+  },
+  "changed": [
+   "EstTest1_RPET_delta/nu_estimation_curve.png",
+   "EstTest1_RPET_delta/predictions_residual.png",
+   "EstTest1_RPET_delta/re_estimation_curve.png",
+   "EstTest1_RPET_delta/training_curves_residual.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "9f156e2",
+  "date": "2026-05-31T20:30:51-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "9d25857a"
+  },
+  "changed": [
+   "RPET_NS_parameter_estimator_final.py",
+   "RPET_PE_0531.py",
+   "rpet_utils.py"
+  ]
+ },
+ {
+  "commit": "4452c2a",
+  "date": "2026-05-31T20:36:18-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "d0d9b5bc"
+  },
+  "changed": [
+   "RPET_PE_0531.py"
+  ]
+ },
+ {
+  "commit": "2335b7a",
+  "date": "2026-05-31T20:47:53-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "4246d462"
+  },
+  "changed": [
+   "RPET_PE_0531.py"
+  ]
+ },
+ {
+  "commit": "69497ca",
+  "date": "2026-05-31T23:46:26-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "4246d462"
+  },
+  "changed": [
+   "PE_physics/nu_estimation_curve.png",
+   "PE_physics/predictions_physics.png",
+   "PE_physics/re_estimation_curve.png",
+   "PE_physics/training_curves_physics.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "36b9cda",
+  "date": "2026-06-01T10:24:00-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "31218fb8",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "4246d462"
+  },
+  "changed": [
+   "PE_Residual/nu_estimation_curve.png",
+   "PE_Residual/predictions_residual.png",
+   "PE_Residual/re_estimation_curve.png",
+   "PE_Residual/training_curves_residual.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "e379b3f",
+  "date": "2026-06-01T10:29:41-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "4246d462",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": [
+   "RPET_NS_parameter_estimator.py",
+   "rpet_utils_0530.py"
+  ]
+ },
+ {
+  "commit": "0bc75b2",
+  "date": "2026-06-01T20:40:49-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "4246d462",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": [
+   "PE_Residual/nu_estimation_curve.png",
+   "PE_Residual/predictions_residual.png",
+   "PE_Residual/re_estimation_curve.png",
+   "PE_Residual/training_curves_residual.png",
+   "PE_physics/nu_estimation_curve.png",
+   "PE_physics/predictions_physics.png",
+   "PE_physics/re_estimation_curve.png",
+   "PE_physics/training_curves_physics.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "905fd31",
+  "date": "2026-06-02T16:55:29-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "4246d462",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": [
+   "PE_Res110/nu_estimation_curve.png",
+   "PE_Res110/predictions_residual.png",
+   "PE_Res110/re_estimation_curve.png",
+   "PE_Res110/training_curves_residual.png",
+   "PE_Res120/nu_estimation_curve.png",
+   "PE_Res120/predictions_residual.png",
+   "PE_Res120/re_estimation_curve.png",
+   "PE_Res120/training_curves_residual.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "c7b9414",
+  "date": "2026-06-04T10:46:14-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "4246d462",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": [
+   "PE_Res110/nu_estimation_curve.png",
+   "PE_Res110/predictions_residual.png",
+   "PE_Res110/re_estimation_curve.png",
+   "PE_Res110/rpet_ns_110.pt",
+   "PE_Res110/rpet_ns_110_best.pt",
+   "PE_Res110/rpet_ns_110_final.pt",
+   "PE_Res110/rpet_ns_110_metrics.npy",
+   "PE_Res110/training_curves_residual.png",
+   "PE_Res20/nu_estimation_curve.png",
+   "PE_Res20/predictions_residual.png",
+   "PE_Res20/re_estimation_curve.png",
+   "PE_Res20/training_curves_residual.png",
+   "PE_Res50/nu_estimation_curve.png",
+   "PE_Res50/predictions_residual.png",
+   "PE_Res50/re_estimation_curve.png",
+   "PE_Res50/rpet_ns_50.pt",
+   "PE_Res50/rpet_ns_50_best.pt",
+   "PE_Res50/rpet_ns_50_final.pt",
+   "PE_Res50/rpet_ns_50_metrics.npy",
+   "PE_Res50/training_curves_residual.png",
+   "checkpoints/rpet_ns_default.pt",
+   "checkpoints/rpet_ns_default_best.pt",
+   "checkpoints/rpet_ns_default_final.pt",
+   "checkpoints/rpet_ns_default_metrics.npy"
+  ]
+ },
+ {
+  "commit": "10339a4",
+  "date": "2026-06-05T09:56:58-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "4246d462",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": [
+   "PE_Res20/rpet_ns_20.pt",
+   "PE_Res20/rpet_ns_20_best.pt",
+   "PE_Res20/rpet_ns_20_final.pt",
+   "PE_Res20/rpet_ns_20_metrics.npy",
+   "PE_Res90/nu_estimation_curve.png",
+   "PE_Res90/predictions_residual.png",
+   "PE_Res90/re_estimation_curve.png",
+   "PE_Res90/rpet_ns_90.pt",
+   "PE_Res90/rpet_ns_90_best.pt",
+   "PE_Res90/rpet_ns_90_final.pt",
+   "PE_Res90/rpet_ns_90_metrics.npy",
+   "PE_Res90/training_curves_residual.png"
+  ]
+ },
+ {
+  "commit": "eaff624",
+  "date": "2026-06-06T00:05:57-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "4246d462",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": [
+   "PE_Res130/nu_estimation_curve.png",
+   "PE_Res130/predictions_residual.png",
+   "PE_Res130/re_estimation_curve.png",
+   "PE_Res130/rpet_ns_130.pt",
+   "PE_Res130/rpet_ns_130_best.pt",
+   "PE_Res130/rpet_ns_130_final.pt",
+   "PE_Res130/rpet_ns_130_metrics.npy",
+   "PE_Res130/training_curves_residual.png"
+  ]
+ },
+ {
+  "commit": "e966a93",
+  "date": "2026-06-06T10:50:03-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "4246d462",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": [
+   "PE_Res20/rpet_ns_20.pt",
+   "PE_Res20/rpet_ns_20_final.pt",
+   "PE_Res20/rpet_ns_20_metrics.npy"
+  ]
+ },
+ {
+  "commit": "ce53ee2",
+  "date": "2026-06-06T14:11:35-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": [
+   "RPET_PE_0531.py",
+   "rpet_physics_residual_training_signal.svg",
+   "rpet_reconstruction_backbone.svg"
+  ]
+ },
+ {
+  "commit": "a1c6149",
+  "date": "2026-06-06T14:12:11-05:00",
+  "subject": "Merge branch 'main' of https://github.com/isan1538/PGT-PINNs",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": []
+ },
+ {
+  "commit": "a55c5fd",
+  "date": "2026-06-06T15:18:15-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": [
+   "PE_Res_new_130/nu_estimation_curve.png",
+   "PE_Res_new_130/predictions_residual.png",
+   "PE_Res_new_130/re_estimation_curve.png",
+   "PE_Res_new_130/rpet_ns_130.pt",
+   "PE_Res_new_130/rpet_ns_130_best.pt",
+   "PE_Res_new_130/rpet_ns_130_final.pt",
+   "PE_Res_new_130/rpet_ns_130_metrics.npy",
+   "PE_Res_new_130/training_curves_residual.png"
+  ]
+ },
+ {
+  "commit": "06ad0bd",
+  "date": "2026-06-06T17:55:57-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": [
+   "PE_Res_new_110/rpet_ns_110.pt",
+   "PE_Res_new_110/rpet_ns_110_best.pt"
+  ]
+ },
+ {
+  "commit": "d177594",
+  "date": "2026-06-08T14:31:00-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": [
+   "re_estimation_curve_130.png"
+  ]
+ },
+ {
+  "commit": "06769b4",
+  "date": "2026-06-08T14:31:07-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": []
+ },
+ {
+  "commit": "4fc8c75",
+  "date": "2026-06-09T18:23:32-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": [
+   "PE_Res_new_20/nu_estimation_curve.png",
+   "PE_Res_new_20/predictions_residual.png",
+   "PE_Res_new_20/re_estimation_curve.png",
+   "PE_Res_new_20/rpet_ns_20.pt",
+   "PE_Res_new_20/rpet_ns_20_best.pt",
+   "PE_Res_new_20/rpet_ns_20_final.pt",
+   "PE_Res_new_20/rpet_ns_20_metrics.npy",
+   "PE_Res_new_20/training_curves_residual.png"
+  ]
+ },
+ {
+  "commit": "96ff47a",
+  "date": "2026-06-09T18:24:05-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": [
+   "PE_Res_20/nu_estimation_curve.png",
+   "PE_Res_20/predictions_residual.png",
+   "PE_Res_20/re_estimation_curve.png",
+   "PE_Res_20/rpet_ns_20.pt",
+   "PE_Res_20/rpet_ns_20_best.pt",
+   "PE_Res_20/rpet_ns_20_final.pt",
+   "PE_Res_20/rpet_ns_20_metrics.npy",
+   "PE_Res_20/training_curves_residual.png",
+   "re_estimation_curve_110.png",
+   "re_estimation_curve_50.png",
+   "re_estimation_curve_90.png"
+  ]
+ },
+ {
+  "commit": "9673016",
+  "date": "2026-06-10T01:07:36-04:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0"
+  },
+  "changed": [
+   "PE_delta0_init110/nu_estimation_curve.png",
+   "PE_delta0_init110/predictions_physics.png",
+   "PE_delta0_init110/re_estimation_curve.png",
+   "PE_delta0_init110/rpet_ns_delta0_11w0.pt",
+   "PE_delta0_init110/rpet_ns_delta0_11w0_best.pt",
+   "PE_delta0_init110/rpet_ns_delta0_11w0_final.pt",
+   "PE_delta0_init110/rpet_ns_delta0_11w0_metrics.npy",
+   "PE_delta0_init110/training_curves_physics.png"
+  ]
+ },
+ {
+  "commit": "1db3fb7",
+  "date": "2026-06-22T14:23:46-05:00",
+  "subject": "ADAPT",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "004da3c1",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998"
+  },
+  "changed": [
+   "RPET_PE_0622.py",
+   "historysave.py",
+   "plot_losses.py",
+   "plot_re_estimate.py"
+  ]
+ },
+ {
+  "commit": "4fa9ec2",
+  "date": "2026-06-22T15:47:12-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "a944be62",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998"
+  },
+  "changed": [
+   "RPET_PE_0622.py"
+  ]
+ },
+ {
+  "commit": "1ae428f",
+  "date": "2026-06-23T11:20:13-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "a944be62",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998"
+  },
+  "changed": [
+   "results/nn_certain/ckpt.pt",
+   "results/nn_certain/ckpt_best.pt",
+   "results/nn_certain/ckpt_final.pt",
+   "results/nn_certain/ckpt_metrics.npy",
+   "results/nn_certain/nu_estimation_curve.png",
+   "results/nn_certain/predictions_pure.png",
+   "results/nn_certain/re_estimation_curve.png",
+   "results/nn_certain/training_curves_pure.png",
+   "results/nn_uncertain/ckpt.pt",
+   "results/nn_uncertain/ckpt_best.pt",
+   "results/nn_uncertain/ckpt_final.pt",
+   "results/nn_uncertain/ckpt_metrics.npy",
+   "results/nn_uncertain/nu_estimation_curve.png",
+   "results/nn_uncertain/predictions_pure.png",
+   "results/nn_uncertain/re_estimation_curve.png",
+   "results/nn_uncertain/training_curves_pure.png",
+   "results/pet_certain/ckpt.pt",
+   "results/pet_certain/ckpt_best.pt",
+   "results/pet_certain/ckpt_final.pt",
+   "results/pet_certain/ckpt_metrics.npy",
+   "results/pet_certain/nu_estimation_curve.png",
+   "results/pet_certain/predictions_physics.png",
+   "results/pet_certain/re_estimation_curve.png",
+   "results/pet_certain/training_curves_physics.png",
+   "results/pet_uncertain/ckpt.pt",
+   "results/pet_uncertain/ckpt_best.pt",
+   "results/pet_uncertain/ckpt_final.pt",
+   "results/pet_uncertain/ckpt_metrics.npy",
+   "results/pet_uncertain/nu_estimation_curve.png",
+   "results/pet_uncertain/predictions_physics.png",
+   "results/pet_uncertain/re_estimation_curve.png",
+   "results/pet_uncertain/training_curves_physics.png",
+   "results/rpet_certain/ckpt.pt",
+   "results/rpet_certain/ckpt_best.pt",
+   "results/rpet_certain/ckpt_final.pt",
+   "results/rpet_certain/ckpt_metrics.npy",
+   "results/rpet_certain/nu_estimation_curve.png",
+   "results/rpet_certain/predictions_residual.png",
+   "results/rpet_certain/re_estimation_curve.png",
+   "results/rpet_certain/training_curves_residual.png",
+   "results/rpet_uncertain/ckpt.pt",
+   "results/rpet_uncertain/ckpt_best.pt",
+   "results/rpet_uncertain/ckpt_final.pt",
+   "results/rpet_uncertain/ckpt_metrics.npy",
+   "results/rpet_uncertain/nu_estimation_curve.png",
+   "results/rpet_uncertain/predictions_residual.png",
+   "results/rpet_uncertain/re_estimation_curve.png",
+   "results/rpet_uncertain/training_curves_residual.png"
+  ]
+ },
+ {
+  "commit": "67c6786",
+  "date": "2026-06-23T11:21:33-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "7dc3858e",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998"
+  },
+  "changed": [
+   "RPET_PE_0622.py"
+  ]
+ },
+ {
+  "commit": "d2e2c60",
+  "date": "2026-06-23T11:22:24-05:00",
+  "subject": "Merge branch 'main' of https://github.com/isan1538/PGT-PINNs",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "7dc3858e",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998"
+  },
+  "changed": []
+ },
+ {
+  "commit": "5caf41b",
+  "date": "2026-06-23T12:27:42-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "376f02d6",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998"
+  },
+  "changed": [
+   "RPET_PE_0622.py",
+   "results/training_curves_physics.png",
+   "results/training_curves_pure.png",
+   "results/training_curves_residual.png"
+  ]
+ },
+ {
+  "commit": "dee8c50",
+  "date": "2026-06-23T12:31:20-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "1049e253",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998"
+  },
+  "changed": [
+   "RPET_PE_0622.py"
+  ]
+ },
+ {
+  "commit": "07cf7c0",
+  "date": "2026-06-24T11:45:24-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "31461d62",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998"
+  },
+  "changed": [
+   "RPET_PE_0622.py"
+  ]
+ },
+ {
+  "commit": "5e35955",
+  "date": "2026-06-29T13:08:45-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "31461d62",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998"
+  },
+  "changed": [
+   "results/nn_certain/ckpt.pt",
+   "results/nn_certain/ckpt_best.pt",
+   "results/nn_certain/ckpt_final.pt",
+   "results/nn_certain/ckpt_metrics.npy",
+   "results/nn_certain/predictions_pure.png",
+   "results/nn_certain/training_curves_pure.png",
+   "results/nn_uncertain/ckpt.pt",
+   "results/nn_uncertain/ckpt_best.pt",
+   "results/nn_uncertain/ckpt_final.pt",
+   "results/nn_uncertain/ckpt_metrics.npy",
+   "results/nn_uncertain/predictions_pure.png",
+   "results/nn_uncertain/training_curves_pure.png",
+   "results/pinn_certain/ckpt.pt",
+   "results/pinn_certain/ckpt_best.pt",
+   "results/pinn_certain/ckpt_final.pt",
+   "results/pinn_certain/ckpt_metrics.npy",
+   "results/pinn_certain/nu_estimation_curve.png",
+   "results/pinn_certain/predictions_pure.png",
+   "results/pinn_certain/re_estimation_curve.png",
+   "results/pinn_certain/training_curves_pure.png",
+   "results/pinn_uncertain/ckpt.pt",
+   "results/pinn_uncertain/ckpt_best.pt",
+   "results/pinn_uncertain/ckpt_final.pt",
+   "results/pinn_uncertain/ckpt_metrics.npy",
+   "results/pinn_uncertain/nu_estimation_curve.png",
+   "results/pinn_uncertain/predictions_pure.png",
+   "results/pinn_uncertain/re_estimation_curve.png",
+   "results/pinn_uncertain/training_curves_pure.png"
+  ]
+ },
+ {
+  "commit": "45c5612",
+  "date": "2026-07-01T13:37:32-05:00",
+  "subject": "pinn added",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "0c028f9b",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998",
+   "PINN_NS.py": "54234177"
+  },
+  "changed": [
+   "PINN_NS.py",
+   "RPET_PE_0622.py"
+  ]
+ },
+ {
+  "commit": "0da08a3",
+  "date": "2026-07-01T13:44:45-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "0c028f9b",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998",
+   "PINN_NS.py": "9734f736",
+   "pinn_model.py": "265856cd"
+  },
+  "changed": [
+   "PINN_NS.py",
+   "pinn_model.py"
+  ]
+ },
+ {
+  "commit": "b0e0c15",
+  "date": "2026-07-01T13:56:24-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "0c028f9b",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998",
+   "PINN_NS.py": "9734f736",
+   "pinn_model.py": "265856cd"
+  },
+  "changed": [
+   "results/pinn_certainnew/ckpt.pt",
+   "results/pinn_certainnew/ckpt_best.pt",
+   "results/pinn_certainnew/ckpt_final.pt",
+   "results/pinn_certainnew/ckpt_metrics.npy",
+   "results/pinn_certainnew/predictions_pinn.png",
+   "results/pinn_certainnew/training_curves_pinn.png",
+   "results/pinn_uncertainnew/ckpt.pt",
+   "results/pinn_uncertainnew/ckpt_best.pt",
+   "results/pinn_uncertainnew/ckpt_final.pt",
+   "results/pinn_uncertainnew/ckpt_metrics.npy",
+   "results/pinn_uncertainnew/predictions_pinn.png",
+   "results/pinn_uncertainnew/training_curves_pinn.png"
+  ]
+ },
+ {
+  "commit": "5912339",
+  "date": "2026-07-02T17:36:25-05:00",
+  "subject": "multiseed",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "0c028f9b",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998",
+   "PINN_NS.py": "9734f736",
+   "pinn_model.py": "265856cd",
+   "aggregate_multiseed.py": "94e7d53d",
+   "run_multiseed.sh": "d8558458"
+  },
+  "changed": [
+   "aggregate_multiseed.py",
+   "run_multiseed.sh"
+  ]
+ },
+ {
+  "commit": "2a3b0ee",
+  "date": "2026-07-03T23:07:32-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "0c028f9b",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998",
+   "PINN_NS.py": "9734f736",
+   "pinn_model.py": "265856cd",
+   "aggregate_multiseed.py": "94e7d53d",
+   "run_multiseed.sh": "d8558458"
+  },
+  "changed": [
+   "results/pet_certain/ckpt.pt",
+   "results/pet_certain/ckpt_final.pt",
+   "results/pet_certain/ckpt_metrics.npy",
+   "results/rpet_uncertain/ckpt.pt",
+   "results/rpet_uncertain/ckpt_final.pt",
+   "results/rpet_uncertain/ckpt_metrics.npy",
+   "results_multiseed/pet_certain_seed0/ckpt.pt",
+   "results_multiseed/pet_certain_seed0/ckpt_best.pt",
+   "results_multiseed/pet_certain_seed0/ckpt_final.pt",
+   "results_multiseed/pet_certain_seed0/ckpt_metrics.npy",
+   "results_multiseed/pet_certain_seed0/nu_estimation_curve.png",
+   "results_multiseed/pet_certain_seed0/predictions_physics.png",
+   "results_multiseed/pet_certain_seed0/re_estimation_curve.png",
+   "results_multiseed/pet_certain_seed0/training_curves_physics.png",
+   "results_multiseed/pet_certain_seed1/ckpt.pt",
+   "results_multiseed/pet_certain_seed1/ckpt_best.pt",
+   "results_multiseed/pet_certain_seed1/ckpt_final.pt",
+   "results_multiseed/pet_certain_seed1/ckpt_metrics.npy",
+   "results_multiseed/pet_certain_seed1/nu_estimation_curve.png",
+   "results_multiseed/pet_certain_seed1/predictions_physics.png",
+   "results_multiseed/pet_certain_seed1/re_estimation_curve.png",
+   "results_multiseed/pet_certain_seed1/training_curves_physics.png",
+   "results_multiseed/pet_certain_seed2/ckpt.pt",
+   "results_multiseed/pet_certain_seed2/ckpt_best.pt",
+   "results_multiseed/pet_certain_seed2/ckpt_final.pt",
+   "results_multiseed/pet_certain_seed2/ckpt_metrics.npy",
+   "results_multiseed/pet_certain_seed2/nu_estimation_curve.png",
+   "results_multiseed/pet_certain_seed2/predictions_physics.png",
+   "results_multiseed/pet_certain_seed2/re_estimation_curve.png",
+   "results_multiseed/pet_certain_seed2/training_curves_physics.png",
+   "results_multiseed/pet_certain_seed3/ckpt.pt",
+   "results_multiseed/pet_certain_seed3/ckpt_best.pt",
+   "results_multiseed/pet_certain_seed3/ckpt_final.pt",
+   "results_multiseed/pet_certain_seed3/ckpt_metrics.npy",
+   "results_multiseed/pet_certain_seed3/nu_estimation_curve.png",
+   "results_multiseed/pet_certain_seed3/predictions_physics.png",
+   "results_multiseed/pet_certain_seed3/re_estimation_curve.png",
+   "results_multiseed/pet_certain_seed3/training_curves_physics.png",
+   "results_multiseed/pet_certain_seed4/ckpt.pt",
+   "results_multiseed/pet_certain_seed4/ckpt_best.pt",
+   "results_multiseed/pet_certain_seed4/ckpt_final.pt",
+   "results_multiseed/pet_certain_seed4/ckpt_metrics.npy",
+   "results_multiseed/pet_certain_seed4/nu_estimation_curve.png",
+   "results_multiseed/pet_certain_seed4/predictions_physics.png",
+   "results_multiseed/pet_certain_seed4/re_estimation_curve.png",
+   "results_multiseed/pet_certain_seed4/training_curves_physics.png",
+   "results_multiseed/pet_uncertain_seed0/ckpt.pt",
+   "results_multiseed/pet_uncertain_seed0/ckpt_best.pt",
+   "results_multiseed/pet_uncertain_seed0/ckpt_final.pt",
+   "results_multiseed/pet_uncertain_seed0/ckpt_metrics.npy",
+   "results_multiseed/pet_uncertain_seed0/nu_estimation_curve.png",
+   "results_multiseed/pet_uncertain_seed0/predictions_physics.png",
+   "results_multiseed/pet_uncertain_seed0/re_estimation_curve.png",
+   "results_multiseed/pet_uncertain_seed0/training_curves_physics.png",
+   "results_multiseed/pet_uncertain_seed1/ckpt.pt",
+   "results_multiseed/pet_uncertain_seed1/ckpt_best.pt",
+   "results_multiseed/pet_uncertain_seed1/ckpt_final.pt",
+   "results_multiseed/pet_uncertain_seed1/ckpt_metrics.npy",
+   "results_multiseed/pet_uncertain_seed1/nu_estimation_curve.png",
+   "results_multiseed/pet_uncertain_seed1/predictions_physics.png",
+   "results_multiseed/pet_uncertain_seed1/re_estimation_curve.png",
+   "results_multiseed/pet_uncertain_seed1/training_curves_physics.png",
+   "results_multiseed/pet_uncertain_seed2/ckpt.pt",
+   "results_multiseed/pet_uncertain_seed2/ckpt_best.pt",
+   "results_multiseed/pet_uncertain_seed2/ckpt_final.pt",
+   "results_multiseed/pet_uncertain_seed2/ckpt_metrics.npy",
+   "results_multiseed/pet_uncertain_seed2/nu_estimation_curve.png",
+   "results_multiseed/pet_uncertain_seed2/predictions_physics.png",
+   "results_multiseed/pet_uncertain_seed2/re_estimation_curve.png",
+   "results_multiseed/pet_uncertain_seed2/training_curves_physics.png",
+   "results_multiseed/pet_uncertain_seed3/ckpt.pt",
+   "results_multiseed/pet_uncertain_seed3/ckpt_best.pt",
+   "results_multiseed/pet_uncertain_seed3/ckpt_final.pt",
+   "results_multiseed/pet_uncertain_seed3/ckpt_metrics.npy",
+   "results_multiseed/pet_uncertain_seed3/nu_estimation_curve.png",
+   "results_multiseed/pet_uncertain_seed3/predictions_physics.png",
+   "results_multiseed/pet_uncertain_seed3/re_estimation_curve.png",
+   "results_multiseed/pet_uncertain_seed3/training_curves_physics.png",
+   "results_multiseed/pet_uncertain_seed4/ckpt.pt",
+   "results_multiseed/pet_uncertain_seed4/ckpt_best.pt",
+   "results_multiseed/pet_uncertain_seed4/ckpt_final.pt",
+   "results_multiseed/pet_uncertain_seed4/ckpt_metrics.npy",
+   "results_multiseed/pet_uncertain_seed4/nu_estimation_curve.png",
+   "results_multiseed/pet_uncertain_seed4/predictions_physics.png",
+   "results_multiseed/pet_uncertain_seed4/re_estimation_curve.png",
+   "results_multiseed/pet_uncertain_seed4/training_curves_physics.png",
+   "results_multiseed/rpet_certain_seed0/ckpt.pt",
+   "results_multiseed/rpet_certain_seed0/ckpt_best.pt",
+   "results_multiseed/rpet_certain_seed0/ckpt_final.pt",
+   "results_multiseed/rpet_certain_seed0/ckpt_metrics.npy",
+   "results_multiseed/rpet_certain_seed0/nu_estimation_curve.png",
+   "results_multiseed/rpet_certain_seed0/predictions_residual.png",
+   "results_multiseed/rpet_certain_seed0/re_estimation_curve.png",
+   "results_multiseed/rpet_certain_seed0/training_curves_residual.png",
+   "results_multiseed/rpet_certain_seed1/ckpt.pt",
+   "results_multiseed/rpet_certain_seed1/ckpt_best.pt",
+   "results_multiseed/rpet_certain_seed1/ckpt_final.pt",
+   "results_multiseed/rpet_certain_seed1/ckpt_metrics.npy",
+   "results_multiseed/rpet_certain_seed1/nu_estimation_curve.png",
+   "results_multiseed/rpet_certain_seed1/predictions_residual.png",
+   "results_multiseed/rpet_certain_seed1/re_estimation_curve.png",
+   "results_multiseed/rpet_certain_seed1/training_curves_residual.png",
+   "results_multiseed/rpet_certain_seed2/ckpt.pt",
+   "results_multiseed/rpet_certain_seed2/ckpt_best.pt",
+   "results_multiseed/rpet_certain_seed2/ckpt_final.pt",
+   "results_multiseed/rpet_certain_seed2/ckpt_metrics.npy",
+   "results_multiseed/rpet_certain_seed2/nu_estimation_curve.png",
+   "results_multiseed/rpet_certain_seed2/predictions_residual.png",
+   "results_multiseed/rpet_certain_seed2/re_estimation_curve.png",
+   "results_multiseed/rpet_certain_seed2/training_curves_residual.png",
+   "results_multiseed/rpet_certain_seed3/ckpt.pt",
+   "results_multiseed/rpet_certain_seed3/ckpt_best.pt",
+   "results_multiseed/rpet_certain_seed3/ckpt_final.pt",
+   "results_multiseed/rpet_certain_seed3/ckpt_metrics.npy",
+   "results_multiseed/rpet_certain_seed3/nu_estimation_curve.png",
+   "results_multiseed/rpet_certain_seed3/predictions_residual.png",
+   "results_multiseed/rpet_certain_seed3/re_estimation_curve.png",
+   "results_multiseed/rpet_certain_seed3/training_curves_residual.png",
+   "results_multiseed/rpet_certain_seed4/ckpt.pt",
+   "results_multiseed/rpet_certain_seed4/ckpt_best.pt",
+   "results_multiseed/rpet_certain_seed4/ckpt_final.pt",
+   "results_multiseed/rpet_certain_seed4/ckpt_metrics.npy",
+   "results_multiseed/rpet_certain_seed4/nu_estimation_curve.png",
+   "results_multiseed/rpet_certain_seed4/predictions_residual.png",
+   "results_multiseed/rpet_certain_seed4/re_estimation_curve.png",
+   "results_multiseed/rpet_certain_seed4/training_curves_residual.png",
+   "results_multiseed/rpet_uncertain_seed0/ckpt.pt",
+   "results_multiseed/rpet_uncertain_seed0/ckpt_best.pt",
+   "results_multiseed/rpet_uncertain_seed0/ckpt_final.pt",
+   "results_multiseed/rpet_uncertain_seed0/ckpt_metrics.npy",
+   "results_multiseed/rpet_uncertain_seed0/nu_estimation_curve.png",
+   "results_multiseed/rpet_uncertain_seed0/predictions_residual.png",
+   "results_multiseed/rpet_uncertain_seed0/re_estimation_curve.png",
+   "results_multiseed/rpet_uncertain_seed0/training_curves_residual.png",
+   "results_multiseed/rpet_uncertain_seed1/ckpt.pt",
+   "results_multiseed/rpet_uncertain_seed1/ckpt_best.pt",
+   "results_multiseed/rpet_uncertain_seed1/ckpt_final.pt",
+   "results_multiseed/rpet_uncertain_seed1/ckpt_metrics.npy",
+   "results_multiseed/rpet_uncertain_seed1/nu_estimation_curve.png",
+   "results_multiseed/rpet_uncertain_seed1/predictions_residual.png",
+   "results_multiseed/rpet_uncertain_seed1/re_estimation_curve.png",
+   "results_multiseed/rpet_uncertain_seed1/training_curves_residual.png",
+   "results_multiseed/rpet_uncertain_seed2/ckpt.pt",
+   "results_multiseed/rpet_uncertain_seed2/ckpt_best.pt",
+   "results_multiseed/rpet_uncertain_seed2/ckpt_final.pt",
+   "results_multiseed/rpet_uncertain_seed2/ckpt_metrics.npy",
+   "results_multiseed/rpet_uncertain_seed2/nu_estimation_curve.png",
+   "results_multiseed/rpet_uncertain_seed2/predictions_residual.png",
+   "results_multiseed/rpet_uncertain_seed2/re_estimation_curve.png",
+   "results_multiseed/rpet_uncertain_seed2/training_curves_residual.png",
+   "results_multiseed/rpet_uncertain_seed3/ckpt.pt",
+   "results_multiseed/rpet_uncertain_seed3/ckpt_best.pt",
+   "results_multiseed/rpet_uncertain_seed3/ckpt_final.pt",
+   "results_multiseed/rpet_uncertain_seed3/ckpt_metrics.npy",
+   "results_multiseed/rpet_uncertain_seed3/nu_estimation_curve.png",
+   "results_multiseed/rpet_uncertain_seed3/predictions_residual.png",
+   "results_multiseed/rpet_uncertain_seed3/re_estimation_curve.png",
+   "results_multiseed/rpet_uncertain_seed3/training_curves_residual.png",
+   "results_multiseed/rpet_uncertain_seed4/ckpt.pt",
+   "results_multiseed/rpet_uncertain_seed4/ckpt_best.pt",
+   "results_multiseed/rpet_uncertain_seed4/ckpt_final.pt",
+   "results_multiseed/rpet_uncertain_seed4/ckpt_metrics.npy",
+   "results_multiseed/rpet_uncertain_seed4/nu_estimation_curve.png",
+   "results_multiseed/rpet_uncertain_seed4/predictions_residual.png",
+   "results_multiseed/rpet_uncertain_seed4/re_estimation_curve.png",
+   "results_multiseed/rpet_uncertain_seed4/training_curves_residual.png",
+   "run_multiseed.sh"
+  ]
+ },
+ {
+  "commit": "59ae2ab",
+  "date": "2026-07-07T13:45:55-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "0c028f9b",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998",
+   "PINN_NS.py": "9734f736",
+   "pinn_model.py": "265856cd",
+   "aggregate_multiseed.py": "94e7d53d",
+   "run_multiseed.sh": "d8558458"
+  },
+  "changed": [
+   "results/pinn_certain_seed0/ckpt.pt",
+   "results/pinn_certain_seed0/ckpt_best.pt",
+   "results/pinn_certain_seed0/ckpt_final.pt",
+   "results/pinn_certain_seed0/ckpt_metrics.npy",
+   "results/pinn_certain_seed0/predictions_pinn.png",
+   "results/pinn_certain_seed0/training_curves_pinn.png",
+   "results/pinn_certain_seed1/ckpt.pt",
+   "results/pinn_certain_seed1/ckpt_best.pt",
+   "results/pinn_certain_seed1/ckpt_final.pt",
+   "results/pinn_certain_seed1/ckpt_metrics.npy",
+   "results/pinn_certain_seed1/predictions_pinn.png",
+   "results/pinn_certain_seed1/training_curves_pinn.png",
+   "results/pinn_certain_seed2/ckpt.pt",
+   "results/pinn_certain_seed2/ckpt_best.pt",
+   "results/pinn_certain_seed2/ckpt_final.pt",
+   "results/pinn_certain_seed2/ckpt_metrics.npy",
+   "results/pinn_certain_seed2/predictions_pinn.png",
+   "results/pinn_certain_seed2/training_curves_pinn.png",
+   "results/pinn_certain_seed3/ckpt.pt",
+   "results/pinn_certain_seed3/ckpt_best.pt",
+   "results/pinn_certain_seed3/ckpt_final.pt",
+   "results/pinn_certain_seed3/ckpt_metrics.npy",
+   "results/pinn_certain_seed3/predictions_pinn.png",
+   "results/pinn_certain_seed3/training_curves_pinn.png",
+   "results/pinn_certain_seed4/ckpt.pt",
+   "results/pinn_certain_seed4/ckpt_best.pt",
+   "results/pinn_certain_seed4/ckpt_final.pt",
+   "results/pinn_certain_seed4/ckpt_metrics.npy",
+   "results/pinn_certain_seed4/predictions_pinn.png",
+   "results/pinn_certain_seed4/training_curves_pinn.png",
+   "results/pinn_uncertain_seed0/ckpt.pt",
+   "results/pinn_uncertain_seed0/ckpt_best.pt",
+   "results/pinn_uncertain_seed0/ckpt_final.pt",
+   "results/pinn_uncertain_seed0/ckpt_metrics.npy",
+   "results/pinn_uncertain_seed0/predictions_pinn.png",
+   "results/pinn_uncertain_seed0/training_curves_pinn.png",
+   "results/pinn_uncertain_seed1/ckpt.pt",
+   "results/pinn_uncertain_seed1/ckpt_best.pt",
+   "results/pinn_uncertain_seed1/ckpt_final.pt",
+   "results/pinn_uncertain_seed1/ckpt_metrics.npy",
+   "results/pinn_uncertain_seed1/predictions_pinn.png",
+   "results/pinn_uncertain_seed1/training_curves_pinn.png",
+   "results/pinn_uncertain_seed2/ckpt.pt",
+   "results/pinn_uncertain_seed2/ckpt_best.pt",
+   "results/pinn_uncertain_seed2/ckpt_final.pt",
+   "results/pinn_uncertain_seed2/ckpt_metrics.npy",
+   "results/pinn_uncertain_seed2/predictions_pinn.png",
+   "results/pinn_uncertain_seed2/training_curves_pinn.png",
+   "results/pinn_uncertain_seed3/ckpt.pt",
+   "results/pinn_uncertain_seed3/ckpt_best.pt",
+   "results/pinn_uncertain_seed3/ckpt_final.pt",
+   "results/pinn_uncertain_seed3/ckpt_metrics.npy",
+   "results/pinn_uncertain_seed3/predictions_pinn.png",
+   "results/pinn_uncertain_seed3/training_curves_pinn.png",
+   "results/pinn_uncertain_seed4/ckpt.pt",
+   "results/pinn_uncertain_seed4/ckpt_best.pt",
+   "results/pinn_uncertain_seed4/ckpt_final.pt",
+   "results/pinn_uncertain_seed4/ckpt_metrics.npy",
+   "results/pinn_uncertain_seed4/predictions_pinn.png",
+   "results/pinn_uncertain_seed4/training_curves_pinn.png"
+  ]
+ },
+ {
+  "commit": "c366c73",
+  "date": "2026-07-07T13:58:19-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "0c028f9b",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998",
+   "PINN_NS.py": "9734f736",
+   "pinn_model.py": "265856cd",
+   "aggregate_multiseed.py": "94e7d53d",
+   "run_multiseed.sh": "d8558458",
+   "PINNs_navier_stokes_0707.py": "f3be41c7",
+   "generate_results_table.py": "081d4286"
+  },
+  "changed": [
+   "PINNs_navier_stokes_0707.py",
+   "generate_results_table.py",
+   "results_table.tex"
+  ]
+ },
+ {
+  "commit": "7bcb90a",
+  "date": "2026-07-07T15:00:06-05:00",
+  "subject": "LAB",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "0c028f9b",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998",
+   "PINN_NS.py": "9734f736",
+   "pinn_model.py": "265856cd",
+   "aggregate_multiseed.py": "94e7d53d",
+   "run_multiseed.sh": "d8558458",
+   "PINNs_navier_stokes_0707.py": "f3be41c7",
+   "generate_results_table.py": "081d4286"
+  },
+  "changed": [
+   "results/pinn_uncertain_seed4/ckpt.pt",
+   "results/pinn_uncertain_seed4/ckpt_best.pt",
+   "results/pinn_uncertain_seed4/ckpt_final.pt",
+   "results/pinn_uncertain_seed4/ckpt_metrics.npy",
+   "results/pinn_uncertain_seed4/predictions_pinn.png",
+   "results/pinn_uncertain_seed4/training_curves_pinn.png"
+  ]
+ },
+ {
+  "commit": "8756934",
+  "date": "2026-07-07T15:00:22-05:00",
+  "subject": "Merge branch 'main' of github.com:isan1538/PGT-PINNs into main",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "819e4c27",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "0c028f9b",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998",
+   "PINN_NS.py": "9734f736",
+   "pinn_model.py": "265856cd",
+   "aggregate_multiseed.py": "94e7d53d",
+   "run_multiseed.sh": "d8558458",
+   "PINNs_navier_stokes_0707.py": "f3be41c7",
+   "generate_results_table.py": "081d4286"
+  },
+  "changed": []
+ },
+ {
+  "commit": "cbef219",
+  "date": "2026-07-09T15:37:42-05:00",
+  "subject": "pinn",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "4736be6f",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "0c028f9b",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998",
+   "PINN_NS.py": "9734f736",
+   "pinn_model.py": "265856cd",
+   "aggregate_multiseed.py": "94e7d53d",
+   "run_multiseed.sh": "d8558458",
+   "PINNs_navier_stokes_0707.py": "f3be41c7",
+   "generate_results_table.py": "081d4286"
+  },
+  "changed": [
+   "RPET_PE_0531.py",
+   "results/pinn0703_sparsity_n100_seed0/ckpt.pt",
+   "results/pinn0703_sparsity_n100_seed0/pinn_plots/predictions.png",
+   "results/pinn0703_sparsity_n100_seed0/pinn_plots/training_curves.png",
+   "results/pinn0703_sparsity_n500_seed0/ckpt.pt",
+   "results/pinn0703_sparsity_n500_seed0/pinn_plots/predictions.png",
+   "results/pinn0703_sparsity_n500_seed0/pinn_plots/training_curves.png",
+   "results/pinn0703_sparsity_n500_seed1/ckpt.pt",
+   "results/pinn0703_sparsity_n500_seed1/pinn_plots/predictions.png",
+   "results/pinn0703_sparsity_n500_seed1/pinn_plots/training_curves.png"
+  ]
+ },
+ {
+  "commit": "011c512",
+  "date": "2026-07-09T15:38:10-05:00",
+  "subject": "Merge branch 'main' of https://github.com/isan1538/PGT-PINNs",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "4736be6f",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "0c028f9b",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998",
+   "PINN_NS.py": "9734f736",
+   "pinn_model.py": "265856cd",
+   "aggregate_multiseed.py": "94e7d53d",
+   "run_multiseed.sh": "d8558458",
+   "PINNs_navier_stokes_0707.py": "f3be41c7",
+   "generate_results_table.py": "081d4286"
+  },
+  "changed": []
+ },
+ {
+  "commit": "a5c627a",
+  "date": "2026-07-13T10:30:13-05:00",
+  "subject": "ni",
+  "scripts": {
+   "RPET_NS.py": "7d76fee8",
+   "rpet_model.py": "54a03b2b",
+   "rpet_utils.py": "ce7212e6",
+   "utils.py": "da82aca3",
+   "pet_model.py": "be9b3a87",
+   "RPET_NS_parameter_estimator.py": "117615cb",
+   "RPET_NS_parameter_estimator_final.py": "cff0b237",
+   "RPET_NS_parameter_estimator_final_fixed.py": "7e504492",
+   "RPET_PE_0531.py": "4736be6f",
+   "rpet_utils_0530.py": "4db8f1b0",
+   "RPET_PE_0622.py": "0c028f9b",
+   "historysave.py": "b74c92fc",
+   "plot_losses.py": "69652614",
+   "plot_re_estimate.py": "55a17998",
+   "PINN_NS.py": "9734f736",
+   "pinn_model.py": "265856cd",
+   "aggregate_multiseed.py": "94e7d53d",
+   "run_multiseed.sh": "d8558458",
+   "PINNs_navier_stokes_0707.py": "f3be41c7",
+   "generate_results_table.py": "081d4286"
+  },
+  "changed": [
+   "RPET.rar"
+  ]
+ }
+]

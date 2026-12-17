@@ -1,0 +1,6 @@
+# Large binaries stay on disk; see provenance/migration_manifest.csv and tools/restore.py
+*.pt
+*.mat
+*.rar
+__pycache__/
+runs_new/

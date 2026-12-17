@@ -1,0 +1,199 @@
+# PE-RPET — project memory for AI agents
+
+Read this, then [To Ehsan.md](To%20Ehsan.md). Paths are relative to the repository root
+(`D:\TXU\2027 Spring\PE-RPET`). Labels: **saved** = in an original artifact;
+**diagnostic** = computed at migration (2026-12-17) without retraining; **inferred** = reconstructed.
+
+## 1. Research question
+Can R-PET (Residual Physics-Embedded Transformer) recover the Reynolds number of 2D
+cylinder wake flow from a few scattered observations, while reconstructing u, v, p?
+A second question ran beside it: if the assumed Re is wrong and **not** trainable
+(150 instead of 100), does R-PET's learned correction reduce the damage?
+
+## 2. Current status
+- Summer 2026 work (runs 2026-05-19 to 2026-07-09) migrated here. No training since.
+- Headline, **saved**: plain PET (no learned correction) estimates Re best, 99.49 and 99.38
+  (0.5–0.6 % error). R-PET gives 92.2–97.2 in its 30,000- and 50,000-step runs (2.8–7.8 %).
+  Single seed (0) everywhere, settings not matched. See §7.
+- The original reconstruction scores use a flawed evaluation context (§8.1). Re estimates
+  are not affected by that flaw, because they come from training.
+- **Next step:** the matched PET vs R-PET experiment in §10. Nothing is running.
+
+## 3. Data and setup
+- `data/cylinder_nektar_wake.mat` (not in Git): Raissi et al. cylinder wake, 5,000 points ×
+  200 times, U = D = 1, reference **Re = 100, ν = 0.01**. SHA-256
+  `99d9e1f9da7d2dff113ff2723373237b455e2de6c6747ac681846fe86fbba3d0`.
+- Observations: `n_train` random (x,y,t) points with u, v **and p** (pressure labels are
+  used, unlike the classic PINN inverse setup). Collocation: `n_colloc` = 5,000 fresh
+  dataset coordinates per step, no labels.
+- Evaluation: snapshot index 100 only. There is no held-out test split.
+- Environment used at migration: `D:\anaconda3\python.exe`, torch 2.2.0+cu121,
+  RTX 3050 Ti 4 GB. Original runs used a remote Linux GPU (not recorded which).
+  On Windows set `PYTHONUTF8=1`, or training crashes on a `✓` print.
+
+## 4. Model and how Re is represented
+Code: [code/RPET_PE_0531.py](code/RPET_PE_0531.py) (inverse runs),
+[code/RPET_PE_0622.py](code/RPET_PE_0622.py) (forward and multiseed),
+[code/rpet_model.py](code/rpet_model.py), [code/rpet_utils.py](code/rpet_utils.py),
+[code/utils.py](code/utils.py).
+
+- Trainable scalar `raw_Re`; `Re = 1 + 299·sigmoid(raw_Re)` (range [1, 300]);
+  `nu = 1/Re`. Own AdamW group, `lr_Re` 1e-3, same warmup + cosine-to-zero schedule.
+- Re gets its gradient **only from the momentum residual** at collocation points:
+  `u_t + u u_x + v u_y + p_x − ν(u_xx+u_yy) = 0` (same for v), plus continuity.
+- The known heat-kernel attention bias also uses the current ν, but as a detached number:
+  no gradient flows to Re through attention.
+- `mode=physics` (PET): network + known bias + exact residual.
+  `mode=residual` (R-PET): adds `MissingPhysicsNet` δ(x,y,t,u,v,p,u_x,u_y,v_x,v_y,speed)
+  to both momentum residuals (penalty `w_delta_reg` = 1e-4) and a learned attention
+  correction (β = 0.1). `mode=pure`: data-driven base (PDE still on unless weights are 0).
+- Loss: `w_data·(u,v) + w_p·p + w_pde·momentum + w_cont·continuity + w_delta_reg·δ²`.
+- Trainable in inverse runs: all network weights + `raw_Re` (+ correction nets in R-PET).
+  In forward runs: network weights only; Re fixed at the assumed value.
+- Model: 6 layers, 8 heads, width 256, 5,999,366 parameters.
+- Why R-PET can be biased (hypothesis, not tested): δ can absorb part of the viscous
+  term, so ν is not uniquely determined.
+
+## 5. How the work progressed
+Source: `provenance/adapt_history_RPET.json` (ADAPT Git history), `results/ledger.csv`.
+
+| Date (2026) | What happened | Outcome |
+|---|---|---|
+| 05-19 – 05-25 | Forward R-PET built (`RPET_NS.py`); Test1–Test3 runs | rel L2 0.04–0.27 (old protocol) |
+| 05-30 – 05-31 | Re made trainable, start 20, `w_data = 0.1` | Estimates stuck low: 15.8 (1k steps) to 80.7 (20k) |
+| 05-31 – 06-01 | `w_data = 1.0`, longer runs, start 50 | PET 96.27 (10k), **99.49** (50k); R-PET 92.25 (30k) |
+| 06-02 – 06-10 | Sweep of starting Re; more points (1,200); warmup 10 vs 1,000 | R-PET 94.86–97.25; PET from 110 → **99.38** |
+| 06-22 – 07-03 | Forward study: assumed Re 100 vs 150, 5 seeds | §7.3 |
+| 07-01 – 07-09 | Coordinate-MLP PINN baselines, including inverse PINN | PINN estimates 57.0 / 65.7 |
+| 07-31 | Packaged copy made (`reference/packaged_release_2026-07-31/`) | code only, no new runs |
+
+`w_data` 0.1 → 1.0 coincides with estimates jumping into the 90s. Steps and dates also
+changed, so this is an observation, not an isolated ablation.
+
+## 6. Key files
+| Path | Content |
+|---|---|
+| `results/ledger.csv` | One row per checkpoint (78): settings, initial/assumed/estimated Re, errors, code commit |
+| `results/inverse/` | Re runs from the final folder (checkpoint, `run.json`, `re_history.csv`, plots) |
+| `results/recovered_from_git/runs/` | Earlier runs, each of which had been overwritten in `checkpoints/`; named date_commit_outdir |
+| `results/recovered_from_git/deleted_paths/` | Deleted folders (PE_Res120, PE_Res_new_110/130, PE_Residual, Test*) |
+| `results/forward/`, `results/multiseed/` | Fixed-Re runs; `forward/pinn0703_*` are inverse PINN runs |
+| `results/diagnostics/context_protocol.csv` | Original vs sparse-context scores (diagnostic) |
+| `results/tables/results_table.tex` | Summer 5-seed table (original protocol) |
+| `provenance/migration_manifest.csv` | Original path → new path, SHA-256, Git blob |
+| `provenance/code_versions/` | Every historical version of each script, named `name@blob8` |
+| `tools/verify.py`, `build_ledger.py`, `context_diagnostic.py`, `restore.py` | Checks and rebuilds |
+| `docs/notes/` | Summer slides and paper draft (contain errors, §8.3) |
+| `reference/adapt_paramest/` | Related ADAPT ν-estimation code; no saved results; not RPET |
+
+`script_inferred` in the ledger is inferred from dates and folders; checkpoints do not record it.
+
+## 7. Verified results
+Error % = |Re_est − 100| / 100 × 100. rel L2 = ‖pred − true‖₂ / ‖true‖₂ on snapshot 100,
+averaged over u, v, p. PSNR = 20·log10(max|true| / RMSE). "Known PDE residual" = mean
+squared momentum + continuity residual without δ, on snapshot 100, at the estimated ν.
+
+### 7.1 Re estimation, R-PET / PET (saved; all seed 0)
+| Run (checkpoint under `results/`) | Mode | Start Re | Points | Steps | Warmup | Re_est | Err % |
+|---|---|---|---|---|---|---|---|
+| `recovered_from_git/runs/2026-06-01_0bc75b2_PE_physics` | PET | 50 | 500 | 50k | 1000 | 99.49 | 0.51 |
+| `inverse/PE_delta0_init110` | PET | 110 | 500 | 50k | 10 | 99.38 | 0.62 |
+| `inverse/PE_Res110` (folder name misleading) | R-PET | **50** | 1200 | 50k | 1000 | 97.24 | 2.76 |
+| `inverse/PE_Res130` | R-PET | 130 | 1200 | 50k | 1000 | 96.76 | 3.24 |
+| `inverse/PE_Res90` | R-PET | 90 | 1200 | 50k | 1000 | 95.74 | 4.26 |
+| `inverse/PE_Res20` | R-PET | 20 | 1200 | 50k | 1000 | 95.14 | 4.86 |
+| `inverse/PE_Res_20` | R-PET | 20 | 1200 | 50k | 10 | 94.86 | 5.14 |
+| `recovered_from_git/runs/2026-06-02_905fd31_PE_Res110` | R-PET | 110 | 500 | 50k | 1000 | 93.92 | 6.08 |
+| `recovered_from_git/runs/2026-06-01_36b9cda_PE_Residual` | R-PET | 50 | 500 | 30k | 1000 | 92.25 | 7.75 |
+| `recovered_from_git/runs/2026-05-31_69497ca_PE_physics` | PET | 50 | 500 | 10k | 1000 | 96.27 | 3.73 |
+| `inverse/PE_Res50` | R-PET | 50 | 1200 | **5k** | 1000 | 77.02 | 22.98 |
+
+Shorter and `w_data = 0.1` runs are in the ledger. Estimates were still creeping upward
+when the learning rate reached zero (+0.05 to +0.3 over the last 20 % of logged steps in
+50k runs), so final values partly reflect the schedule.
+
+### 7.2 Inverse PINN (saved; `results/forward/pinn0703_*`, start 20)
+| Points | Re_est | Err % | rel L2 avg |
+|---|---|---|---|
+| 100 | 57.00 | 43.0 | 0.2089 |
+| 500 | 65.71 | 34.3 | 0.0827 |
+
+The "seed1" 500-point run is numerically identical to seed0: not an independent repeat.
+The script saved no arguments; its command is in the script's docstring. Different
+network, steps (20k) and learning rate, so it is not a matched baseline.
+
+### 7.3 Forward study, Re fixed at 100 or 150, 500 points, 20k steps (rel L2 avg, mean ± population std)
+| Model | Original, Re=100 | Original, Re=150 | Sparse, Re=100 (diagnostic) | Sparse, Re=150 (diagnostic) |
+|---|---|---|---|---|
+| PET (5 seeds) | 0.1532 ± 0.0916 | 0.1763 ± 0.0627 | 0.0051 ± 0.0012 | 0.0178 ± 0.0017 |
+| R-PET (5 seeds) | 0.1463 ± 0.0847 | 0.1556 ± 0.0840 | 0.0086 ± 0.0012 | 0.0133 ± 0.0033 |
+| PINN, `PINN_NS.py` (5 seeds) | 0.0186 ± 0.0010 | 0.0407 ± 0.0363 | — (no context) | — |
+
+Sources: `results/multiseed/*/ckpt_metrics.npy`, `results/forward/pinn_*_seed*/ckpt_metrics.npy`,
+`results/diagnostics/context_protocol.csv`. `pinn_uncertain_seed4` used **100** points, not
+500; seeds 0–3 average 0.0226. In the sparse columns R-PET is worse than PET on all five
+seeds at the correct Re and better on all five at the wrong Re. This is one snapshot and a
+protocol chosen after seeing the problem: treat it as a lead, not a result.
+
+## 8. Problems and unresolved questions
+1. **Evaluation context flaw.** `predict_full_snapshot` feeds the encoder every point of
+   snapshot 100 with its **true u, v**, then asks for u, v, p there. So u,v are not sparse
+   reconstruction. It is also unlike training (context = training points; with a single
+   time the causal mask leaves only the global token). The diagnostic (context = the run's
+   training points) reproduces all 52 saved scores under the original protocol and gives
+   much lower errors. `PE_Res_20` goes from 0.358 to 0.0019 (`python tools/verify.py
+   --reevaluate results/inverse/PE_Res_20/rpet_ns_20.pt`).
+2. **PET vs R-PET for Re is not controlled**: points (500/1200), warmup (10/1000), starts
+   and steps differ; one seed.
+3. **Summer slides are wrong in places** (`docs/notes/RPET_presentation_summer2026.pptx`):
+   "start 50 → 77.02" is the 5k-step run (the 50k run from 50 gave 97.24); "start 110 →
+   97.25" is really start 50; so the "outlier / multiple basins" conclusion has no support.
+   "R-PET is the only method that improves under wrong Re" holds for seed 0 only (5-seed
+   uncertain/certain ratio 1.065, original protocol). "PET/R-PET substantially outperform
+   PINN" is contradicted by the `PINN_NS.py` seeds under the original protocol.
+4. **Conflicting records**: folder `PE_Res110` holds a start-50 checkpoint but its PNGs show
+   a start-110 run ending near 96; the start-50 run's plots are in `PE_Res50/`, whose
+   checkpoint is the 5k-step run. Docstrings say `--mode physics` for a run saved as
+   `residual`. `EstTest1_RPET_delta` and `..._delta1e1` have identical settings and results.
+5. **Missing artifacts**: no console logs or shell history for any run; no checkpoint or
+   metrics for `PE_Res120` (plot: start 120, about 88 at 20k) or for the start-110 plot in
+   `PE_Res110/` (about 96; values read from the image only); `PE_Res_new_110` stopped at
+   12,200 steps, no metrics; exact script for runs before 05-31 20:30 not recorded;
+   GPU and library versions of the Summer runs not recorded.
+
+## 9. Commands
+From the repository root (PowerShell; torch needed for all but the first):
+```powershell
+python tools/verify.py
+python tools/verify.py --reevaluate
+python tools/build_ledger.py
+python tools/context_diagnostic.py
+python tools/restore.py
+```
+Original launch commands are in the docstrings of the `code/` scripts. The **saved
+arguments** beside each checkpoint (`run.json`) are authoritative where they differ.
+Aggregation: `cd code; python aggregate_multiseed.py --root ../results/multiseed`.
+Scripts default to `--data_path ../cylinder_nektar_wake.mat`; here pass
+`--data_path ../data/cylinder_nektar_wake.mat`.
+
+## 10. Next step (not run)
+Matched Re-estimation comparison. From `code/`, for `--mode physics` and `--mode residual`,
+`--Re_init 50` and `130`, seeds 0–2 (12 runs; more seeds if the gap is small):
+```powershell
+$env:PYTHONUTF8=1; python RPET_PE_0531.py --data_path ../data/cylinder_nektar_wake.mat --estimate_Re --Re_init 50 --mode physics --n_train 500 --steps 50000 --warmup 1000 --seed 0 --no_plot --out_dir ../runs_new/pet_i50_s0 --save_path ../runs_new/pet_i50_s0/ckpt.pt
+```
+Recorded training time per 50k run: about 5 h (PET, 500 points), about 10.6 h (R-PET, 1,200
+points). Before reporting reconstruction, change the evaluation context to the training
+points (as `tools/verify.py` does) in a new script copy. Optional follow-ups: `--w_p 0`
+(no pressure labels), and measuring how large δ is relative to the viscous term.
+
+## 11. Storage and provenance
+- Source: `D:\TXU\2026 Fall\ADAPT\RPET` (all 419 non-cache files **moved** here; they remain
+  in ADAPT Git commit `fec7cde`; restore with `git -C "D:\TXU\2026 Fall\ADAPT" checkout -- RPET`).
+  The deletions in ADAPT are uncommitted. Older backups, untouched:
+  `D:\TXU\2026 Summer\RPET`, `...\ADAPT\main\RPET`, `...\RPET.rar`.
+- Copied, not moved: the dataset, packaged release, `adapt_paramest`, the two notes.
+- Outside Git: `*.pt`, `*.mat`, `*.rar` (present on disk). `tools/restore.py` recovers them
+  by SHA-256. No remote is configured.
+- `D:\TXU\2026 Fall\R-PET` is a **different, later project** (four benchmarks); its NS
+  `--estimate_Re` path produced none of the results here.

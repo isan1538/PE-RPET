@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Multi-seed results ($n=5$) at $n_{\mathrm{train}}=500$. Mean$\pm$std over seeds $\{0,1,2,3,4\}$.}
+\label{tab:multiseed}
+\begin{tabular}{llccc}
+\toprule
+Model & Condition & Rel-L2 ($\downarrow$) & PSNR (dB, $\uparrow$) & PDE residual ($\downarrow$) \\
+\midrule
+PET & certain & 0.1532 $\pm$ 0.0916 & 26.64 $\pm$ 4.94 & 5.55e-03 $\pm$ 3.49e-03 \\
+PET & uncertain & 0.1763 $\pm$ 0.0627 & 24.69 $\pm$ 3.56 & 9.56e-03 $\pm$ 4.81e-03 \\
+RPET & certain & 0.1463 $\pm$ 0.0847 & 26.84 $\pm$ 4.81 & 5.57e-03 $\pm$ 4.29e-03 \\
+RPET & uncertain & 0.1556 $\pm$ 0.0840 & 26.59 $\pm$ 5.37 & 5.62e-03 $\pm$ 3.91e-03 \\
+\midrule
+PET & degradation ratio & \multicolumn{3}{c}{1.279 $\pm$ 0.271} \\
+R-PET & degradation ratio & \multicolumn{3}{c}{1.065 $\pm$ 0.174} \\
+\bottomrule
+\end{tabular}
+\end{table}

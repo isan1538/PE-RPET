@@ -1,0 +1,6 @@
+{
+ "checkpoint": "ckpt.pt",
+ "saved_step": 18000,
+ "args": null,
+ "note": "this script saved no args"
+}
