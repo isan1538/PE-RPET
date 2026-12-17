@@ -140,7 +140,8 @@ run folder.
 ### A safety note
 While searching I saw **GitHub access tokens written in plain text** in
 `D:\TXU\2026 Summer\useful command.txt` and `D:\TXU\2026 Fall\ADAPT\git commands.txt`.
-The second file is tracked by Git. I did not copy them here. Please revoke those tokens on
+The second file is tracked by Git in ADAPT and is in both of its GitHub remote branches
+(`origin/main` and `PE/main`, as last fetched). I did not copy them here. Please revoke those tokens on
 GitHub and make new ones.
 
 ### Next step

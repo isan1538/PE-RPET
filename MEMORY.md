@@ -17,6 +17,10 @@ A second question ran beside it: if the assumed Re is wrong and **not** trainabl
   Single seed (0) everywhere, settings not matched. See §7.
 - The original reconstruction scores use a flawed evaluation context (§8.1). Re estimates
   are not affected by that flaw, because they come from training.
+- Migration commit `c932791`; the move was completed after it and re-verified (678/678
+  checksums, restore tested on two checkpoints).
+- Security: GitHub tokens sit in plain text in ADAPT `git commands.txt` (pushed) and
+  `2026 Summer\useful command.txt`; the user was asked to revoke them. Never copy them here.
 - **Next step:** the matched PET vs R-PET experiment in §10. Nothing is running.
 
 ## 3. Data and setup
