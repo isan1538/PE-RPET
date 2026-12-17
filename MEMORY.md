@@ -22,6 +22,8 @@ A second question ran beside it: if the assumed Re is wrong and **not** trainabl
 - Security: GitHub tokens sit in plain text in ADAPT `git commands.txt` (pushed) and
   `2026 Summer\useful command.txt`; the user was asked to revoke them. Never copy them here.
 - **Next step:** the matched PET vs R-PET experiment in §10. Nothing is running.
+- 2026-12-17: new Darcy experiment (§12): estimate the source term f with PET and R-PET.
+  Code written and smoke-tested locally; **not yet run on the GPU, no results.**
 
 ## 3. Data and setup
 - `data/cylinder_nektar_wake.mat` (not in Git): Raissi et al. cylinder wake, 5,000 points ×
@@ -202,3 +204,20 @@ points (as `tools/verify.py` does) in a new script copy. Optional follow-ups: `-
   (`main` pushed 2026-12-17; the untracked `*.pt`/`*.mat`/`*.rar` files are not on GitHub).
 - `D:\TXU\2026 Fall\R-PET` is a **different, later project** (four benchmarks); its NS
   `--estimate_Re` path produced none of the results here.
+
+## 12. Darcy source-term estimation (added 2026-12-17, not yet run)
+- Code: `code/darcy_pe/` (`darcy_pe.py`, `run_darcy_pe_remote.sh`, `summarize_darcy_pe.py`,
+  README). Model code copied unchanged from R-PET commit `ebd0e78` (`rpet_darcy/SOURCE.md`).
+- Problem: `-div(a grad u) = f`, u = 0 on boundary; data `darcy_clean.npz` (R-PET project,
+  SHA-256 `60b9551f...c5f6`, not in this repo; on the GPU host under `~/RPET/RPET/code/darcy/data/`).
+  Unknown: scalar f, truth 1. f = exp(log_f), lr_f 5e-3, gradient only from the PDE term
+  (w_pde 0.01). R-PET adds delta(x,y,u,a) to the residual; delta can absorb a constant, so
+  it may bias f (hypothesis).
+- Reference: least-squares f of the true fields under the same stencil, f* = 0.9956
+  (diagnostic, resolution 41, smoke test); the 141-grid value is written to each `run.json`.
+- Start from R-PET data-stage checkpoints on the GPU host
+  (`~/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/{pet,rpet}_data/...`). Not on this PC.
+- Default matrix: pet/rpet x f_init 2.0/0.5 x seeds 0-2, 60 epochs, fp32. Command in
+  `code/darcy_pe/README.md`. Outputs go to `runs_new/darcy_pe/<RUN_TAG>/` (git-ignored).
+- Local check: both methods ran end to end at resolution 41 (2 epochs, from scratch);
+  laptop GPU is too small for full resolution (about 1 min per update, memory full).

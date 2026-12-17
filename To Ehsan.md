@@ -154,3 +154,40 @@ The repository is now on GitHub at https://github.com/isan1538/PE-RPET (branch `
 set as `origin`). The remote was empty, so nothing was overwritten. The large files that
 Git does not track (`*.pt` checkpoints, `*.mat` data, `*.rar`) stay on this computer only.
 I checked the pushed files for GitHub tokens and found none.
+
+## 2026-12-17: Darcy parameter estimation with PET and R-PET (code ready, not yet run)
+
+### What I built
+Code that treats one number in the Darcy equation as unknown and lets PET and R-PET find it.
+The equation is `-div(a grad u) = f`. I chose **f, the source term** (the right-hand side).
+The data were made with f = 1, so we know the answer. It is the only single number in the
+equation (the permeability a is a whole map per sample), so it plays the role Re played for
+the cylinder.
+
+Think of f as how hard the pump pushes. The model sees 1,000 sensor readings per sample and
+must reproduce the pressure field while obeying the equation. If its guess for f is wrong,
+the equation does not balance, and training moves the guess.
+
+### Why R-PET may struggle here
+R-PET has a small extra network that adds a "missing term" to the equation. That term can be
+a constant, which is exactly what f is. So R-PET can blame part of a wrong f on its missing
+term. This experiment tests whether that happens. It is a guess, not a result yet.
+
+### What is ready
+- `code/darcy_pe/darcy_pe.py`: one run (`--method pet` or `rpet`, `--f_init` = starting guess).
+- `code/darcy_pe/run_darcy_pe_remote.sh`: runs 12 jobs on the GPU server (PET and R-PET,
+  start at f = 2.0 and 0.5, seeds 0, 1, 2).
+- `code/darcy_pe/summarize_darcy_pe.py`: the results table and a plot of f over training.
+- Both methods start from the already-trained Darcy models of the R-PET project, which never
+  saw the equation, so they know nothing about f.
+- Checked: both methods run end to end on a small version on this laptop. The full size
+  needs the server.
+
+### How to run it on the server
+See `code/darcy_pe/README.md`. In short, on the GPU server:
+```bash
+cd ~/PE-RPET/code/darcy_pe
+RUN_TAG=main GPU=0 JOBS=4 bash run_darcy_pe_remote.sh 2>&1 | tee -a darcy_pe_main.out
+```
+The table appears in `~/PE-RPET/runs_new/darcy_pe/main/analysis/summary.md`.
+Expected time is my estimate: about 4 to 6 hours for all 12 runs.
