@@ -198,6 +198,7 @@ points (as `tools/verify.py` does) in a new script copy. Optional follow-ups: `-
   `D:\TXU\2026 Summer\RPET`, `...\ADAPT\main\RPET`, `...\RPET.rar`.
 - Copied, not moved: the dataset, packaged release, `adapt_paramest`, the two notes.
 - Outside Git: `*.pt`, `*.mat`, `*.rar` (present on disk). `tools/restore.py` recovers them
-  by SHA-256. No remote is configured.
+  by SHA-256. Remote `origin` = https://github.com/isan1538/PE-RPET.git
+  (`main` pushed 2026-12-17; the untracked `*.pt`/`*.mat`/`*.rar` files are not on GitHub).
 - `D:\TXU\2026 Fall\R-PET` is a **different, later project** (four benchmarks); its NS
   `--estimate_Re` path produced none of the results here.

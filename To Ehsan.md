@@ -148,3 +148,9 @@ GitHub and make new ones.
 Run PET and R-PET with **identical** settings: 500 points, 50,000 steps, warmup 1000,
 starts 50 and 130, three seeds each (12 runs, about 5 hours or more each). The exact command
 is in `MEMORY.md`, section 10. Score the flow with the training points only.
+
+## 2026-12-17: pushed to GitHub
+The repository is now on GitHub at https://github.com/isan1538/PE-RPET (branch `main`,
+set as `origin`). The remote was empty, so nothing was overwritten. The large files that
+Git does not track (`*.pt` checkpoints, `*.mat` data, `*.rar`) stay on this computer only.
+I checked the pushed files for GitHub tokens and found none.
