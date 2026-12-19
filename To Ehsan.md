@@ -202,3 +202,27 @@ swallows part of f, but PET is also wrong, so the cause is not yet known.
 Numbers are in `~/PE-RPET/runs_new/darcy_pe/main/analysis/summary.md` on the server (not yet
 copied to this computer). Next: look at `f_history.png` and `f_history.csv` per run, and check
 whether f* under the 141-grid stencil and the PDE residual of the pretrained fields explain 0.5.
+
+## 2026-12-18: can the equation alone find f? (oracle check, no model)
+I asked: if the pressure field were known, would the Darcy equation give f = 1? New script
+`code/darcy_pe/oracle_f_check.py` (results in `runs_new/darcy_pe/oracle/`, not in Git).
+- True fields give f = 0.9939, so f is findable (the 0.6 % is the grid's own error).
+- Adding random noise or random smooth errors to the fields, even 16 %, does not move f.
+- But a small *smoothing* of the fields does: 0.9 % error gives f = 0.61, 2.9 % gives 0.50.
+  PET ended at 0.506, so a slightly too-smooth field is a good suspect.
+- Reason, checked by computation: the average of the equation's left side over the square equals
+  the total flow through the edges of the square. So f depends only on how steep the model's
+  pressure is at the edges. A model that is a little too smooth near the edges gets f too small.
+- This is a suspect, not a proof for the real models. Next: freeze the trained PET and R-PET
+  models on the server and read f from their fields directly (Step 3), then test R-PET's extra
+  term (Step 4).
+
+## 2026-12-18: Step 3 script ready (read f from the frozen trained models)
+New `code/darcy_pe/frozen_f_check.py`. It takes a trained PET or R-PET, changes nothing in it,
+and computes the best f for its pressure field by simple averaging (no training). It prints it
+next to the same number for the true fields (0.994), and it splits f into the four edges of the
+square, so you can see where flow is lost. It also compares the model's error near the edges with
+its error in the middle. Tested here on a random model and on a tiny real checkpoint; it has not
+been run on the real server models yet. The command is in `code/darcy_pe/README.md`.
+What to look for: if the models trained only on data (before f was learned) already give f near
+0.5, then the data-stage fields cause the wrong f, and not the later joint training.

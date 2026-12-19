@@ -228,5 +228,25 @@ points (as `tools/verify.py` does) in a new script copy. Optional follow-ups: `-
   Reading: neither method recovers f. PET lands at the same wrong value from both starts
   (stable, not start-dependent); R-PET is worse and depends on the start, consistent with the
   delta-absorbs-a-constant hypothesis but not proof. Cause of PET's ~0.5 is untested.
+- **Steps 1-2 of the "find only f" check (2026-12-18, diagnostic, no model, local CPU):**
+  `code/darcy_pe/oracle_f_check.py` -> `runs_new/darcy_pe/oracle/` (git-ignored; key numbers here).
+  True train fields (819, res 141): f* = 0.9939 (all cells), 0.9919 (away from jumps).
+  Damaged true fields: amplitude error eps moves f by about eps (16 % -> 0.835/1.153); zero-mean
+  smooth or white-noise errors (even 16 % rel L2) leave f at 0.994; a Gaussian *blur* of only
+  0.9 % rel L2 (sigma 2 px) already gives f = 0.607, sigma 5 px (2.9 %) gives 0.504 = PET's result.
+  Why (checked numerically, exact match 0.9937 and 0.5033): sum of the conservative stencil
+  telescopes, so mean(L_h u) = total flux through the domain boundary / cells. f from the pooled
+  residual is set by the field's gradient at the boundary only. Models smooth/misplace that
+  gradient -> wrong f. Hypothesis for PET's 0.506, NOT yet shown for the real checkpoints.
+  Next: Step 3 (freeze the pretrained PET/R-PET checkpoints on the GPU host, closed-form
+  f = mean(L_h u_hat)), Step 4 (R-PET delta and f together).
+- **Step 3 built, not yet run on the GPU host:** `code/darcy_pe/frozen_f_check.py` (smoke-tested
+  locally: random init at res 41 and a tiny real R-PET checkpoint; edge fluxes sum to f_closed).
+  Command in `code/darcy_pe/README.md`. Expect: data-stage PET gives f_closed near 0.5 if the
+  boundary-flux explanation holds; compare with the final.pt models and the true-field 0.994.
+- Attention (code reading): PET = Green-function bias in self-attention among sensor tokens
+  (`square_green_bias`, alpha 0.5); R-PET adds `ResidualAttentionBias` (strength 0.1, starts at
+  zero) on that same self-attention bias. Cross-attention (queries -> sensors) has no physics
+  bias in our runs (`cross_bias` default none, never set in `darcy_pe.py`).
 - Local check: both methods ran end to end at resolution 41 (2 epochs, from scratch);
   laptop GPU is too small for full resolution (about 1 min per update, memory full).

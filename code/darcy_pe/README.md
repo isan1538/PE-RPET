@@ -55,3 +55,20 @@ R-PET venv `~/RPET/RPET/.venv-gpu` and expects the R-PET clone at `~/RPET/RPET`
 Time (estimate, not measured on the A6000): the benchmark's fp16 physics stage took about
 22 s per epoch there; fp32 with two PDE fields per step should be 3-4x slower, so roughly
 1-1.5 h per run alone, and about 4-6 h for the 12 runs with JOBS=4.
+
+## "Find only f" checks (no training of f)
+| Script | Question |
+|---|---|
+| `oracle_f_check.py` | Steps 1-2: f from the TRUE fields, and from damaged true fields (blur, scale, noise). CPU, minutes. |
+| `frozen_f_check.py` | Step 3: freeze a trained PET / R-PET and read f = mean(L_h u_hat) from its field; splits f into the four edge fluxes and reports edge vs interior error. |
+
+Why the edges: the conservative stencil telescopes, so mean(L_h u) is the total flux through the
+boundary divided by the cell count. A field that is too smooth at the edges gives f too small.
+```bash
+cd ~/PE-RPET/code/darcy_pe && git pull
+R=~/RPET/RPET/code; D=$R/runs_remote/full/darcy/nobs_1000
+python frozen_f_check.py --data_path $R/darcy/data/darcy_clean.npz --out_dir ../../runs_new/darcy_pe/frozen \
+  --ckpt pet:pet_data_s0=$D/pet_data/pet/seed_0/best.pt --ckpt rpet:rpet_data_s0=$D/rpet_data/rpet/seed_0/best.pt \
+  --ckpt pet:pet_final_f2.0_s0=../../runs_new/darcy_pe/main/pet_f2.0_s0/final.pt \
+  --ckpt rpet:rpet_final_f2.0_s0=../../runs_new/darcy_pe/main/rpet_f2.0_s0/final.pt
+```
