@@ -240,3 +240,14 @@ Leading suspect: the equation error right at the permeability jumps, which the c
 96 % of the reference residual; while f is wrong, the network bends the field to fit it.
 Next experiments (all use existing code): freeze the network and train only f; joint training
 with `--exclude_jump_cells`; joint training starting from f = 0.936.
+
+## 2026-12-19: follow-up runs ready (f-only from several starts, joint training from a good f)
+New option `--freeze_network` in `darcy_pe.py` (only f learns; the network is untouched) and a
+launcher `code/darcy_pe/run_darcy_followups.sh` that runs two stages one after the other on the
+GPU server:
+1. f only, network frozen, starting guesses 0.3, 0.936, 2.0, 4.0 (PET and R-PET, 10 epochs).
+   If f finds itself, all start points should end near 0.936.
+2. Joint training (network and f together) starting from a good f, 0.936 and 1.0 (PET and R-PET,
+   60 epochs, one seed). The question: does the pressure error still jump from 1.2 % to 16 %?
+Tested only on a small laptop run (f moved, nothing broke). I did not use the laptop GPU: the
+trained models live on the server and the full-size run filled the 4 GB card earlier.

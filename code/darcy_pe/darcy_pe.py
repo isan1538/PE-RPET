@@ -316,6 +316,10 @@ def train(args: argparse.Namespace) -> dict:
     model = build_model(args).to(device)
     init_info = load_weights(model, ckpt) if ckpt is not None else None
     fparam = FParam(args.f_init).to(device)
+    if args.freeze_network:
+        # f-only mode: the network (and R-PET's correction nets) stay exactly as loaded, in eval
+        # mode (no dropout). No graph is built through them, so f is the only thing that learns.
+        model.requires_grad_(False)
 
     ref = {split: reference_f(ds[split], device) for split in ("train", "val")}
     record = {
@@ -377,7 +381,7 @@ def train(args: argparse.Namespace) -> dict:
         te = time.perf_counter()
         sums = np.zeros(3)
         nb = 0
-        model.train()
+        model.eval() if args.freeze_network else model.train()
         for bi, batch in enumerate(train_loader):
             batch = {k: v.to(device, non_blocking=True) for k, v in batch.items()}
             boundary = (bi + 1) % args.grad_accum == 0 or bi + 1 == len(train_loader)
@@ -465,6 +469,8 @@ def make_parser() -> argparse.ArgumentParser:
     p.add_argument("--f_init", type=float, default=2.0, help="starting guess for f (truth 1.0)")
     p.add_argument("--f_true", type=float, default=1.0, help="used for reporting only")
     p.add_argument("--lr_f", type=float, default=5e-3)
+    p.add_argument("--freeze_network", action="store_true",
+                   help="learn ONLY f: network and corrections frozen (eval mode); use with --init_checkpoint")
     # data
     p.add_argument("--resolution", type=int, default=141)
     p.add_argument("--n_obs", type=int, default=1000)

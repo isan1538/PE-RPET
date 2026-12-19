@@ -260,6 +260,13 @@ points (as `tools/verify.py` does) in a new script copy. Optional follow-ups: `-
   untested; leading suspect: PDE residual at permeability-jump cells (code comment: 96 % of the
   reference residual) while f is still wrong. Next: (a) f-only (`--lr 0`), (b) joint with
   `--exclude_jump_cells`, (c) joint starting from f_init 0.936.
+- **Follow-ups built (2026-12-19), not yet run:** `darcy_pe.py --freeze_network` (f-only: params
+  frozen, eval mode; smoke-tested: f moves, no error) and `code/darcy_pe/run_darcy_followups.sh`.
+  Stage 1 `fonly` (RUN_TAG): pet+rpet x f_init 0.3/0.936/2.0/4.0, seed 0, 10 epochs, frozen
+  network; expect all near 0.936. Stage 2 `goodstart`: joint training, pet+rpet x f_init
+  0.936/1.0, seed 0, 60 epochs (extend seeds with SEEDS_G="0 1 2", resumable). Outputs
+  `runs_new/darcy_pe/{fonly,goodstart}/`. Local 4 GB GPU not used: the data-stage checkpoints are
+  only on the GPU host and full resolution filled the card.
 - Attention (code reading): PET = Green-function bias in self-attention among sensor tokens
   (`square_green_bias`, alpha 0.5); R-PET adds `ResidualAttentionBias` (strength 0.1, starts at
   zero) on that same self-attention bias. Cross-attention (queries -> sensors) has no physics
