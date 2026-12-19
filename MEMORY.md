@@ -244,6 +244,22 @@ points (as `tools/verify.py` does) in a new script copy. Optional follow-ups: `-
   locally: random init at res 41 and a tiny real R-PET checkpoint; edge fluxes sum to f_closed).
   Command in `code/darcy_pe/README.md`. Expect: data-stage PET gives f_closed near 0.5 if the
   boundary-flux explanation holds; compare with the final.pt models and the true-field 0.994.
+- **Step 3 RESULT (run on GPU host 2026-12-18; table in `~/PE-RPET/runs_new/darcy_pe/frozen/frozen_f_check.md`,
+  seed 0, f_closed = mean(L_h u_hat); true fields 0.9939 train / 0.9942 val):**
+  | checkpoint | train f_closed | train rel L2 | edge-band / core rel L2 (val) |
+  |---|---|---|---|
+  | pet_data_s0 (before any f training) | 0.9362 | 0.0121 | 0.0039 / 0.0125 |
+  | rpet_data_s0 | 0.9358 | 0.0121 | 0.0039 / 0.0125 |
+  | pet_final_f2.0_s0 (after joint training) | 0.5023 | 0.1581 | 0.0931 / 0.1255 |
+  | rpet_final_f2.0_s0 | 0.3570 | 0.1584 | 0.0975 / 0.1225 |
+  Reading: the data-stage fields are good (1.2 % error) and with the network frozen f is found to
+  0.936 (6.4 % low; stencil floor 0.6 %), PET = R-PET. The wrong f (0.50 / 0.36) appears only after
+  joint training, which also worsens the field 13x (rel L2 0.012 -> 0.158), edge fluxes all about
+  halved. This REFUTES the earlier "pretrained field slightly too smooth" suspicion (data-stage error
+  is not blur-like: 1.2 % error gives 0.936, blur of 0.9 % gave 0.61). Cause of the degradation is
+  untested; leading suspect: PDE residual at permeability-jump cells (code comment: 96 % of the
+  reference residual) while f is still wrong. Next: (a) f-only (`--lr 0`), (b) joint with
+  `--exclude_jump_cells`, (c) joint starting from f_init 0.936.
 - Attention (code reading): PET = Green-function bias in self-attention among sensor tokens
   (`square_green_bias`, alpha 0.5); R-PET adds `ResidualAttentionBias` (strength 0.1, starts at
   zero) on that same self-attention bias. Cross-attention (queries -> sensors) has no physics

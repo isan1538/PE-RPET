@@ -226,3 +226,17 @@ its error in the middle. Tested here on a random model and on a tiny real checkp
 been run on the real server models yet. The command is in `code/darcy_pe/README.md`.
 What to look for: if the models trained only on data (before f was learned) already give f near
 0.5, then the data-stage fields cause the wrong f, and not the later joint training.
+
+## 2026-12-18: Step 3 result, and it overturns my earlier guess
+I ran the frozen check on the server (seed 0). Best f read straight from each model's field:
+- Models trained on data only (before f was learned): **f = 0.936** for both PET and R-PET. Their
+  fields are good (error 1.2 %). So when the network is frozen, "only find f" works to within 6 %.
+- The same models after joint training: **PET 0.502, R-PET 0.357**, and the pressure error jumps
+  from 1.2 % to 15.8 %. Flow through all four edges falls to about half.
+So the wrong f is made during joint training, not by the pretrained fields. My earlier
+suspicion (field too smooth) was wrong for these models, and the "R-PET's extra term absorbs f"
+idea is not needed to explain PET's failure. Why joint training wrecks the field is not known yet.
+Leading suspect: the equation error right at the permeability jumps, which the code notes makes up
+96 % of the reference residual; while f is wrong, the network bends the field to fit it.
+Next experiments (all use existing code): freeze the network and train only f; joint training
+with `--exclude_jump_cells`; joint training starting from f = 0.936.
