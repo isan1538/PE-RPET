@@ -219,5 +219,14 @@ points (as `tools/verify.py` does) in a new script copy. Optional follow-ups: `-
   (`~/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/{pet,rpet}_data/...`). Not on this PC.
 - Default matrix: pet/rpet x f_init 2.0/0.5 x seeds 0-2, 60 epochs, fp32. Command in
   `code/darcy_pe/README.md`. Outputs go to `runs_new/darcy_pe/<RUN_TAG>/` (git-ignored).
+- **Results (run 2026-12-18 on the GPU host, RUN_TAG=main, 12 runs, JOBS=4, 09:30–17:26; saved on
+  the host in `~/PE-RPET/runs_new/darcy_pe/main/analysis/summary.md`, not copied here yet).**
+  Truth f = 1; f* = 0.9939. f_hat mean ± sd over seeds 0–2 (err % vs 1):
+  PET 0.5058 ± 0.0019 (49.4 %) from f_init 0.5 and 0.5057 ± 0.0019 (49.4 %) from 2.0;
+  R-PET 0.0586 ± 0.0152 (94.1 %) from 0.5 and 0.3177 ± 0.0396 (68.2 %) from 2.0.
+  Test rel L2 about 0.1585–0.1588 for all four (reconstruction is not what differs).
+  Reading: neither method recovers f. PET lands at the same wrong value from both starts
+  (stable, not start-dependent); R-PET is worse and depends on the start, consistent with the
+  delta-absorbs-a-constant hypothesis but not proof. Cause of PET's ~0.5 is untested.
 - Local check: both methods ran end to end at resolution 41 (2 epochs, from scratch);
   laptop GPU is too small for full resolution (about 1 min per update, memory full).

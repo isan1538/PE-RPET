@@ -191,3 +191,14 @@ RUN_TAG=main GPU=0 JOBS=4 bash run_darcy_pe_remote.sh 2>&1 | tee -a darcy_pe_mai
 ```
 The table appears in `~/PE-RPET/runs_new/darcy_pe/main/analysis/summary.md`.
 Expected time is my estimate: about 4 to 6 hours for all 12 runs.
+
+## 2026-12-18: Darcy experiment finished on the GPU server
+All 12 runs completed (about 8 hours, 4 at a time). The true f is 1. Neither model found it:
+PET ended near 0.506 from both starting guesses (about 49 % off); R-PET ended at 0.06 from
+start 0.5 and 0.32 from start 2.0 (68 to 94 % off). The reconstructed pressure field was
+equally good for all four settings (test error about 0.159), so the models fit the data but
+read f wrongly. R-PET being worse and start-dependent fits the guess that its extra term
+swallows part of f, but PET is also wrong, so the cause is not yet known.
+Numbers are in `~/PE-RPET/runs_new/darcy_pe/main/analysis/summary.md` on the server (not yet
+copied to this computer). Next: look at `f_history.png` and `f_history.csv` per run, and check
+whether f* under the 141-grid stencil and the PDE residual of the pretrained fields explain 0.5.
