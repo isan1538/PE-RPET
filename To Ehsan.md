@@ -256,3 +256,6 @@ trained models live on the server and the full-size run filled the 4 GB card ear
 - f-only runs: all starts (0.3, 0.936, 2.0) end at 0.936; PET = R-PET. Start 4.0 ended at 1.04 (likely needs more epochs, untested).
 - Joint training from a good f still fails: f falls to 0.50 (PET) or 0.08 (R-PET) and field error rises from 0.013 to 0.158. So the bad start was not the cause.
 - Next idea: leave permeability-jump cells out of the physics term and rerun joint training.
+
+## 2026-12-19 - two new follow-up runs built (not run yet)
+- A: alternate training (3 epochs f only, 3 epochs network only, repeat). B: joint training that ignores cells next to permeability jumps. Launcher: code/darcy_pe/run_darcy_followups2.sh.

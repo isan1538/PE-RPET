@@ -356,7 +356,9 @@ def train(args: argparse.Namespace) -> dict:
         p = (step - warm) / max(total - warm, 1)
         return args.min_lr_ratio + (1 - args.min_lr_ratio) * 0.5 * (1 + math.cos(math.pi * p))
 
-    sched = torch.optim.lr_scheduler.LambdaLR(optimizer, factor)
+    # --alternate: f keeps a constant lr (its phases are short and late ones must still be able to move it)
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        optimizer, [factor, (lambda step: 1.0) if args.alternate else factor])
     use_scaler = args.amp and args.amp_dtype == "fp16" and device.type == "cuda"
     scaler = (torch.amp.GradScaler("cuda", enabled=use_scaler) if hasattr(torch.amp, "GradScaler")
               else torch.cuda.amp.GradScaler(enabled=use_scaler))
@@ -367,7 +369,7 @@ def train(args: argparse.Namespace) -> dict:
                  "mean_residual", "mean_delta", "f_ls_batch"])
     fw.writerow([0, 0, float(fparam()), 0, 0, "", "", "", "", "", ""])
     eh_fields = ["epoch", "f_hat", "f_err_pct", "data_loss", "pde_loss", "bc_loss", "val_relative_l2",
-                 "val_pde_mse_f_hat", "val_f_ls_pred", "seconds"]
+                 "val_pde_mse_f_hat", "val_f_ls_pred", "seconds", "phase"]
     eh = (out / "history.csv").open("w", newline="", encoding="utf-8")
     ew = csv.DictWriter(eh, fieldnames=eh_fields)
     ew.writeheader()
@@ -381,7 +383,16 @@ def train(args: argparse.Namespace) -> dict:
         te = time.perf_counter()
         sums = np.zeros(3)
         nb = 0
-        model.eval() if args.freeze_network else model.train()
+        phase = "joint"
+        if args.alternate:
+            # f phase: network frozen (eval), only f learns.  net phase: f frozen, network learns.
+            f_phase = (epoch - 1) % (args.f_epochs + args.net_epochs) < args.f_epochs
+            phase = "f" if f_phase else "net"
+            model.requires_grad_(not f_phase)
+            fparam.requires_grad_(f_phase)
+            model.eval() if f_phase else model.train()
+        else:
+            model.eval() if args.freeze_network else model.train()
         for bi, batch in enumerate(train_loader):
             batch = {k: v.to(device, non_blocking=True) for k, v in batch.items()}
             boundary = (bi + 1) % args.grad_accum == 0 or bi + 1 == len(train_loader)
@@ -418,13 +429,13 @@ def train(args: argparse.Namespace) -> dict:
         row = {"epoch": epoch, "f_hat": f_now, "f_err_pct": 100 * abs(f_now - args.f_true) / args.f_true,
                "data_loss": sums[0] / nb, "pde_loss": sums[1] / nb, "bc_loss": sums[2] / nb,
                "val_relative_l2": "", "val_pde_mse_f_hat": "", "val_f_ls_pred": "",
-               "seconds": time.perf_counter() - te}
+               "seconds": time.perf_counter() - te, "phase": phase}
         if epoch % args.eval_every == 0 or epoch == args.epochs or (args.max_updates and update >= args.max_updates):
             v = evaluate(args, model, fparam, val_loader, coords, obs_idx, u_scale, device)
             row.update(val_relative_l2=v["relative_l2"], val_pde_mse_f_hat=v["pde_residual_mse_at_f_hat"],
                        val_f_ls_pred=v["f_ls_from_prediction"])
         ew.writerow(row); eh.flush()
-        print(f"epoch {epoch:4d}  f_hat {f_now:.5f}  err {row['f_err_pct']:.2f}%  data {row['data_loss']:.3e}  "
+        print(f"epoch {epoch:4d} [{phase}]  f_hat {f_now:.5f}  err {row['f_err_pct']:.2f}%  data {row['data_loss']:.3e}  "
               f"pde {row['pde_loss']:.3e}  val_relL2 {row['val_relative_l2']}  ({row['seconds']:.0f}s)", flush=True)
         if args.max_updates and update >= args.max_updates:
             break
@@ -471,6 +482,11 @@ def make_parser() -> argparse.ArgumentParser:
     p.add_argument("--lr_f", type=float, default=5e-3)
     p.add_argument("--freeze_network", action="store_true",
                    help="learn ONLY f: network and corrections frozen (eval mode); use with --init_checkpoint")
+    p.add_argument("--alternate", action="store_true",
+                   help="alternate phases: --f_epochs of f-only (network frozen), then --net_epochs of "
+                        "network-only training (f frozen), repeated; use an epoch count ending in an f phase")
+    p.add_argument("--f_epochs", type=int, default=3)
+    p.add_argument("--net_epochs", type=int, default=3)
     # data
     p.add_argument("--resolution", type=int, default=141)
     p.add_argument("--n_obs", type=int, default=1000)

@@ -278,3 +278,7 @@ points (as `tools/verify.py` does) in a new script copy. Optional follow-ups: `-
 - Stage 1 (f only, frozen net, 10 ep): f_init 0.3/0.936/2.0 -> 0.936-0.937 (PET and R-PET equal); f_init 4.0 -> 1.037 (probably not converged in 10 ep, untested). Val rel L2 0.013 unchanged.
 - Stage 2 (joint from good f, 60 ep): PET f=0.504, R-PET f=0.080/0.087; test rel L2 0.158 (was 0.0129 before joint). Good start does NOT fix it; joint training itself degrades field and f.
 - Suspect (untested): PDE residual at permeability-jump cells. Next: --exclude_jump_cells joint run (not built); frozen_f_check on goodstart final.pt; longer stage-1 from f=4.
+
+### Follow-up 2 built (2026-12-19), NOT yet run
+- darcy_pe.py: new --alternate (--f_epochs 3 --net_epochs 3): f-only phase (net frozen) then net-only phase (f frozen, lr_f constant), history.csv has `phase` column. Smoke-tested on CPU (field unchanged in f phase, f unchanged in net phase).
+- code/darcy_pe/run_darcy_followups2.sh: stage A `alternate` (63 epochs, ends on f phase) and stage B `nojump` (joint, --exclude_jump_cells, 60 ep); PET/R-PET x f_init 0.936, 2.0, seed 0. Results to runs_new/darcy_pe/{alternate,nojump}/.
