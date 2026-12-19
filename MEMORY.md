@@ -273,3 +273,8 @@ points (as `tools/verify.py` does) in a new script copy. Optional follow-ups: `-
   bias in our runs (`cross_bias` default none, never set in `darcy_pe.py`).
 - Local check: both methods ran end to end at resolution 41 (2 epochs, from scratch);
   laptop GPU is too small for full resolution (about 1 min per update, memory full).
+
+### Darcy follow-up results (2026-12-19, server, seed 0; read from terminal, not copied into repo)
+- Stage 1 (f only, frozen net, 10 ep): f_init 0.3/0.936/2.0 -> 0.936-0.937 (PET and R-PET equal); f_init 4.0 -> 1.037 (probably not converged in 10 ep, untested). Val rel L2 0.013 unchanged.
+- Stage 2 (joint from good f, 60 ep): PET f=0.504, R-PET f=0.080/0.087; test rel L2 0.158 (was 0.0129 before joint). Good start does NOT fix it; joint training itself degrades field and f.
+- Suspect (untested): PDE residual at permeability-jump cells. Next: --exclude_jump_cells joint run (not built); frozen_f_check on goodstart final.pt; longer stage-1 from f=4.

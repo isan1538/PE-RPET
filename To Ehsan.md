@@ -251,3 +251,8 @@ GPU server:
    60 epochs, one seed). The question: does the pressure error still jump from 1.2 % to 16 %?
 Tested only on a small laptop run (f moved, nothing broke). I did not use the laptop GPU: the
 trained models live on the server and the full-size run filled the 4 GB card earlier.
+
+## 2026-12-19 - follow-up runs finished
+- f-only runs: all starts (0.3, 0.936, 2.0) end at 0.936; PET = R-PET. Start 4.0 ended at 1.04 (likely needs more epochs, untested).
+- Joint training from a good f still fails: f falls to 0.50 (PET) or 0.08 (R-PET) and field error rises from 0.013 to 0.158. So the bad start was not the cause.
+- Next idea: leave permeability-jump cells out of the physics term and rerun joint training.
