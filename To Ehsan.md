@@ -267,3 +267,16 @@ trained models live on the server and the full-size run filled the 4 GB card ear
 ## 2026-12-19 - results pulled and checked
 - Server results match the tables. In the alternating runs the first network phase alone already raised the field error from 0.013 to 0.22.
 - Control still needed: continue training with the physics weight set to 0.
+
+## 2026-12-20 - Review of saved Darcy and Reynolds results
+The Darcy runs are complete through the December 19 follow-ups. No new training today.
+New diagnostic from the last logged training windows in [low start](runs_new/darcy_pe/nojump/rpet_f0.936_s0/f_history.csv) and [high start](runs_new/darcy_pe/nojump/rpet_f2.0_s0/f_history.csv):
+the field alone implies f = 0.8153 and 0.8159. The average learned correction is -0.1475 and +0.0254, while fitted f ends at 0.6742 and 0.8478. These are window averages alongside final estimates, not exact checkpoint identities. The correction appears to trade off with f. This does not explain the pressure damage in plain PET.
+Next compare the same PET restart with and without PDE loss (--w_pde 0, pressure only for scoring), then repeat both no-jump R-PET starts with --no_equation_correction and attention kept on. Compare against [frozen](runs_new/darcy_pe/fonly/analysis/summary.md) across seeds. Matched Reynolds comparison remains pending.
+I used Get-Content, Import-Csv and Select-String to check the [Reynolds ledger](results/ledger.csv), Darcy run.json settings, summaries, training histories and [loss code](code/darcy_pe/darcy_pe.py). The goal was to see why estimates change. The first test checks whether restarting alone hurts pressure. The second checks whether the extra correction takes over part of the source. Only the two project notes changed.
+
+## 2026-12-20 - Claude implementation handoff
+Prepared [Claude_PE_RPET.md](Claude_PE_RPET.md) with PowerShell Set-Content after checking the notes and launcher with Get-Content. It separates coding from scientific review and specifies which logs to return. The next task is the PET restart control only. No experiment was implemented or run. Later stages require Ehsan's explicit instruction.
+
+## 2026-12-20 - PE plan Step 1A code built (not run)
+Following [Claude_PE_RPET.md](Claude_PE_RPET.md), I built only Step 1A: continue plain PET from the original pretrained checkpoint with the physics weight at 0, f frozen at 0.936, seed 0. New files in `code/darcy_pe/` (old scripts untouched): `darcy_pe_v2.py`, `pe_plan_common.py`, `pe_plan_preflight.py`, `run_pe_plan_step1a.sh`, `collect_pe_plan.py`, `test_pe_plan_step1a.py`. The test script passed on the laptop: v2 matches the old script exactly update by update, f stays bit-for-bit fixed, and the physics term adds exactly zero gradient. Nothing was run on the GPU, pushed or committed by me. Next: you commit/push, pull on the server, run the preflight, run Step 1A, collect, and send the archive for review. Later steps wait for your instruction.

@@ -297,3 +297,21 @@ points (as `tools/verify.py` does) in a new script copy. Optional follow-ups: `-
 - runs_new/darcy_pe/{fonly,goodstart,alternate,nojump,frozen}/.
 - alternate history.csv (pet/rpet f0.936): the FIRST net phase (epochs 4-6, f fixed 0.942) already raises val rel L2 0.013 -> 0.22. So the damage is immediate, not a gradual round-by-round build-up (corrects the earlier inference).
 - Missing control: same continuation with --w_pde 0, to separate the physics term from the training restart (new optimizer on a converged net). Not run.
+
+## 2026-12-20 - Review of saved Darcy and Reynolds results
+The Darcy runs are complete through the December 19 follow-ups. No new training today.
+New diagnostic from the last logged training windows in [low start](runs_new/darcy_pe/nojump/rpet_f0.936_s0/f_history.csv) and [high start](runs_new/darcy_pe/nojump/rpet_f2.0_s0/f_history.csv):
+the field alone implies f = 0.8153 and 0.8159. The average learned correction is -0.1475 and +0.0254, while fitted f ends at 0.6742 and 0.8478. These are window averages alongside final estimates, not exact checkpoint identities. The correction appears to trade off with f. This does not explain the pressure damage in plain PET.
+Next compare the same PET restart with and without PDE loss (--w_pde 0, pressure only for scoring), then repeat both no-jump R-PET starts with --no_equation_correction and attention kept on. Compare against [frozen](runs_new/darcy_pe/fonly/analysis/summary.md) across seeds. Matched Reynolds comparison remains pending.
+
+## 2026-12-20 - Claude implementation handoff
+Prepared [Claude_PE_RPET.md](Claude_PE_RPET.md) with PowerShell Set-Content after checking the notes and launcher with Get-Content. It separates coding from scientific review and specifies which logs to return. The next task is the PET restart control only. No experiment was implemented or run. Later stages require Ehsan's explicit instruction.
+
+## 13. PE plan, Step 1A (restart control) — implemented and tested locally; NOT yet run (2026-12-20)
+Plan file: [Claude_PE_RPET.md](Claude_PE_RPET.md) (approved five-step plan; Ehsan alone advances steps). Only Step 1A exists.
+- **Implemented (new files, `code/darcy_pe/`; `darcy_pe.py` untouched):** `darcy_pe_v2.py` (training; reuses `dp.losses`, same optimizer/schedule/batch order; adds epoch-0 + epochs 1,3,6,5k,end measurements, frozen f, zero-physics-gradient check, final diagnostics on reloaded `final.pt`), `pe_plan_common.py` (field/interface/mask statistics, gradient diagnostics, hashes), `pe_plan_preflight.py`, `run_pe_plan_step1a.sh` (preflight / run / status, no overwriting, `RESTART=1` moves a partial run aside), `collect_pe_plan.py` (archive + validation), `test_pe_plan_step1a.py`.
+- **Tested (laptop CPU, tiny model, `test_pe_plan_step1a.py`, all PASS):** statistics against closed-form cases; v2 with w_pde 0.01 and trainable f is bit-identical to `darcy_pe.py` at every update (f, data, bc, pde losses); with w_pde 0 + frozen f: data/bc losses identical to the reference w_pde 0 run, f bitwise unchanged, physics adds exactly 0 gradient while raw physics gradient is non-zero; reloaded checkpoint equals memory weights; refuses to overwrite; `--plan_step 1A` rejects w_pde != 0. Collector and preflight exercised on smoke output (failures on laptop GPU/checkpoint are expected).
+- **Executed:** nothing on the GPU. **Pending:** commit/push/pull, preflight, run, collect (Ehsan), then ChatGPT review.
+- Run layout: `runs_new/pe_plan/step_1A/pet/restart_control_wpde0/seed_0/` (+ `_launch/`); archives in `runs_new/pe_plan/_collected/`.
+- Known difference from the reference run (also in run.json `rng_note`): evaluations use no DataLoader and run in `fork_rng`, so dropout masks after the first reference evaluation (epoch 5) can differ from the goodstart run. Batch order is unchanged.
+- Runtime not measured. Reference goodstart run: 9169 s with 4 jobs sharing one A6000, peak 7.3 GB ([result](runs_new/darcy_pe/goodstart/pet_f0.936_s0/result.json)).
