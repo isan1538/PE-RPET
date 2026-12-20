@@ -282,3 +282,13 @@ points (as `tools/verify.py` does) in a new script copy. Optional follow-ups: `-
 ### Follow-up 2 built (2026-12-19), NOT yet run
 - darcy_pe.py: new --alternate (--f_epochs 3 --net_epochs 3): f-only phase (net frozen) then net-only phase (f frozen, lr_f constant), history.csv has `phase` column. Smoke-tested on CPU (field unchanged in f phase, f unchanged in net phase).
 - code/darcy_pe/run_darcy_followups2.sh: stage A `alternate` (63 epochs, ends on f phase) and stage B `nojump` (joint, --exclude_jump_cells, 60 ep); PET/R-PET x f_init 0.936, 2.0, seed 0. Results to runs_new/darcy_pe/{alternate,nojump}/.
+
+### Follow-up 2 results (2026-12-19, server, seed 0; read from terminal, not copied into repo)
+| run | PET f (start .936 / 2.0) | R-PET f | test rel L2 |
+|---|---|---|---|
+| frozen f-only (ref) | 0.937 / 0.936 | 0.936 / 0.936 | 0.0129 |
+| plain joint (goodstart, ref) | 0.504 (starts .936, 1.0) | 0.080 / 0.087 (starts .936, 1.0) | 0.158 |
+| alternate (63 ep) | 0.471 / 0.471 | 0.600 / 0.611 | 0.169 |
+| joint, no jump cells (60 ep) | 0.848 / 0.848 | 0.674 / 0.848 | 0.057-0.059 |
+- Alternating does not help. Excluding jump cells helps a lot but field is still ~4x worse than frozen. R-PET no-jump f depends on start (one seed, unexplained).
+- Inferred, not checked in history.csv: the physics term applied to the network itself bends the field, even with f fixed near truth.

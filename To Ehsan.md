@@ -259,3 +259,7 @@ trained models live on the server and the full-size run filled the 4 GB card ear
 
 ## 2026-12-19 - two new follow-up runs built (not run yet)
 - A: alternate training (3 epochs f only, 3 epochs network only, repeat). B: joint training that ignores cells next to permeability jumps. Launcher: code/darcy_pe/run_darcy_followups2.sh.
+
+## 2026-12-19 - follow-up 2 finished
+- Alternating training: no help (f 0.47 PET, 0.60 R-PET; field error 0.17).
+- Ignoring jump cells: much better (f 0.85 PET; field error 0.057) but not as good as the frozen two-step method (f 0.936; field 0.013).
