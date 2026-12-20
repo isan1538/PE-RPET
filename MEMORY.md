@@ -292,3 +292,8 @@ points (as `tools/verify.py` does) in a new script copy. Optional follow-ups: `-
 | joint, no jump cells (60 ep) | 0.848 / 0.848 | 0.674 / 0.848 | 0.057-0.059 |
 - Alternating does not help. Excluding jump cells helps a lot but field is still ~4x worse than frozen. R-PET no-jump f depends on start (one seed, unexplained).
 - Inferred, not checked in history.csv: the physics term applied to the network itself bends the field, even with f fixed near truth.
+
+### Follow-up results now in repo (2026-12-19, server commit 33b3606; matches the tables above)
+- runs_new/darcy_pe/{fonly,goodstart,alternate,nojump,frozen}/.
+- alternate history.csv (pet/rpet f0.936): the FIRST net phase (epochs 4-6, f fixed 0.942) already raises val rel L2 0.013 -> 0.22. So the damage is immediate, not a gradual round-by-round build-up (corrects the earlier inference).
+- Missing control: same continuation with --w_pde 0, to separate the physics term from the training restart (new optimizer on a converged net). Not run.

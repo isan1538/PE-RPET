@@ -263,3 +263,7 @@ trained models live on the server and the full-size run filled the 4 GB card ear
 ## 2026-12-19 - follow-up 2 finished
 - Alternating training: no help (f 0.47 PET, 0.60 R-PET; field error 0.17).
 - Ignoring jump cells: much better (f 0.85 PET; field error 0.057) but not as good as the frozen two-step method (f 0.936; field 0.013).
+
+## 2026-12-19 - results pulled and checked
+- Server results match the tables. In the alternating runs the first network phase alone already raised the field error from 0.013 to 0.22.
+- Control still needed: continue training with the physics weight set to 0.
