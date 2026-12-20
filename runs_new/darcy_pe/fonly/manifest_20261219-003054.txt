@@ -1,0 +1,11 @@
+date: 2026-12-19 00:30:54
+host: cs-227162
+pe_rpet_commit: 9292cfeeeea2f6a55df68763cc5e9ca20d48cc4c
+rpet_commit: ebd0e78841e9174303259d058840b513a4d555f9
+data_sha256: 60b9551f1b8d07d49f431329a266cdeb9c8077b160b48652c95e4adc346fc5f6
+methods: pet rpet  f_inits: 0.3 0.936 2.0 4.0  seeds: 0  epochs: 10  gpu: 0  jobs: 4
+extra_args: --freeze_network
+torch 2.6.0+cu124 cuda 12.4 True
+index, name, memory.total [MiB], memory.used [MiB]
+0, NVIDIA RTX A6000, 49140 MiB, 445 MiB
+1, NVIDIA RTX A6000, 49140 MiB, 15 MiB
