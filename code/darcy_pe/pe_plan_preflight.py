@@ -39,6 +39,9 @@ def main():
     ap.add_argument("--reference_run_json", required=True)
     ap.add_argument("--out_dir", required=True)
     ap.add_argument("--gpu", type=int, default=0)
+    ap.add_argument("--files", nargs="*", default=["darcy_pe_v2.py", "pe_plan_common.py", "pe_plan_preflight.py",
+                    "run_pe_plan_step1a.sh", "collect_pe_plan.py", "darcy_pe.py"], help="code files that must exist")
+    ap.add_argument("--step1a_run_json", default="", help="Step 1A run.json: the checkpoint sha256 must equal its")
     a = ap.parse_args()
 
     print("== git (read only)")
@@ -47,8 +50,7 @@ def main():
     print("remote:\n" + sh(["git", "remote", "-v"], a.repo))
     dirty = sh(["git", "status", "--porcelain"], a.repo)
     print("uncommitted changes:", "none" if not dirty else "\n" + dirty)
-    for f in ("darcy_pe_v2.py", "pe_plan_common.py", "pe_plan_preflight.py", "run_pe_plan_step1a.sh",
-              "collect_pe_plan.py", "darcy_pe.py"):
+    for f in a.files:
         say((HERE / f).exists(), f"code file present: {f}")
 
     print("== environment")
@@ -82,7 +84,12 @@ def main():
     say(cp.exists(), f"checkpoint exists: {cp}")
     ref = json.loads(Path(a.reference_run_json).read_text(encoding="utf-8"))
     if cp.exists():
-        print("checkpoint sha256:", sha(cp))
+        csha = sha(cp)
+        print("checkpoint sha256:", csha)
+        if a.step1a_run_json:
+            s1a = json.loads(Path(a.step1a_run_json).read_text(encoding="utf-8"))
+            say(s1a.get("init_checkpoint_sha256") == csha,
+                f"checkpoint sha256 equals the one used in Step 1A ({s1a.get('init_checkpoint_sha256')})")
         ck = torch.load(cp, map_location="cpu", weights_only=False)
         ri = ref["init_info"]
         say(ck.get("epoch") == ri["epoch"] and abs(float(ck["best_metric"]) - float(ri["best_metric"])) < 1e-12

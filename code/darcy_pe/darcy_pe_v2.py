@@ -50,7 +50,7 @@ STEP_1A = {"method": "pet", "w_pde": 0.0, "exclude_jump_cells": False, "f_init":
 
 def make_parser():
     p = dp.make_parser()
-    p.add_argument("--plan_step", default="", help="label stored in run.json; '1A' enforces its constraints")
+    p.add_argument("--plan_step", default="", help="label stored in run.json; '1A' / '1B' enforce their constraints")
     p.add_argument("--config_name", default="")
     p.add_argument("--freeze_f", action="store_true",
                    help="f is NOT trained: requires_grad False, checked unchanged; estimation unavailable")
@@ -89,7 +89,21 @@ def compare_with_reference(args, ref: dict) -> dict:
             "reference_file": str(args.reference_run_json)}
 
 
+STEP_1B_WEIGHTS = (1e-5, 1e-4, 1e-3, 1e-2)
+
+
 def enforce_step(args) -> None:
+    if args.plan_step == "1B":
+        # Step 1B: same restart as 1A, f trainable from 0.936, physics weight from the approved list.
+        for key, want in {"method": "pet", "exclude_jump_cells": False, "f_init": 0.936, "seed": 0, "lr": 5e-5,
+                          "lr_f": 0.005, "epochs": 60}.items():
+            if getattr(args, key) != want:
+                raise SystemExit(f"Step 1B requires --{key} {want}, got {getattr(args, key)}")
+        if args.freeze_f:
+            raise SystemExit("Step 1B requires trainable f (no --freeze_f)")
+        if args.w_pde not in STEP_1B_WEIGHTS:
+            raise SystemExit(f"Step 1B --w_pde must be one of {STEP_1B_WEIGHTS}, got {args.w_pde}")
+        return
     if args.plan_step != "1A":
         return
     for key, want in STEP_1A.items():
