@@ -359,3 +359,10 @@ After your go-ahead I built Step 2 only. Eight runs, one after the other: PET, R
 One thing you should know before running: the saved no-jump R-PET runs used a different pretrained checkpoint (the R-PET data-stage one), so these R-PET rows are a new matched experiment and not a rerun of those. The preflight prints how the two checkpoints differ. The plan said to stop and report if a matched comparison were impossible; with the shared PET checkpoint it is possible, so I went ahead and recorded the difference in every run.json.
 
 Every run records the estimated f during training, the source implied by the pressure field alone, mean / RMS / standard deviation of the equation correction, the known residual before and after correction, gradient norms and cosines (backbone and each correction module), and checks that modules are active or absent. Final numbers come from the reloaded final checkpoint on fixed samples. I tested everything on a tiny model on the laptop and the collector on a synthetic layout. Nothing was run on the GPU, nothing was interpreted, no variant was chosen. Step 3 is not started. Commands are in the chat reply.
+
+## 2026-12-21 - Step 2 results pulled and checked
+All eight Step 2 runs finished on the GPU host and I pulled them. The launcher first failed because it was saved with Windows line endings; I fixed that (`a8f43ce`) before anything started, so no run was affected.
+
+The server push did not include the collector archive, so I ran the collector here on the pulled files. All 548 checks passed, none failed. It gave 3 warnings: the R-PET rows use the PET checkpoint rather than the earlier R-PET one, so they are a new matched experiment, and the server working tree had three untracked `.out` files. All four variants start from identical weights and identical predictions.
+
+The final numbers per run are listed in `MEMORY.md` section 16 and in the archive `runs_new/pe_plan/_collected/pe_plan_step_2_Isan_20261221T160655Z.tar.gz`. I have not interpreted them or picked a variant. Step 3 is not started; I wait for your word.
