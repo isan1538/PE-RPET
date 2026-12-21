@@ -320,10 +320,21 @@ Plan file: [Claude_PE_RPET.md](Claude_PE_RPET.md) (approved five-step plan; Ehsa
 ## 2026-12-20 - Step 1A review
 Get-Content and Import-Csv confirmed [completion and fixed source](runs_new/pe_plan/step_1A/pet/restart_control_wpde0/seed_0/result.json) and [zero weighted physics gradient](runs_new/pe_plan/step_1A/pet/restart_control_wpde0/seed_0/grad_diag.csv). [Validation pressure error](runs_new/pe_plan/step_1A/pet/restart_control_wpde0/seed_0/diagnostics.csv) went from 1.314% to 1.292%, versus [15.657% after joint training](runs_new/darcy_pe/goodstart/pet_f0.936_s0/history.csv). Restart alone did not reproduce the damage in this seed. Recommend [Step 1B](Claude_PE_RPET.md) to test physics weights with trainable f. Awaiting Ehsan's go-ahead. No training launched.
 
-## 14. PE plan, Step 1B (physics-weight sweep) — implemented and tested locally; NOT yet run (2026-12-20)
+## 14. PE plan, Step 1B (physics-weight sweep) — implemented, tested, EXECUTED on the GPU host and pulled; awaiting ChatGPT review (2026-12-20)
 Approved by Ehsan after ChatGPT reviewed Step 1A ([§13](#13-pe-plan-step-1a-restart-control--implemented-and-tested-locally-not-yet-run-2026-12-20)). Step 2 not started.
 - **Design:** plain PET, same pretrained checkpoint as Step 1A (preflight checks its sha256 against [Step 1A run.json](runs_new/pe_plan/step_1A/pet/restart_control_wpde0/seed_0/run.json)), f trainable from 0.936, seed 0, 60 epochs, w_pde = 0.00001, 0.0001, 0.001, 0.01 run sequentially on one GPU, everything else identical to Step 1A / [goodstart](runs_new/darcy_pe/goodstart/pet_f0.936_s0/run.json). Step 1A is the zero-weight reference (not rerun).
 - **New/changed files (`code/darcy_pe/`):** `run_pe_plan_step1b.sh` (preflight/run/status, resumable, stops on error, `RESTART=1` moves partial runs aside), `darcy_pe_v2.py` (adds the `--plan_step 1B` guard: trainable f, weights from the approved list, epochs 60, lr unchanged), `pe_plan_preflight.py` (`--files`, `--step1a_run_json`), `collect_pe_plan.py` (generic: `--step 1A|1B`; 1B collects the four runs plus Step 1A; adds cross-run checks and a goodstart comparison for w_pde 0.01), `test_pe_plan_step1b.py`. All Step 1A diagnostics are unchanged (individual and weighted gradient norms, pressure errors, f history, residuals).
 - **Output:** `runs_new/pe_plan/step_1B/pet/wpde_<w>/seed_0/`, archives in `runs_new/pe_plan/_collected/`.
 - **Tested (laptop CPU, tiny model, `test_pe_plan_step1b.py`, all PASS):** w_pde 0.01 with trainable f is bit-identical to `darcy_pe.py` update by update; f moves and is recorded as an estimate; weighted physics gradient non-zero; identical epoch-0 measurements across runs; guard rails reject frozen f, w_pde 0 / unapproved weights, wrong epochs (for the right reason); collector `--step 1B` on a synthetic layout: 225/225 checks; collector `--step 1A` on the real Step 1A data: 44/44.
-- **Executed:** nothing on the GPU. **Pending:** commit/push/pull, preflight, four runs, collect; ChatGPT review. Runtime not measured (Step 1A: 2181 s with the same compute per run).
+- **Executed (server cs-227162, all four runs, code commit `b65c757`, results commit `f5d83d5`, pulled locally and checked 2026-12-20):** all four runs `complete`, 6180 updates, 60 epochs, 16 evaluation epochs each. Collector validation `225/225 passed; 10 warnings` ([validation.txt in the archive](runs_new/pe_plan/_collected/pe_plan_step_1B_cs-227162_20261221T030933Z.tar.gz)). The warnings are recorded notes: allowed argument differences vs goodstart (`output_dir`, `w_pde`) and an unclean server git tree at run time (three untracked `.out` files only). Cross-run checks passed: identical epoch-0 val and train-subset pressure rel L2, same checkpoint sha256 (`e1ff15d8…`, equal to Step 1A) and data sha256. No weights in Git (68 archive members, no `.pt`). Local pull is clean.
+- **Raw final values (copied from the archive's results_table.md; no interpretation, no ranking):**
+
+| w_pde | f final | val rel L2 | test rel L2 | train-full rel L2 | val mean L_h(u) |
+|---|---|---|---|---|---|
+| 0 (Step 1A, f frozen) | 0.936 | 0.0129183 | 0.0127521 | 0.011923 | 0.934658 |
+| 1e-05 | 0.948053 | 0.0171214 | 0.0169654 | 0.0160916 | 0.938407 |
+| 1e-04 | 0.900163 | 0.0245035 | 0.0247104 | 0.0236511 | 0.896768 |
+| 1e-03 | 0.768524 | 0.0529724 | 0.0539656 | 0.0528395 | 0.772402 |
+| 1e-02 | 0.504014 | 0.156575 | 0.158202 | 0.158086 | 0.50981 |
+
+- **Pending:** ChatGPT review of Step 1B; wait for "Proceed to Step 2". Step 2 not started.
