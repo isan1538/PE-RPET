@@ -1,0 +1,266 @@
+{
+  "plan_step": "2",
+  "config_name": "rpetA_f2.0",
+  "method": "rpet",
+  "variant": "rpet_A_attention_only",
+  "seed": 0,
+  "script": "darcy_pe_v3.py",
+  "command": "/home/qmb16/PE-RPET/code/darcy_pe/darcy_pe_v3.py --method rpet --no_equation_correction --data_path /home/qmb16/RPET/RPET/code/darcy/data/darcy_clean.npz --init_checkpoint /home/qmb16/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/pet_data/pet/seed_0/best.pt --f_init 2.0 --seed 0 --epochs 60 --device cuda --gpu 0 --num_workers 4 --eval_test --w_pde 0.01 --exclude_jump_cells --output_dir /home/qmb16/PE-RPET/runs_new/pe_plan/step_2/rpet/rpetA_f2.0/seed_0 --plan_step 2 --config_name rpetA_f2.0 --reference_run_json /home/qmb16/PE-RPET/runs_new/darcy_pe/nojump/rpet_f2.0_s0/run.json --step1a_run_json /home/qmb16/PE-RPET/runs_new/pe_plan/step_1A/pet/restart_control_wpde0/seed_0/run.json",
+  "parameter_estimation": {
+    "available": true,
+    "note": "f trainable"
+  },
+  "f_init": 2.0,
+  "f_nominal": 1.0,
+  "f_reference_discrete_true_fields": {
+    "train": {
+      "f_star_all_cells": 0.9939126446725969,
+      "f_star_smooth_cells": 0.9918697544082443
+    },
+    "val": {
+      "f_star_all_cells": 0.994215766974045,
+      "f_star_smooth_cells": 0.9919335180715605
+    }
+  },
+  "init_checkpoint": "/home/qmb16/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/pet_data/pet/seed_0/best.pt",
+  "init_checkpoint_sha256": "e1ff15d83fb4387d66ff34d04bc50b1101ea2f199f893b0979679b1a884518ae",
+  "init_info": {
+    "missing": [
+      "attention_correction.tokens.0.weight",
+      "attention_correction.tokens.0.bias",
+      "attention_correction.target.weight",
+      "attention_correction.target.bias",
+      "attention_correction.source.weight",
+      "attention_correction.source.bias"
+    ],
+    "unexpected": [],
+    "epoch": 300,
+    "best_metric": 0.013167565688490868,
+    "u_scale": 0.006818724963430843
+  },
+  "data_path": "/home/qmb16/RPET/RPET/code/darcy/data/darcy_clean.npz",
+  "data_sha256": "60b9551f1b8d07d49f431329a266cdeb9c8077b160b48652c95e4adc346fc5f6",
+  "u_scale": 0.006818724963430843,
+  "sizes": {
+    "train": 819,
+    "val": 102,
+    "test": 103
+  },
+  "sensor_seed": 123,
+  "n_obs": 1000,
+  "obs_idx_sha256": "36d92eb3662d7155e700b24ba38fd37b411419c58de182bbdbe7d66fbbed8170",
+  "diagnostic_samples": {
+    "train_subset": "train[0:128]",
+    "val": "val[0:102]",
+    "test": "test (final only)",
+    "gradient_batch": "train[0, 1, 2, 3]",
+    "init_equivalence": "val[0, 1]"
+  },
+  "modules": {
+    "attention_correction_expected": true,
+    "attention_correction_present": true,
+    "equation_correction_expected": false,
+    "equation_correction_present": false,
+    "attention_strength": 0.1,
+    "equation_weight_reg": null,
+    "params_backbone": 1355137,
+    "params_attention": 4480,
+    "params_equation": 0,
+    "params_total": 1359617,
+    "trainable_backbone": 1355137,
+    "trainable_attention": 4480,
+    "trainable_equation": 0,
+    "state_dict_keys_attention": 6,
+    "state_dict_keys_equation": 0
+  },
+  "correction_init_fingerprints_sha256": {
+    "attention": "66912d4693df5eaee6709ccd9e8744055273f58d1300784ef7739c9cc4a28447",
+    "equation": null
+  },
+  "backbone_sha256_at_init": "26fa02179090d81f2dce35fdea9ff2a2230d8c31e2b76bc752fff9ba78bc227e",
+  "correction_param_norms_at_init": {
+    "attention_all": 6.072398514281705,
+    "attention_target_layer": 0.0
+  },
+  "init_equivalence_with_plain_pet": {
+    "indices": [
+      0,
+      1
+    ],
+    "max_abs_diff_vs_plain_pet_normalized": 0.0,
+    "max_abs_prediction_normalized": 2.1490373611450195,
+    "bitwise_equal": true,
+    "prediction_sha256": "0b3b51dbb5e718c10a4c55359e7b9bfb9e9b38d6c845b9fb5dd518cf79d8fb38",
+    "plain_pet_prediction_sha256": "0b3b51dbb5e718c10a4c55359e7b9bfb9e9b38d6c845b9fb5dd518cf79d8fb38",
+    "tolerance_used_for_stop": 2.1490373611450192e-06
+  },
+  "backbone_tensors_equal_checkpoint": {
+    "checked": 85,
+    "equal": 85
+  },
+  "missing_keys_filled_by_fresh_init": [
+    "attention_correction.tokens.0.weight",
+    "attention_correction.tokens.0.bias",
+    "attention_correction.target.weight",
+    "attention_correction.target.bias",
+    "attention_correction.source.weight",
+    "attention_correction.source.bias"
+  ],
+  "attention_effect_at_init": {
+    "strength": 0.1,
+    "max_abs_change_normalized": 0.0,
+    "relative_l2_change": 0.0
+  },
+  "trainable_parameters_incl_f": 1359618,
+  "trainable_f": true,
+  "comparison_with_reference_run_json": {
+    "differences": {
+      "output_dir": {
+        "reference": "/home/qmb16/PE-RPET/runs_new/darcy_pe/nojump/rpet_f2.0_s0",
+        "this_run": "/home/qmb16/PE-RPET/runs_new/pe_plan/step_2/rpet/rpetA_f2.0/seed_0"
+      },
+      "init_checkpoint": {
+        "reference": "/home/qmb16/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/rpet_data/rpet/seed_0/best.pt",
+        "this_run": "/home/qmb16/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/pet_data/pet/seed_0/best.pt"
+      },
+      "no_equation_correction": {
+        "reference": false,
+        "this_run": true
+      }
+    },
+    "arguments_not_in_reference": [
+      "config_name",
+      "diag_grad_n",
+      "diag_train_n",
+      "freeze_f",
+      "no_reference_check",
+      "plan_step",
+      "reference_run_json",
+      "step1a_run_json"
+    ],
+    "reference_file": "/home/qmb16/PE-RPET/runs_new/darcy_pe/nojump/rpet_f2.0_s0/run.json"
+  },
+  "reference_checkpoint_note": {
+    "reference_run_init_checkpoint": "/home/qmb16/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/rpet_data/rpet/seed_0/best.pt",
+    "reference_run_init_info": {
+      "missing": [],
+      "unexpected": [],
+      "epoch": 300,
+      "best_metric": 0.013182979077100754,
+      "u_scale": 0.006818724963430843
+    },
+    "this_run_init_checkpoint": "/home/qmb16/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/pet_data/pet/seed_0/best.pt",
+    "same_checkpoint_as_reference": false
+  },
+  "rng_note": "Model built inside torch.random.fork_rng; correction modules initialised in their own seeded forks; the global stream seen by training is therefore the same in all four variants. The saved nojump reference runs evaluated through DataLoaders every 5 epochs (consuming global RNG) and built the model on the global stream, so their dropout masks differ from these runs. Batch order is unchanged (own generator).",
+  "units": {
+    "data_loss": "normalized pressure (p / u_scale), squared",
+    "bc_loss": "physical pressure, squared",
+    "pde_loss": "physical units: (L_h u - f)^2 with L_h = -div(a grad .)",
+    "pressure_error": "physical pressure",
+    "f": "source term, physical units"
+  },
+  "git": {
+    "commit": "a8f43ce33b915701eb22af3740b55d2eff72532e",
+    "branch": "main",
+    "remote": "origin\tgit@github.com:isan1538/PE-RPET.git (fetch)\norigin\tgit@github.com:isan1538/PE-RPET.git (push)",
+    "dirty_files": [
+      "?? code/darcy_pe/darcy_followups.out",
+      "?? code/darcy_pe/darcy_followups2.out",
+      "?? code/darcy_pe/darcy_pe_main.out"
+    ]
+  },
+  "environment": {
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "executable": "/home/qmb16/RPET/RPET/.venv-gpu/bin/python",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "host": "cs-227162",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "numpy": "2.5.5",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA RTX A6000",
+    "nvidia_smi": "index, name, memory.total [MiB], memory.used [MiB], driver_version\n0, NVIDIA RTX A6000, 49140 MiB, 1095 MiB, 595.99.02\n1, NVIDIA RTX A6000, 49140 MiB, 18 MiB, 595.99.02"
+  },
+  "script_sha256": {
+    "darcy_pe_v3.py": "fbaf5b564aa4cbb66a708eef13d576cf70ed5a5132a51a03ddc3a1128750b8c7",
+    "pe_plan_step2.py": "3fafbc324de2eb9245c81cdf4d4d6cd4b7e65b9584e8fa9310a7005705593efc",
+    "pe_plan_common.py": "bf43eb9522bbffd308bcfbbef7696cd00dba68a3430d6d42b194d80b573715a2",
+    "darcy_pe_v2.py": "e3a415e1c2f474333e293d39801cea826e0f1058a5c3675aeaec4e3655d82d03",
+    "darcy_pe.py": "2ff61b6693393c926fe138ff374223254eacb188de8359b56d65105b2c33d5a5"
+  },
+  "args": {
+    "method": "rpet",
+    "data_path": "/home/qmb16/RPET/RPET/code/darcy/data/darcy_clean.npz",
+    "output_dir": "/home/qmb16/PE-RPET/runs_new/pe_plan/step_2/rpet/rpetA_f2.0/seed_0",
+    "init_checkpoint": "/home/qmb16/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/pet_data/pet/seed_0/best.pt",
+    "overwrite": false,
+    "device": "cuda",
+    "gpu": 0,
+    "seed": 0,
+    "f_init": 2.0,
+    "f_true": 1.0,
+    "lr_f": 0.005,
+    "freeze_network": false,
+    "alternate": false,
+    "f_epochs": 3,
+    "net_epochs": 3,
+    "resolution": 141,
+    "n_obs": 1000,
+    "sensor_seed": 123,
+    "train_limit": 0,
+    "val_limit": 0,
+    "eval_test": true,
+    "num_workers": 4,
+    "epochs": 60,
+    "max_updates": 0,
+    "batch_size": 4,
+    "eval_batch_size": 2,
+    "pde_batch_size": 2,
+    "pde_every": 1,
+    "grad_accum": 2,
+    "query_chunk_size": 1024,
+    "lr": 5e-05,
+    "weight_decay": 0.0001,
+    "beta1": 0.9,
+    "beta2": 0.99,
+    "warmup_frac": 0.02,
+    "min_lr_ratio": 0.02,
+    "grad_clip": 1.0,
+    "w_data": 1.0,
+    "w_bc": 1.0,
+    "w_pde": 0.01,
+    "exclude_jump_cells": true,
+    "amp": false,
+    "amp_dtype": "fp16",
+    "allow_tf32": false,
+    "eval_every": 5,
+    "log_every": 10,
+    "beta_residual_attn": 0.1,
+    "w_delta_reg": 0.0001,
+    "no_attention_correction": false,
+    "no_equation_correction": true,
+    "d_model": 128,
+    "heads": 8,
+    "pet_layers": 4,
+    "dropout": 0.05,
+    "alpha": 0.5,
+    "green_modes": 12,
+    "green_type": "square",
+    "length_scale": 0.15,
+    "query_dim": 128,
+    "inr_width": 128,
+    "inr_depth": 4,
+    "omega0": 5.0,
+    "hyper_hidden": 256,
+    "hyper_init_scale": 0.001,
+    "plan_step": "2",
+    "config_name": "rpetA_f2.0",
+    "freeze_f": false,
+    "reference_run_json": "/home/qmb16/PE-RPET/runs_new/darcy_pe/nojump/rpet_f2.0_s0/run.json",
+    "no_reference_check": false,
+    "diag_train_n": 128,
+    "diag_grad_n": 4,
+    "step1a_run_json": "/home/qmb16/PE-RPET/runs_new/pe_plan/step_1A/pet/restart_control_wpde0/seed_0/run.json"
+  }
+}

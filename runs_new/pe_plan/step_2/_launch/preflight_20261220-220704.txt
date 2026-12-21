@@ -1,0 +1,59 @@
+== git (read only)
+branch: main
+commit: a8f43ce33b915701eb22af3740b55d2eff72532e
+remote:
+origin	git@github.com:isan1538/PE-RPET.git (fetch)
+origin	git@github.com:isan1538/PE-RPET.git (push)
+uncommitted changes: 
+?? code/darcy_pe/darcy_followups.out
+?? code/darcy_pe/darcy_followups2.out
+?? code/darcy_pe/darcy_pe_main.out
+OK    code file present: darcy_pe_v3.py
+OK    code file present: pe_plan_step2.py
+OK    code file present: pe_plan_common.py
+OK    code file present: pe_plan_preflight.py
+OK    code file present: run_pe_plan_step2.sh
+OK    code file present: collect_pe_plan_step2.py
+OK    code file present: darcy_pe_v2.py
+OK    code file present: darcy_pe.py
+== environment
+python: /home/qmb16/RPET/RPET/.venv-gpu/bin/python 3.12.3
+torch: 2.6.0+cu124 cuda: 12.4
+OK    CUDA available
+OK    GPU index 0 exists (2 GPUs)
+GPU 0: NVIDIA RTX A6000  free 46.7 GiB of 47.4 GiB
+OK    at least 12 GiB free on the selected GPU (the reference run peaked at 7.3 GB)
+index, name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, NVIDIA RTX A6000, 715 MiB, 49140 MiB, 0 %
+1, NVIDIA RTX A6000, 18 MiB, 49140 MiB, 0 %
+OK    disk free 2725.2 GiB
+== data and checkpoint
+OK    data exists: /home/qmb16/RPET/RPET/code/darcy/data/darcy_clean.npz
+OK    data sha256 60b9551f1b8d07d49f431329a266cdeb9c8077b160b48652c95e4adc346fc5f6
+OK    checkpoint exists: /home/qmb16/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/pet_data/pet/seed_0/best.pt
+checkpoint sha256: e1ff15d83fb4387d66ff34d04bc50b1101ea2f199f893b0979679b1a884518ae
+OK    checkpoint sha256 equals the one used in Step 1A (e1ff15d83fb4387d66ff34d04bc50b1101ea2f199f893b0979679b1a884518ae)
+OK    checkpoint epoch 300, best_metric 0.013167565688490868, u_scale 0.006818724963430843 == reference init_info {'missing': [], 'unexpected': [], 'epoch': 300, 'best_metric': 0.013167565688490868, 'u_scale': 0.006818724963430843}
+OK    reference run.json init_checkpoint: /home/qmb16/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/pet_data/pet/seed_0/best.pt
+== reference run (runs_new/darcy_pe/goodstart/pet_f0.936_s0/run.json)
+{'method': 'pet', 'seed': 0, 'f_init': 0.936, 'epochs': 60, 'lr': 5e-05, 'lr_f': 0.005, 'w_data': 1.0, 'w_bc': 1.0, 'w_pde': 0.01, 'batch_size': 4, 'grad_accum': 2, 'pde_batch_size': 2, 'n_obs': 1000, 'sensor_seed': 123, 'exclude_jump_cells': True, 'freeze_network': False, 'weight_decay': 0.0001, 'warmup_frac': 0.02, 'min_lr_ratio': 0.02, 'grad_clip': 1.0, 'dropout': 0.05}
+== output directory
+NOTE  output dir exists and is not empty: /home/qmb16/PE-RPET/runs_new/pe_plan/step_2  (the run will refuse to overwrite; see launcher)
+== new scripts import
+OK    darcy_pe_v3 imports
+OK    pe_plan_step2 imports
+OK    pe_plan_common imports
+OK    reference run.json present: /home/qmb16/PE-RPET/runs_new/darcy_pe/nojump/pet_f2.0_s0/run.json
+      method pet  parameters 1355137  init_checkpoint /home/qmb16/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/pet_data/pet/seed_0/best.pt  exclude_jump_cells True  w_pde 0.01
+OK    reference run.json present: /home/qmb16/PE-RPET/runs_new/darcy_pe/nojump/rpet_f0.936_s0/run.json
+      method rpet  parameters 1364162  init_checkpoint /home/qmb16/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/rpet_data/rpet/seed_0/best.pt  exclude_jump_cells True  w_pde 0.01
+OK    reference run.json present: /home/qmb16/PE-RPET/runs_new/darcy_pe/nojump/rpet_f2.0_s0/run.json
+      method rpet  parameters 1364162  init_checkpoint /home/qmb16/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/rpet_data/rpet/seed_0/best.pt  exclude_jump_cells True  w_pde 0.01
+== INFORMATION (read only, not a pass/fail check): rpet_data checkpoint versus the PET checkpoint used for all Step 2 runs
+INFO  PET ckpt tensors 85, rpet ckpt tensors 97; shared backbone tensors 85, bitwise equal 0, max |difference| over shared tensors 1.468e-01
+INFO  correction tensors stored in the rpet ckpt: 12; in the PET ckpt: 0
+INFO  attention_correction.target.weight: norm 8.985e-01  (zero = untrained correction)
+INFO  equation_correction.net.4.weight: norm 0.000e+00  (zero = untrained correction)
+INFO  Step 2 loads the PET checkpoint into every variant (identical backbone); the correction modules start from a fresh, zero-output initialisation. The saved nojump R-PET reference runs used the rpet_data checkpoint, so they are not the same experiment; the differences are recorded in each run.json.
+
+PREFLIGHT PASSED

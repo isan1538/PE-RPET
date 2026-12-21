@@ -1,0 +1,81 @@
+RUN {"plan_step": "2", "config_name": "pet_f2.0", "variant": "pet_neither", "f_init": 2.0, "trainable_parameters_incl_f": 1355138, "init_checkpoint_sha256": "e1ff15d83fb4387d66ff34d04bc50b1101ea2f199f893b0979679b1a884518ae"}
+MODULES {"attention_correction_expected": false, "attention_correction_present": false, "equation_correction_expected": false, "equation_correction_present": false, "attention_strength": null, "equation_weight_reg": null, "params_backbone": 1355137, "params_attention": 0, "params_equation": 0, "params_total": 1355137, "trainable_backbone": 1355137, "trainable_attention": 0, "trainable_equation": 0, "state_dict_keys_attention": 0, "state_dict_keys_equation": 0}
+INIT-EQUIVALENCE {"indices": [0, 1], "max_abs_diff_vs_plain_pet_normalized": 0.0, "max_abs_prediction_normalized": 2.1490373611450195, "bitwise_equal": true, "prediction_sha256": "0b3b51dbb5e718c10a4c55359e7b9bfb9e9b38d6c845b9fb5dd518cf79d8fb38", "plain_pet_prediction_sha256": "0b3b51dbb5e718c10a4c55359e7b9bfb9e9b38d6c845b9fb5dd518cf79d8fb38", "tolerance_used_for_stop": 2.1490373611450192e-06}
+epoch 0 measurements (before any update)
+  eval epoch   0: val rel L2 0.01314  f 2.00000  field-implied f 0.79765  corr mean n/a  |g_pde,w| 4.735e-01  |g_data,w| 4.281e-02
+epoch   1  f 1.67644  data 3.610e-02  bc 2.595e-07  pde_raw 8.206e+01  |g| 1.716e+01  (36s)
+  eval epoch   1: val rel L2 0.22417  f 1.67644  field-implied f 1.09327  corr mean n/a  |g_pde,w| 1.430e-01  |g_data,w| 1.236e+00
+epoch   2  f 1.32266  data 3.865e-02  bc 9.381e-08  pde_raw 1.873e+00  |g| 7.000e-01  (36s)
+epoch   3  f 1.12406  data 2.217e-02  bc 7.140e-08  pde_raw 1.698e+00  |g| 4.795e-01  (36s)
+  eval epoch   3: val rel L2 0.13506  f 1.12406  field-implied f 0.97763  corr mean n/a  |g_pde,w| 7.801e-02  |g_data,w| 5.162e-01
+epoch   4  f 1.00457  data 1.662e-02  bc 8.831e-08  pde_raw 1.463e+00  |g| 4.157e-01  (36s)
+epoch   5  f 0.93944  data 1.411e-02  bc 1.152e-07  pde_raw 1.279e+00  |g| 3.668e-01  (36s)
+  eval epoch   5: val rel L2 0.12044  f 0.93944  field-implied f 0.90185  corr mean n/a  |g_pde,w| 7.783e-02  |g_data,w| 5.635e-01
+epoch   6  f 0.89453  data 1.282e-02  bc 1.286e-07  pde_raw 1.116e+00  |g| 3.888e-01  (36s)
+  eval epoch   6: val rel L2 0.10676  f 0.89453  field-implied f 0.90049  corr mean n/a  |g_pde,w| 8.476e-02  |g_data,w| 5.237e-01
+epoch   7  f 0.88015  data 1.109e-02  bc 1.348e-07  pde_raw 9.045e-01  |g| 3.265e-01  (36s)
+epoch   8  f 0.87590  data 1.034e-02  bc 1.430e-07  pde_raw 6.948e-01  |g| 3.548e-01  (36s)
+epoch   9  f 0.84703  data 9.361e-03  bc 1.414e-07  pde_raw 5.725e-01  |g| 3.073e-01  (36s)
+epoch  10  f 0.86904  data 8.688e-03  bc 1.422e-07  pde_raw 5.080e-01  |g| 3.023e-01  (36s)
+  eval epoch  10: val rel L2 0.08396  f 0.86904  field-implied f 0.84241  corr mean n/a  |g_pde,w| 8.162e-02  |g_data,w| 3.747e-01
+epoch  11  f 0.85970  data 8.183e-03  bc 1.346e-07  pde_raw 4.771e-01  |g| 3.039e-01  (36s)
+epoch  12  f 0.86977  data 7.538e-03  bc 1.173e-07  pde_raw 4.427e-01  |g| 2.628e-01  (36s)
+epoch  13  f 0.87285  data 7.221e-03  bc 1.199e-07  pde_raw 4.373e-01  |g| 2.705e-01  (36s)
+epoch  14  f 0.85865  data 6.828e-03  bc 1.086e-07  pde_raw 4.216e-01  |g| 2.795e-01  (36s)
+epoch  15  f 0.85723  data 6.522e-03  bc 1.058e-07  pde_raw 3.982e-01  |g| 2.582e-01  (36s)
+  eval epoch  15: val rel L2 0.07332  f 0.85723  field-implied f 0.86430  corr mean n/a  |g_pde,w| 8.677e-02  |g_data,w| 3.618e-01
+epoch  16  f 0.87049  data 6.273e-03  bc 1.024e-07  pde_raw 3.938e-01  |g| 2.448e-01  (36s)
+epoch  17  f 0.85368  data 6.033e-03  bc 1.026e-07  pde_raw 3.807e-01  |g| 2.397e-01  (36s)
+epoch  18  f 0.85982  data 5.850e-03  bc 1.006e-07  pde_raw 3.807e-01  |g| 2.570e-01  (36s)
+epoch  19  f 0.86644  data 5.476e-03  bc 9.282e-08  pde_raw 3.630e-01  |g| 2.321e-01  (36s)
+epoch  20  f 0.86971  data 5.300e-03  bc 9.270e-08  pde_raw 3.566e-01  |g| 2.198e-01  (36s)
+  eval epoch  20: val rel L2 0.06765  f 0.86971  field-implied f 0.85968  corr mean n/a  |g_pde,w| 1.006e-01  |g_data,w| 1.999e-01
+epoch  21  f 0.85614  data 5.088e-03  bc 9.157e-08  pde_raw 3.478e-01  |g| 2.286e-01  (36s)
+epoch  22  f 0.86505  data 4.982e-03  bc 9.279e-08  pde_raw 3.414e-01  |g| 2.297e-01  (36s)
+epoch  23  f 0.84425  data 4.816e-03  bc 8.947e-08  pde_raw 3.169e-01  |g| 2.284e-01  (36s)
+epoch  24  f 0.85211  data 4.606e-03  bc 9.168e-08  pde_raw 3.092e-01  |g| 1.983e-01  (36s)
+epoch  25  f 0.84771  data 4.499e-03  bc 8.890e-08  pde_raw 2.963e-01  |g| 2.191e-01  (36s)
+  eval epoch  25: val rel L2 0.06346  f 0.84771  field-implied f 0.85721  corr mean n/a  |g_pde,w| 9.212e-02  |g_data,w| 3.110e-01
+epoch  26  f 0.84984  data 4.525e-03  bc 8.840e-08  pde_raw 2.940e-01  |g| 2.390e-01  (36s)
+epoch  27  f 0.84686  data 4.379e-03  bc 8.443e-08  pde_raw 2.924e-01  |g| 2.227e-01  (36s)
+epoch  28  f 0.84964  data 4.284e-03  bc 8.493e-08  pde_raw 2.772e-01  |g| 2.071e-01  (36s)
+epoch  29  f 0.84927  data 4.215e-03  bc 8.156e-08  pde_raw 2.757e-01  |g| 2.062e-01  (36s)
+epoch  30  f 0.85558  data 4.204e-03  bc 8.280e-08  pde_raw 2.656e-01  |g| 2.216e-01  (36s)
+  eval epoch  30: val rel L2 0.05905  f 0.85558  field-implied f 0.84670  corr mean n/a  |g_pde,w| 1.001e-01  |g_data,w| 2.052e-01
+epoch  31  f 0.85400  data 4.071e-03  bc 8.133e-08  pde_raw 2.719e-01  |g| 1.899e-01  (36s)
+epoch  32  f 0.84153  data 4.052e-03  bc 7.684e-08  pde_raw 2.609e-01  |g| 1.966e-01  (36s)
+epoch  33  f 0.83896  data 3.982e-03  bc 7.833e-08  pde_raw 2.589e-01  |g| 1.881e-01  (36s)
+epoch  34  f 0.84997  data 3.918e-03  bc 7.839e-08  pde_raw 2.556e-01  |g| 1.812e-01  (36s)
+epoch  35  f 0.85726  data 3.839e-03  bc 7.462e-08  pde_raw 2.589e-01  |g| 1.739e-01  (36s)
+  eval epoch  35: val rel L2 0.05924  f 0.85726  field-implied f 0.84635  corr mean n/a  |g_pde,w| 9.864e-02  |g_data,w| 2.561e-01
+epoch  36  f 0.85192  data 3.820e-03  bc 7.424e-08  pde_raw 2.542e-01  |g| 1.750e-01  (36s)
+epoch  37  f 0.85662  data 3.745e-03  bc 7.196e-08  pde_raw 2.501e-01  |g| 1.666e-01  (36s)
+epoch  38  f 0.84813  data 3.777e-03  bc 7.282e-08  pde_raw 2.491e-01  |g| 1.752e-01  (36s)
+epoch  39  f 0.84860  data 3.706e-03  bc 7.096e-08  pde_raw 2.502e-01  |g| 1.690e-01  (36s)
+epoch  40  f 0.85276  data 3.685e-03  bc 7.359e-08  pde_raw 2.475e-01  |g| 1.626e-01  (36s)
+  eval epoch  40: val rel L2 0.05647  f 0.85276  field-implied f 0.84490  corr mean n/a  |g_pde,w| 9.737e-02  |g_data,w| 1.515e-01
+epoch  41  f 0.85550  data 3.641e-03  bc 7.211e-08  pde_raw 2.498e-01  |g| 1.592e-01  (36s)
+epoch  42  f 0.84460  data 3.642e-03  bc 6.790e-08  pde_raw 2.417e-01  |g| 1.656e-01  (36s)
+epoch  43  f 0.84445  data 3.607e-03  bc 7.110e-08  pde_raw 2.419e-01  |g| 1.610e-01  (36s)
+epoch  44  f 0.84369  data 3.540e-03  bc 6.818e-08  pde_raw 2.373e-01  |g| 1.508e-01  (36s)
+epoch  45  f 0.84868  data 3.522e-03  bc 6.785e-08  pde_raw 2.437e-01  |g| 1.491e-01  (36s)
+  eval epoch  45: val rel L2 0.05592  f 0.84868  field-implied f 0.84755  corr mean n/a  |g_pde,w| 9.168e-02  |g_data,w| 1.534e-01
+epoch  46  f 0.84811  data 3.510e-03  bc 6.706e-08  pde_raw 2.445e-01  |g| 1.521e-01  (36s)
+epoch  47  f 0.84819  data 3.504e-03  bc 6.765e-08  pde_raw 2.423e-01  |g| 1.498e-01  (36s)
+epoch  48  f 0.85201  data 3.481e-03  bc 6.808e-08  pde_raw 2.500e-01  |g| 1.509e-01  (36s)
+epoch  49  f 0.85202  data 3.433e-03  bc 6.867e-08  pde_raw 2.355e-01  |g| 1.389e-01  (36s)
+epoch  50  f 0.85021  data 3.411e-03  bc 6.527e-08  pde_raw 2.405e-01  |g| 1.366e-01  (36s)
+  eval epoch  50: val rel L2 0.05529  f 0.85021  field-implied f 0.84879  corr mean n/a  |g_pde,w| 1.012e-01  |g_data,w| 1.383e-01
+epoch  51  f 0.85005  data 3.427e-03  bc 6.674e-08  pde_raw 2.398e-01  |g| 1.462e-01  (36s)
+epoch  52  f 0.84872  data 3.416e-03  bc 6.705e-08  pde_raw 2.408e-01  |g| 1.369e-01  (36s)
+epoch  53  f 0.84930  data 3.414e-03  bc 6.633e-08  pde_raw 2.416e-01  |g| 1.407e-01  (36s)
+epoch  54  f 0.84876  data 3.402e-03  bc 6.527e-08  pde_raw 2.393e-01  |g| 1.399e-01  (36s)
+epoch  55  f 0.84881  data 3.402e-03  bc 6.632e-08  pde_raw 2.447e-01  |g| 1.391e-01  (36s)
+  eval epoch  55: val rel L2 0.05509  f 0.84881  field-implied f 0.84957  corr mean n/a  |g_pde,w| 9.578e-02  |g_data,w| 1.373e-01
+epoch  56  f 0.84758  data 3.374e-03  bc 6.559e-08  pde_raw 2.272e-01  |g| 1.337e-01  (36s)
+epoch  57  f 0.84826  data 3.376e-03  bc 6.384e-08  pde_raw 2.417e-01  |g| 1.346e-01  (36s)
+epoch  58  f 0.84784  data 3.387e-03  bc 6.563e-08  pde_raw 2.385e-01  |g| 1.337e-01  (36s)
+epoch  59  f 0.84745  data 3.371e-03  bc 6.616e-08  pde_raw 2.308e-01  |g| 1.349e-01  (36s)
+epoch  60  f 0.84817  data 3.377e-03  bc 6.514e-08  pde_raw 2.382e-01  |g| 1.368e-01  (36s)
+  eval epoch  60: val rel L2 0.05505  f 0.84817  field-implied f 0.84698  corr mean n/a  |g_pde,w| 9.640e-02  |g_data,w| 1.415e-01
+RESULT {"status": "complete", "updates": 6180, "variant": "pet_neither", "val_rel_l2": 0.055046964436769485, "f": 0.8481655716896057}
