@@ -41,6 +41,10 @@ def main():
     ap.add_argument("--gpu", type=int, default=0)
     ap.add_argument("--files", nargs="*", default=["darcy_pe_v2.py", "pe_plan_common.py", "pe_plan_preflight.py",
                     "run_pe_plan_step1a.sh", "collect_pe_plan.py", "darcy_pe.py"], help="code files that must exist")
+    ap.add_argument("--import_modules", nargs="*", default=["darcy_pe_v2", "pe_plan_common"],
+                    help="modules that must import")
+    ap.add_argument("--rpet_ckpt", default="", help="Step 2 information only: rpet_data best.pt, compared with --ckpt")
+    ap.add_argument("--extra_reference_run_json", nargs="*", default=[], help="further reference run.json files that must exist")
     ap.add_argument("--step1a_run_json", default="", help="Step 1A run.json: the checkpoint sha256 must equal its")
     a = ap.parse_args()
 
@@ -113,12 +117,44 @@ def main():
         say(True, f"output dir free: {out}")
 
     print("== new scripts import")
-    try:
-        import darcy_pe_v2  # noqa: F401
-        import pe_plan_common  # noqa: F401
-        say(True, "darcy_pe_v2 and pe_plan_common import")
-    except Exception as exc:  # noqa: BLE001
-        say(False, f"import failed: {exc!r}")
+    import importlib
+    for m in a.import_modules:
+        try:
+            importlib.import_module(m)
+            say(True, f"{m} imports")
+        except Exception as exc:  # noqa: BLE001
+            say(False, f"import of {m} failed: {exc!r}")
+
+    for rj in a.extra_reference_run_json:
+        pr = Path(rj)
+        say(pr.exists(), f"reference run.json present: {pr}")
+        if pr.exists():
+            j = json.loads(pr.read_text(encoding="utf-8"))
+            print(f"      method {j['method']}  parameters {j.get('parameters')}  init_checkpoint {j['args']['init_checkpoint']}"
+                  f"  exclude_jump_cells {j['args']['exclude_jump_cells']}  w_pde {j['args']['w_pde']}")
+
+    if a.rpet_ckpt:
+        print("== INFORMATION (read only, not a pass/fail check): rpet_data checkpoint versus the PET checkpoint used for all Step 2 runs")
+        rp = Path(a.rpet_ckpt)
+        if not rp.exists():
+            print(f"INFO  rpet checkpoint not found: {rp}")
+        else:
+            c1 = torch.load(a.ckpt, map_location="cpu", weights_only=False)["model"]
+            c2 = torch.load(rp, map_location="cpu", weights_only=False)["model"]
+            common = [k for k in c1 if k in c2]
+            diffs = [(k, float((c1[k].float() - c2[k].float()).abs().max())) for k in common]
+            n_equal = sum(1 for _, d in diffs if d == 0.0)
+            corr = [k for k in c2 if k.startswith(("attention_correction.", "equation_correction."))]
+            print(f"INFO  PET ckpt tensors {len(c1)}, rpet ckpt tensors {len(c2)}; shared backbone tensors {len(common)}, "
+                  f"bitwise equal {n_equal}, max |difference| over shared tensors {max(d for _, d in diffs):.3e}")
+            print(f"INFO  correction tensors stored in the rpet ckpt: {len(corr)}; in the PET ckpt: "
+                  f"{sum(k.startswith(('attention_correction.', 'equation_correction.')) for k in c1)}")
+            for k in corr:
+                if k.endswith(("target.weight", "net.4.weight")):
+                    print(f"INFO  {k}: norm {float(c2[k].float().norm()):.3e}  (zero = untrained correction)")
+            print("INFO  Step 2 loads the PET checkpoint into every variant (identical backbone); the correction modules "
+                  "start from a fresh, zero-output initialisation. The saved nojump R-PET reference runs used the rpet_data "
+                  "checkpoint, so they are not the same experiment; the differences are recorded in each run.json.")
 
     print("\nPREFLIGHT " + ("FAILED: " + "; ".join(failures) if failures else "PASSED"))
     sys.exit(1 if failures else 0)

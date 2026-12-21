@@ -292,3 +292,70 @@ After your go-ahead I built Step 1B only: plain PET restarted four times from th
 
 ## 2026-12-20 - Step 1B results pulled and checked
 I pulled `f5d83d5` (your server push) and checked it. All four runs (w_pde 0.00001, 0.0001, 0.001, 0.01; f trainable from 0.936) finished: 6180 updates, 60 epochs, 16 evaluation epochs each. The collector reports 225/225 checks passed with 10 warnings (allowed argument differences vs goodstart and the three untracked `.out` files on the server tree). Epoch-0 values, checkpoint hash and data hash are identical across all five runs including the Step 1A reference. The 0.01 run's arguments equal goodstart except `output_dir`. No weights were pushed. The raw final table is in [MEMORY.md](MEMORY.md) section 14 and in the archive `runs_new/pe_plan/_collected/pe_plan_step_1B_cs-227162_20261221T030933Z.tar.gz`. I did not interpret the numbers or rank the runs. Step 2 is not built; I am waiting for ChatGPT's review and your "Proceed to Step 2".
+
+## 2026-12-20 - Step 1B review
+Get-Content and Import-Csv verified completion, final errors and gradients in [Step 1B](runs_new/pe_plan/step_1B/pet/) against [Step 1A](runs_new/pe_plan/step_1A/pet/restart_control_wpde0/seed_0/result.json). The [lowest tested positive weight](runs_new/pe_plan/step_1B/pet/wpde_0.00001/seed_0/result.json) gave the best joint result. Increasing the weight reduced validation equation error while worsening both pressure and source accuracy. One seed and a near-true start limit the conclusion. Recommend proceeding to the original Step 2 no-jump ablation unchanged for comparability. Keep the low weight as a candidate for later validation. No new training or change to the plan.
+
+## 2026-12-20 - What Step 1B taught us about Darcy flow
+
+**Ehsan, the biggest improvement came from giving the physics equation less influence during training.** With the original setting, PET estimated only about half of the true source. With the smallest weight we tried, it recovered about 95% of the source. The [saved results](runs_new/pe_plan/step_1B/pet/wpde_0.00001/seed_0/result.json) also show why we need another test. PET started close to the right answer.
+
+### What are we asking PET to learn?
+
+Imagine water moving through a material. Water passes through some areas more easily than others. We know how easily water moves through each area, and we have pressure readings at selected locations. We want PET to fill in the pressure map and estimate how much water is being added throughout the material. We call that source strength **f**. In this dataset the [known answer is 1](runs_new/darcy_pe/oracle/oracle_f_check.md).
+
+During training, PET gets feedback from the measured pressures and from the Darcy equation. The setting called **w_pde** controls how much the equation influences each update. A larger weight makes the model pay more attention to errors in the equation.
+
+### Why we restarted training
+
+We already had a model that predicted pressure well. When we continued training it to learn f, the pressure map got worse. We wanted to know whether simply restarting training caused the damage.
+
+In [Step 1A](runs_new/pe_plan/step_1A/pet/restart_control_wpde0/seed_0/diagnostics.csv), we turned off the equation's influence and kept f fixed. Validation pressure error started at 1.31%, briefly rose to 1.69% at epoch 6, and finished at 1.29%. Restarting alone did not reproduce the large drop in accuracy. Since f was fixed, this run tells us nothing about how well PET could learn it.
+
+### What changed in Step 1B
+
+We went back to the same pretrained model for each run. We let PET update both the pressure map and f. We kept the [starting value of 0.936, random seed and training schedule](runs_new/pe_plan/step_1B/pet/wpde_0.00001/seed_0/command.txt) the same and changed only the physics weight across the joint runs.
+
+Each weight below links to the saved result. Source error measures how far f is from the known answer. Test pressure error measures how far the predicted pressure map is from the reference map on test examples. Smaller errors are better. The last column measures how closely the predicted map follows our numerical equation on validation examples. It is a mean squared error, not a percentage.
+
+| Physics weight | Final f | Source error | Test pressure error | Equation error |
+|---|---:|---:|---:|---:|
+| [0.00001](runs_new/pe_plan/step_1B/pet/wpde_0.00001/seed_0/result.json) | 0.9481 | 5.19% | 1.70% | 10.98 |
+| [0.0001](runs_new/pe_plan/step_1B/pet/wpde_0.0001/seed_0/result.json) | 0.9002 | 9.98% | 2.47% | 10.32 |
+| [0.001](runs_new/pe_plan/step_1B/pet/wpde_0.001/seed_0/result.json) | 0.7685 | 23.15% | 5.40% | 7.86 |
+| [0.01](runs_new/pe_plan/step_1B/pet/wpde_0.01/seed_0/result.json) | 0.5040 | 49.60% | 15.82% | 3.81 |
+
+### Why did a lower equation error come with a worse answer?
+
+Read the table from top to bottom. Every time we increased the weight, the equation error fell, but both the source estimate and pressure map became less accurate. If we had chosen a model using equation error alone, we would have picked the worst pressure map in this table.
+
+One possible reason is how we calculate changes in pressure between neighboring grid points. A small error in pressure can become a large error in the calculated flow, especially where the material changes sharply. The model may then change an otherwise accurate pressure map to reduce that penalty. Our [earlier experiment excluding those locations](runs_new/darcy_pe/nojump/analysis/summary.md) supports this explanation, but we have not isolated the exact cause.
+
+We also checked the direction each part of the training objective wanted to move the network. This direction is called a gradient. When the directions oppose each other, an update that helps one goal can hurt the other. On the final sample batch we checked, the direction score was [about -0.26 at the smallest weight](runs_new/pe_plan/step_1B/pet/wpde_0.00001/seed_0/grad_diag.csv) and [about -0.87 at the original weight](runs_new/pe_plan/step_1B/pet/wpde_0.01/seed_0/grad_diag.csv). A score closer to -1 means stronger opposition. This is a diagnostic from one batch. It cannot tell us what happened at every update.
+
+### How much did learning the source really help?
+
+The comparison depends on where we start. The improvement over the original joint run is large. The improvement over our simpler method is smaller.
+
+In the [earlier frozen-network experiment](runs_new/darcy_pe/fonly/analysis/summary.md), we kept the pressure model unchanged and let only f move. From the same start, PET reached 0.9368 with 6.32% source error and 1.29% test pressure error. The best joint run reduced source error to 5.19% but raised pressure error to 1.70%. So the frozen model still gives the more accurate pressure map.
+
+We also started very close to the answer. The best joint run moved f from 0.936 to 0.9481. We still need to check whether it can recover from a poor starting guess and repeat the result with different random seeds. The smallest weight we tried is a promising candidate. We have not established the best possible weight.
+
+### Why Step 2 keeps the original setting
+
+Step 1B used plain PET. [Step 2](Claude_PE_RPET.md) asks a different question. Can R-PET's extra correction do part of the source's job and leave us with the wrong f even when the pressure map looks good?
+
+One correction changes which observations the model pays attention to. The other adds a learned term directly to the equation. We will compare each correction alone, both together and both switched off. We will use the [earlier no-jump settings](runs_new/darcy_pe/nojump/rpet_f0.936_s0/run.json), including the original weight of 0.01, to reproduce the conditions where the estimates disagreed. Changing the weight at the same time would make it harder to tell which change helped.
+
+The key check is whether different starting guesses give similar pressure maps but different values of f, with the equation correction making up the difference. That would help explain why R-PET can fit the pressure data while missing the source. We can then test the smaller weight separately.
+
+### What I checked today
+
+I used Get-Content and Import-Csv to compare the saved result.json, history.csv and grad_diag.csv files with Step 1A. The [launcher](code/darcy_pe/run_pe_plan_step1b.sh) and [recorded command](runs_new/pe_plan/step_1B/pet/wpde_0.00001/seed_0/command.txt) show how the runs were made. I updated the project notes only. Step 2 is ready for your approval. No new training was launched.
+
+## 2026-12-20 - Step 2 code built (not run)
+After your go-ahead I built Step 2 only. Eight runs, one after the other: PET, R-PET with attention correction only, R-PET with equation correction only, and full R-PET, each started at f = 0.936 and at f = 2.0, with the no-jump protocol (w_pde 0.01, seed 0, 60 epochs). The attention-only run goes first. All four variants start from the same pretrained PET backbone, so a corrected model gives exactly the PET predictions at step zero; the code checks this and records it.
+
+One thing you should know before running: the saved no-jump R-PET runs used a different pretrained checkpoint (the R-PET data-stage one), so these R-PET rows are a new matched experiment and not a rerun of those. The preflight prints how the two checkpoints differ. The plan said to stop and report if a matched comparison were impossible; with the shared PET checkpoint it is possible, so I went ahead and recorded the difference in every run.json.
+
+Every run records the estimated f during training, the source implied by the pressure field alone, mean / RMS / standard deviation of the equation correction, the known residual before and after correction, gradient norms and cosines (backbone and each correction module), and checks that modules are active or absent. Final numbers come from the reloaded final checkpoint on fixed samples. I tested everything on a tiny model on the laptop and the collector on a synthetic layout. Nothing was run on the GPU, nothing was interpreted, no variant was chosen. Step 3 is not started. Commands are in the chat reply.
