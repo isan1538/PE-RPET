@@ -366,3 +366,26 @@ All eight Step 2 runs finished on the GPU host and I pulled them. The launcher f
 The server push did not include the collector archive, so I ran the collector here on the pulled files. All 548 checks passed, none failed. It gave 3 warnings: the R-PET rows use the PET checkpoint rather than the earlier R-PET one, so they are a new matched experiment, and the server working tree had three untracked `.out` files. All four variants start from identical weights and identical predictions.
 
 The final numbers per run are listed in `MEMORY.md` section 16 and in the archive `runs_new/pe_plan/_collected/pe_plan_step_2_Isan_20261221T160655Z.tar.gz`. I have not interpreted them or picked a variant. Step 3 is not started; I wait for your word.
+
+## 2026-12-21 - Step 2 review and decision
+I used Get-Content and ConvertFrom-Json on the [Step 2 runs](runs_new/pe_plan/step_2/) to compare run.json settings and result.json final measurements. All runs finished with seed 0, physics weight 0.01 and jump cells excluded. We changed the starting guess and which corrections PET could learn. The true source is 1. Each link below points to a saved final result.
+
+| Model | Source from start 0.936 | Source from start 2.0 |
+|---|---:|---:|
+| PET | [0.84797](runs_new/pe_plan/step_2/pet/pet_f0.936/seed_0/result.json) | [0.84817](runs_new/pe_plan/step_2/pet/pet_f2.0/seed_0/result.json) |
+| Attention only | [0.84797](runs_new/pe_plan/step_2/rpet/rpetA_f0.936/seed_0/result.json) | [0.84816](runs_new/pe_plan/step_2/rpet/rpetA_f2.0/seed_0/result.json) |
+| Equation only | [0.65401](runs_new/pe_plan/step_2/rpet/rpetE_f0.936/seed_0/result.json) | [0.84935](runs_new/pe_plan/step_2/rpet/rpetE_f2.0/seed_0/result.json) |
+| Both | [0.65402](runs_new/pe_plan/step_2/rpet/rpetAE_f0.936/seed_0/result.json) | [0.84935](runs_new/pe_plan/step_2/rpet/rpetAE_f2.0/seed_0/result.json) |
+
+Attention alone barely changed the answer. Adding the equation correction made the answer depend strongly on the initial guess. The full model had almost the same test pressure error in both runs (5.83% and 5.82%). That similarity alone would have hidden the source problem.
+
+The full-model validation results linked above show why. On cells used by the physics loss, pressure alone implied 0.8185 and 0.8202. The correction averaged -0.1652 and +0.0285. Adding those averages to the pressure estimates nearly reproduces each fitted source. The change in the mean correction accounts for about 99% of the fitted gap (diagnostic difference ratio, not a causal percentage). Even the pressure estimates alone are low compared with 0.9919 from the true validation pressure. This leaves two separate issues.
+
+Recommend [Step 3](Claude_PE_RPET.md) as planned. Subtract the weighted average correction separately for each pressure map on the same active cells. Keep the original settings and compare with both full-model runs. Check the mean is near zero, whether the starting guesses agree, whether the estimate gets closer to the truth, and whether pressure accuracy holds. Agreement alone can still give a wrong answer. This pilot cannot establish generality across seeds. No new experiment ran. Awaiting Ehsan's authorization.
+
+## 2026-12-21 - Step 3 code built (not run)
+After your go-ahead I built Step 3 only. It is the Step 2 full R-PET run (both corrections, same pretrained PET weights, same no-jump setting, w_pde 0.01, seed 0, 60 epochs) with one change: in each sample, the learned equation correction has its weighted average removed before it is used. The weights are exactly the ones the physics loss uses, so the cells next to permeability jumps are left out. The centered correction goes into both the residual and the correction penalty. The average is not frozen, so training sees its effect. An empty mask stops the run.
+
+The two completed Step 2 full R-PET runs are the controls and are not repeated. Each Step 3 run checks itself against its control before training: same arguments, same weights, same data and sensors, same initial predictions. It stops if anything differs. I also checked the exact launcher arguments against the real saved Step 2 files, and they match.
+
+I tested the centering on a tiny model: constants vanish, adding a constant changes nothing, each sample is centered on its own, gradients pass through the average, and turning the switch off reproduces Step 2 exactly. The frozen final checkpoints in the tiny runs have per-sample means near 1e-12. Nothing ran on the GPU, nothing is interpreted, and Step 4 is not started. Commands are in the chat reply.
