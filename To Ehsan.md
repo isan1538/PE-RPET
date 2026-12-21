@@ -389,3 +389,28 @@ After your go-ahead I built Step 3 only. It is the Step 2 full R-PET run (both c
 The two completed Step 2 full R-PET runs are the controls and are not repeated. Each Step 3 run checks itself against its control before training: same arguments, same weights, same data and sensors, same initial predictions. It stops if anything differs. I also checked the exact launcher arguments against the real saved Step 2 files, and they match.
 
 I tested the centering on a tiny model: constants vanish, adding a constant changes nothing, each sample is centered on its own, gradients pass through the average, and turning the switch off reproduces Step 2 exactly. The frozen final checkpoints in the tiny runs have per-sample means near 1e-12. Nothing ran on the GPU, nothing is interpreted, and Step 4 is not started. Commands are in the chat reply.
+
+## 2026-12-21 - Step 3 completed and reviewed
+The earlier pending status is superseded by commit e10c3b5. I used Get-Content and ConvertFrom-Json on run.json and result.json, and tar -xOf on the [archive](runs_new/pe_plan/_collected/pe_plan_step_3_cs-227162_20261221T180257Z.tar.gz). All 254 collector checks passed without warnings. Both runs matched their controls on data, sensors, starting weights and initial predictions.
+
+| Starting source | Original R-PET | Centered R-PET | Test pressure error before and after |
+|---|---:|---:|---|
+| 0.936 | [0.654016](runs_new/pe_plan/step_2/rpet/rpetAE_f0.936/seed_0/result.json) | [0.821089](runs_new/pe_plan/step_3/rpet/rpetAEzm_f0.936/seed_0/result.json) | 5.829% to 5.832% |
+| 2.0 | [0.849351](runs_new/pe_plan/step_2/rpet/rpetAE_f2.0/seed_0/result.json) | [0.821367](runs_new/pe_plan/step_3/rpet/rpetAEzm_f2.0/seed_0/result.json) | 5.824% to 5.831% |
+
+The gap between answers fell from 0.195335 to 0.000278, a calculated 99.86% reduction. This is agreement, not accuracy. The true source is 1. Centering helped the lower start and hurt the higher one. [Plain PET](runs_new/pe_plan/step_2/pet/pet_f0.936/seed_0/result.json) still came closer. One random seed limits the conclusion.
+
+The correction still varies locally but its average on the cells used in training is essentially zero. The validation pressure implies about 0.819 on those cells and 0.916 over all interior cells. True pressure gives about 0.992 and 0.994 respectively (linked Step 3 files). The remaining bias depends on how we calculate the source from pressure. This does not prove the mask alone caused it.
+
+Next recommend the [Step 4 design review](Claude_PE_RPET.md). First compare the weak and strong estimates on true and frozen predicted fields without retraining. Match spatial coverage and keep the no-jump runs separate. Ask Ehsan to approve numerical choices before coding. No training launched during review.
+
+## 2026-12-21 - Step 4A design review (weak-form Darcy diagnostic), no code, no runs
+Ehsan said "Proceed to Step 4A" after ChatGPT reviewed Step 3. I read AGENTS.md, MEMORY.md, To Ehsan.md and the Step 4 text of Claude_PE_RPET.md, then inspected the data loader, the finite-volume operator, the normalization and the saved run.json files. I wrote the proposed mathematics in `code/darcy_pe/STEP4A_weak_form_spec.md` and checked its algebra only on random and manufactured fields (`code/darcy_pe/step4a_algebra_scratch_check.py`, not the diagnostic). Nothing was trained, no model or checkpoint was evaluated, Steps 1-3 were not touched.
+
+What matters for the decision:
+- The data are native 141x141 with permeability 3 or 12, forcing 1, and the stored true pressure is not exactly zero on the boundary (rms 5.9e-5 against interior rms 6.8e-3). The weak form does not need zero pressure on the boundary because test functions vanish there.
+- If the weak form used the same harmonic face coefficients as the current operator, it would equal the existing strong-form residual weighted by the test function (difference 9e-13 in a random-field check). So the proposed weak form uses bilinear fields, 2x2 Gauss quadrature and directional harmonic/arithmetic cell coefficients, and I also report a "coverage-matched strong form" that separates the numerical-method effect from the spatial-weighting effect.
+- The proposed 46 test functions come from geometry only. No true source value was used.
+- No checkpoint (.pt) exists on this laptop. Eleven final.pt files and the pretrained PET best.pt are on the GPU server; read-only commands to check them were given in chat.
+- Existing strong-form controls are no-jump runs. A weak run covers interface cells, so full-domain strong controls would need new runs at the training stage. The Step 3 no-jump results stay separate.
+Next: wait for Ehsan's approval of the numerical choices (list D1-D7, D9 in the chat answer). Then implement and test the diagnostic, then run it on the server on frozen checkpoints. Step 4 training and Step 5 not started.
