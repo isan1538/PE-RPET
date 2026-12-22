@@ -1,0 +1,21 @@
+stage,check,value,limit,status
+V4-train,number of fields,819,,INFO
+V4-train,all A_k and L_h u finite,1.0,== 1,PASS
+V4-train,face-sum identity on true fields: rel diff,8.272143689782659e-16,<= 1e-09,PASS
+V4-train,D7 identity on random delta: rel,1.814198030960151e-16,<= 1e-10,PASS
+V4-train,|strong-form pooled f - saved f* 0.99391264| (computed 0.99391264),5.551115123125783e-16,<= 1e-05,PASS
+V4-train,max rel diff f_LS float32 vs float64,1.9493487725765143e-07,,INFO
+V4-train,min cancellation ratio |A_k|/sum|terms|,0.1530290293723295,,INFO
+V4-train,max |u| on boundary,0.0016746758483350277,,INFO
+V4-train,rms u on boundary,5.913702295649354e-05,,INFO
+V4-val,number of fields,102,,INFO
+V4-val,all A_k and L_h u finite,1.0,== 1,PASS
+V4-val,face-sum identity on true fields: rel diff,6.892466594030046e-16,<= 1e-09,PASS
+V4-val,D7 identity on random delta: rel,1.564646885000767e-16,<= 1e-10,PASS
+V4-val,|strong-form pooled f - saved f* 0.99421577| (computed 0.99421577),0.0,<= 1e-05,PASS
+V4-val,max rel diff f_LS float32 vs float64,1.2109123250873689e-07,,INFO
+V4-val,min cancellation ratio |A_k|/sum|terms|,0.1610168704852067,,INFO
+V4-val,max |u| on boundary,0.0004409073735587299,,INFO
+V4-val,rms u on boundary,5.9704565973186926e-05,,INFO
+V4,data sha256 equals the runs' data_sha256,60b9551f1b8d07d49f431329a266cdeb9c8077b160b48652c95e4adc346fc5f6,60b9551f1b8d07d49f431329a266cdeb9c8077b160b48652c95e4adc346fc5f6,PASS
+V4,sensor index sha256 equals the runs',36d92eb3662d7155e700b24ba38fd37b411419c58de182bbdbe7d66fbbed8170,36d92eb3662d7155e700b24ba38fd37b411419c58de182bbdbe7d66fbbed8170,PASS

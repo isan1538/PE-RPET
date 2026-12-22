@@ -1,0 +1,12 @@
+V0: 11 PASS, 0 FAIL (1s)
+V1: 2 PASS, 0 FAIL (2s)
+V2: 2 PASS, 0 FAIL (2s)
+V3: 2 PASS, 0 FAIL (2s)
+V4 train done (3s)
+V4 val done (3s)
+V0-V4 PASSED
+done true_pressure train (6s)
+done true_pressure val (6s)
+done pretrained_pet train (19s)
+FAIL {"model": "pretrained_pet", "split": "val", "quantity": "pressure_rel_l2", "saved": 0.013167565688490868, "recomputed": 0.013137728907167912, "relative_difference": 0.0022659299394295006, "tolerance": 0.001, "status": "FAIL"}
+STOP: 1 failed check(s) in reproduction of the saved values (pretrained_pet, val): wrong checkpoint or environment

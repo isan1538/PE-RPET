@@ -1,0 +1,77 @@
+PASS  file present: spec_config.json
+PASS  file present: status.json
+PASS  file present: test_functions.csv
+PASS  file present: family_denominator_share.csv
+PASS  file present: verification.csv
+PASS  file present: ground_truth_checks.csv
+PASS  file present: models.csv
+PASS  file present: reproduction.csv
+PASS  file present: model_summary.csv
+PASS  file present: per_testfunction.csv
+PASS  file present: per_field.csv
+PASS  file present: coverage_matched.csv
+PASS  file present: correction_weak.csv
+PASS  status complete (not verify-only)
+PASS  test split never read
+PASS  no --limit used
+PASS  verification.csv: no FAIL (17 PASS)
+PASS  ground_truth_checks.csv: no FAIL (10 PASS)
+PASS  12 frozen models
+PASS  summary rows for true_pressure/train
+PASS  A values saved for true_pressure/train
+PASS  summary rows for true_pressure/val
+PASS  A values saved for true_pressure/val
+PASS  summary rows for pretrained_pet/train
+PASS  A values saved for pretrained_pet/train
+PASS  summary rows for pretrained_pet/val
+PASS  A values saved for pretrained_pet/val
+PASS  summary rows for step1A_pet/train
+PASS  A values saved for step1A_pet/train
+PASS  summary rows for step1A_pet/val
+PASS  A values saved for step1A_pet/val
+PASS  summary rows for step1B_pet_w1e-5/train
+PASS  A values saved for step1B_pet_w1e-5/train
+PASS  summary rows for step1B_pet_w1e-5/val
+PASS  A values saved for step1B_pet_w1e-5/val
+PASS  summary rows for step1B_pet_w1e-4/train
+PASS  A values saved for step1B_pet_w1e-4/train
+PASS  summary rows for step1B_pet_w1e-4/val
+PASS  A values saved for step1B_pet_w1e-4/val
+PASS  summary rows for step1B_pet_w1e-3/train
+PASS  A values saved for step1B_pet_w1e-3/train
+PASS  summary rows for step1B_pet_w1e-3/val
+PASS  A values saved for step1B_pet_w1e-3/val
+PASS  summary rows for step1B_pet_w1e-2/train
+PASS  A values saved for step1B_pet_w1e-2/train
+PASS  summary rows for step1B_pet_w1e-2/val
+PASS  A values saved for step1B_pet_w1e-2/val
+PASS  summary rows for step2_pet_f0.936/train
+PASS  A values saved for step2_pet_f0.936/train
+PASS  summary rows for step2_pet_f0.936/val
+PASS  A values saved for step2_pet_f0.936/val
+PASS  summary rows for step2_pet_f2.0/train
+PASS  A values saved for step2_pet_f2.0/train
+PASS  summary rows for step2_pet_f2.0/val
+PASS  A values saved for step2_pet_f2.0/val
+PASS  summary rows for step2_rpetAE_f0.936/train
+PASS  A values saved for step2_rpetAE_f0.936/train
+PASS  summary rows for step2_rpetAE_f0.936/val
+PASS  A values saved for step2_rpetAE_f0.936/val
+PASS  summary rows for step2_rpetAE_f2.0/train
+PASS  A values saved for step2_rpetAE_f2.0/train
+PASS  summary rows for step2_rpetAE_f2.0/val
+PASS  A values saved for step2_rpetAE_f2.0/val
+PASS  summary rows for step3_rpetAEzm_f0.936/train
+PASS  A values saved for step3_rpetAEzm_f0.936/train
+PASS  summary rows for step3_rpetAEzm_f0.936/val
+PASS  A values saved for step3_rpetAEzm_f0.936/val
+PASS  summary rows for step3_rpetAEzm_f2.0/train
+PASS  A values saved for step3_rpetAEzm_f2.0/train
+PASS  summary rows for step3_rpetAEzm_f2.0/val
+PASS  A values saved for step3_rpetAEzm_f2.0/val
+PASS  all source estimates finite (interface-free subsets may be empty)
+PASS  46 valid test functions
+PASS  D7 identity on frozen corrections <= 1e-10
+PASS  reproduction of saved values: 69 rows, no FAIL
+PASS  every model has a reproduction row
+checks failed: 0

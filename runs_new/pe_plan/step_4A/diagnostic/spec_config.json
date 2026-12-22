@@ -1,0 +1,51 @@
+{
+  "spec": "code/darcy_pe/STEP4A_weak_form_spec.md",
+  "approved": "D1,D2,D3,D4,D5,D6,D7,D9",
+  "deferred": "D8",
+  "resolution": 141,
+  "h": 0.007142857142857143,
+  "u_scale": 0.006818724963430843,
+  "data_path": "/home/qmb16/RPET/RPET/code/darcy/data/darcy_clean.npz",
+  "data_sha256": "60b9551f1b8d07d49f431329a266cdeb9c8077b160b48652c95e4adc346fc5f6",
+  "obs_idx_sha256": "36d92eb3662d7155e700b24ba38fd37b411419c58de182bbdbe7d66fbbed8170",
+  "splits": [
+    "train",
+    "val"
+  ],
+  "test_split_read": false,
+  "limit": 0,
+  "verify_only": false,
+  "device": "cuda",
+  "batch": 4,
+  "test_function_table_sha256": "abe13f797bb231eb9707657e779796fa99ef76d76b748efd8b5d1f1679ade108",
+  "script_sha256": {
+    "step4a_diagnostic.py": "1d40e5b2397f2911974d89aff7b605c80d87db39df0ae2fd0add9d4e0954edbe",
+    "step4a_verify.py": "53e7a2ee7d849523538befa9df61c3311095559163f0cce01bae63822a5e84ed",
+    "weak_form.py": "0048091d80ba62150fca1be41ae7ea7b469e0001dbfb5dc07ff0266e9a288c02",
+    "darcy_pe.py": "2ff61b6693393c926fe138ff374223254eacb188de8359b56d65105b2c33d5a5",
+    "pe_plan_step2.py": "3fafbc324de2eb9245c81cdf4d4d6cd4b7e65b9584e8fa9310a7005705593efc"
+  },
+  "git": {
+    "commit": "8ec4a146011f14105bf0bd0d47e24b933b89b8d3",
+    "branch": "main",
+    "remote": "origin\tgit@github.com:isan1538/PE-RPET.git (fetch)\norigin\tgit@github.com:isan1538/PE-RPET.git (push)",
+    "dirty_files": [
+      "?? code/darcy_pe/darcy_followups.out",
+      "?? code/darcy_pe/darcy_followups2.out",
+      "?? code/darcy_pe/darcy_pe_main.out"
+    ]
+  },
+  "environment": {
+    "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+    "executable": "/home/qmb16/anaconda3/bin/python3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "host": "cs-227162",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "numpy": "2.4.6",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA RTX A6000",
+    "nvidia_smi": "index, name, memory.total [MiB], memory.used [MiB], driver_version\n0, NVIDIA RTX A6000, 49140 MiB, 1495 MiB, 595.99.02\n1, NVIDIA RTX A6000, 49140 MiB, 15 MiB, 595.99.02"
+  },
+  "command": "/home/qmb16/PE-RPET/code/darcy_pe/step4a_diagnostic.py --data_path /home/qmb16/RPET/RPET/code/darcy/data/darcy_clean.npz --out_dir /home/qmb16/PE-RPET/runs_new/pe_plan/step_4A/diagnostic --device cuda --batch 4 --pretrained /home/qmb16/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/pet_data/pet/seed_0/best.pt"
+}
