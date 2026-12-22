@@ -427,3 +427,6 @@ Next: run preflight and `run` on the server, collect, push the small files. Wait
 
 ## 2026-12-22 (later) - first server run stopped at the safeguard; reference corrected
 The run passed V0-V4 and stopped at the first model because I had compared the pretrained PET with a value written by the old R-PET training code. The server's number is identical, digit for digit, to what Steps 1A, 1B and 2 recorded for the same checkpoint before training, so the checkpoint and inference are correct. I changed the reference to that record, tightened the limit to 1e-4, reran the test (27 checks) and pushed. Rerun on the server: `git pull --ff-only`, then `RESTART=1 bash run_pe_plan_step4a.sh run`.
+
+## 2026-12-22 - Step 4A results pulled and checked
+The server run finished and passed all checks (17 algebra/manufactured, 10 true-field, 69 reproduction of earlier saved values; none failed). I also checked on the laptop that file hashes and the archive match, that the combined estimate follows from the saved A and B values, and that the true-field values recomputed here equal the server's. Raw values are in `runs_new/pe_plan/step_4A/diagnostic/results_table.md`; MEMORY.md section 20 lists the validation means. No interpretation, no ranking, no training. Next: send the archive to ChatGPT for review; D8 stays open. Waiting for Ehsan.
