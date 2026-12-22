@@ -49,7 +49,6 @@ MODELS = [  # (name, run directory below runs_new/pe_plan); None = the pretraine
     ("step3_rpetAEzm_f2.0", "step_3/rpet/rpetAEzm_f2.0/seed_0"),
 ]
 REPRO_TOL = 1e-4             # relative; frozen predictions must reproduce the values saved by the run
-REPRO_TOL_PRETRAINED = 1e-3  # relative; the pretrained value was written by the R-PET training code
 FAM_SETS = ("G", "L35", "L20", "all", "interface_free")
 
 
@@ -179,6 +178,17 @@ def run_source(src: Source, grid: Grid, ds, u_scale, coords, batch: int) -> dict
     return out
 
 
+def pretrained_reference(runs_root, sha) -> dict:
+    """Val values of the pretrained checkpoint as recorded by THIS evaluation code path: the epoch-0 row (before any
+    update) of the Step 1A run, whose run.json names the same checkpoint sha256."""
+    d = Path(runs_root) / "step_1A/pet/restart_control_wpde0/seed_0"
+    if json.loads((d / "run.json").read_text(encoding="utf-8"))["init_checkpoint_sha256"] != sha:
+        raise RuntimeError("Step 1A did not start from this pretrained checkpoint; no reference for it")
+    with (d / "diagnostics.csv").open(newline="", encoding="utf-8") as fh:
+        row = [r for r in csv.DictReader(fh) if r["epoch"] == "0" and r["split"] == "val"][0]
+    return {k: float(row[k]) for k in ("pressure_rel_l2", "mean_Lu_all", "mean_Lu_active")}
+
+
 def load_model(name, run_dir, a, device) -> Source:
     """Rebuild the architecture from the saved run.json arguments and load the saved weights strictly."""
     ref_dir = run_dir or "step_1A/pet/restart_control_wpde0/seed_0"  # pretrained: PET architecture of Step 1A
@@ -200,8 +210,10 @@ def load_model(name, run_dir, a, device) -> Source:
     if run_dir is None:
         if sha != a.pretrained_sha:
             raise RuntimeError(f"pretrained checkpoint sha256 {sha} != {a.pretrained_sha}; refusing to substitute")
-        res = json.loads(Path(a.pretrained_result_json or ck_path.with_name("result.json")).read_text(encoding="utf-8"))
-        info["saved"] = {"val": {"pressure_rel_l2": res["validation"]["relative_l2"]}}
+        info["saved"] = {"val": pretrained_reference(a.runs_root, sha)}
+        res_path = Path(a.pretrained_result_json or ck_path.with_name("result.json"))
+        if res_path.is_file():  # recorded only: written by the R-PET training code, a different evaluation path
+            info["rpet_training_code_val_rel_l2"] = json.loads(res_path.read_text(encoding="utf-8"))["validation"]["relative_l2"]
     else:
         saved = json.loads((Path(a.runs_root) / run_dir / "result.json").read_text(encoding="utf-8"))
         info["saved"] = saved["final_checkpoint_diagnostics_computed"]
@@ -212,7 +224,7 @@ def reproduction_rows(src: Source, split: str, out: dict) -> list[dict]:
     saved = src.info["saved"].get("val" if split == "val" else "train_full")
     if not saved:
         return []
-    tol = REPRO_TOL_PRETRAINED if not src.info["run_dir"] else REPRO_TOL
+    tol = REPRO_TOL
     rows = []
     for key, value in (("pressure_rel_l2", float(out["rel_l2"].mean())), ("mean_Lu_all", out["pooled_strong_all"]),
                        ("mean_Lu_active", None)):

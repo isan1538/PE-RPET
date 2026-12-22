@@ -424,3 +424,6 @@ Points to know:
 - In the layered manufactured test, single small functions near the interface are off by up to 5e-4 (the 1e-4 limit is applied to the global and combined estimates).
 - The server run stops if any checkpoint is missing or if its predictions do not reproduce the values saved by the original run.
 Next: run preflight and `run` on the server, collect, push the small files. Waiting for Ehsan. Step 4B and Step 5 not started.
+
+## 2026-12-22 (later) - first server run stopped at the safeguard; reference corrected
+The run passed V0-V4 and stopped at the first model because I had compared the pretrained PET with a value written by the old R-PET training code. The server's number is identical, digit for digit, to what Steps 1A, 1B and 2 recorded for the same checkpoint before training, so the checkpoint and inference are correct. I changed the reference to that record, tightened the limit to 1e-4, reran the test (27 checks) and pushed. Rerun on the server: `git pull --ff-only`, then `RESTART=1 bash run_pe_plan_step4a.sh run`.

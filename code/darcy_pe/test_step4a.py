@@ -95,6 +95,8 @@ def tiny_tree(work: Path, data_path: str):
         rj["args"].update(d_model=16, heads=2, pet_layers=1, green_modes=4, query_dim=16, inr_width=16, inr_depth=2,
                           hyper_hidden=16, query_chunk_size=4096)
         rj.update(obs_idx_sha256=obs_sha, data_sha256=diag.pc.sha256_file(data_path), u_scale=u_scale)
+        if name == "step1A_pet":
+            rj["init_checkpoint_sha256"] = "set below"
         d = root / rd
         d.mkdir(parents=True)
         (d / "run.json").write_text(json.dumps(rj))
@@ -110,12 +112,18 @@ def tiny_tree(work: Path, data_path: str):
         if name == "step1A_pet":
             torch.save({"model": model.state_dict()}, pre)
             (pre.parent / "result.json").write_text(json.dumps({"validation": {"relative_l2": 0.0132}}))
+            shutil.copy2(real / rd / "diagnostics.csv", d / "diagnostics.csv")
+            rj["init_checkpoint_sha256"] = diag.pc.sha256_file(pre)
+            (d / "run.json").write_text(json.dumps(rj))
     return root, pre
 
 
 def end_to_end(work: Path, data_path: str):
     root, pre = tiny_tree(work, data_path)
     sha = diag.pc.sha256_file(pre)
+    ref = diag.pretrained_reference(root, sha)
+    ok(ref["pressure_rel_l2"] == 0.013137728907167912, "pretrained reference = Step 1A epoch-0 val row")
+    raises(lambda: diag.pretrained_reference(root, "0" * 64), "no reference", "pretrained reference refuses another checkpoint")
     base = ["--data_path", data_path, "--runs_root", str(root), "--pretrained", str(pre), "--limit", "3", "--batch", "3"]
     parse = diag.make_parser().parse_args
     raises(lambda: diag.run(parse(base + ["--out_dir", str(work / "badsha")])), "refusing to substitute", "wrong pretrained sha refused")
