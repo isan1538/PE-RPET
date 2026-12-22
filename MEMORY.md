@@ -426,3 +426,10 @@ Status split: **implemented**: nothing (no diagnostic code) · **tested**: only 
 - Inventory: 11 `final.pt` (Step 1A 1, Step 1B 4, Step 2 PET 2, Step 2 full R-PET 2, Step 3 2) plus the pretrained PET `best.pt` (sha256 e1ff15d83fb4...84518ae). **No .pt file exists locally** (only run.json/result.json/csv); the pretrained `best.pt` is also server-only (local folder has config/history/result only). Verification commands given to the user for the server (read-only).
 - Open decisions for the user (D1-D7, D9) are listed in the spec and the chat answer; D8 (weak loss weight and matched full-domain strong controls) belongs to the later training stage. Full-domain strong controls do not exist (existing controls are no-jump).
 - Step 4 training, Step 5: not started.
+
+## 19. PE plan, Step 4A diagnostic — implemented; V0-V4 passed locally; models NOT yet evaluated (2026-12-22)
+Status split: **implemented**: `code/darcy_pe/{weak_form,step4a_verify,step4a_diagnostic,collect_pe_plan_step4a,test_step4a}.py`, `run_pe_plan_step4a.sh` · **tested**: `test_step4a.py` 25 checks (tiny untrained stand-in checkpoints, 3 fields per split) · **executed**: V0-V4 on the real data on the laptop (CPU), artifacts `runs_new/pe_plan/step_4A/verify_local/` · **pending**: server run on the 12 frozen models, collection, ChatGPT review; D8.
+- Approved D1-D7, D9 (spec section 13). D7: constant subtracted at all nodes; identity 4e-16 (limit 1e-10); nodal-mean centering is a different operator and fails the identity.
+- V0-V4 all PASS (`verification.csv`, `ground_truth_checks.csv`). True-field strong-form f reproduces saved f* (0.99391264 train, 0.99421577 val). V3: f_G and f_LS within 4.2e-7 of 1 at N=141; largest single L20 function error 5.3e-4 (no limit on single functions; stated in spec section 13).
+- Family share of the combined LS denominator (geometry only): G 0.7167, L35 0.1986, L20 0.0847 (`family_denominator_share.csv`).
+- Not done: no model evaluated, no result interpreted, no training, Steps 4B/5 not started.

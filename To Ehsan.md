@@ -414,3 +414,13 @@ What matters for the decision:
 - No checkpoint (.pt) exists on this laptop. Eleven final.pt files and the pretrained PET best.pt are on the GPU server; read-only commands to check them were given in chat.
 - Existing strong-form controls are no-jump runs. A weak run covers interface cells, so full-domain strong controls would need new runs at the training stage. The Step 3 no-jump results stay separate.
 Next: wait for Ehsan's approval of the numerical choices (list D1-D7, D9 in the chat answer). Then implement and test the diagnostic, then run it on the server on frozen checkpoints. Step 4 training and Step 5 not started.
+
+## 2026-12-22 - Step 4A diagnostic built and verified; frozen models not yet evaluated
+Ehsan approved D1-D7 and D9 and asked for the diagnostic only (D8 deferred). I wrote the weak-form module, the V0-V4 verification, the frozen-model runner, a launcher, a collector and a test. All V0-V4 checks passed on the real data on the laptop (`runs_new/pe_plan/step_4A/verify_local/`); the end-to-end test (25 checks) used tiny untrained stand-in checkpoints, so no real model has been evaluated.
+
+Points to know:
+- The centering uses the same bilinear interpolation and Gauss rule as the weak residual; the identity holds to about 4e-16. A simple nodal mean would not satisfy it.
+- The combined estimate is dominated by the global function: it carries 72% of the denominator, L35 20%, L20 8%. This follows from the approved max-normalised weighting.
+- In the layered manufactured test, single small functions near the interface are off by up to 5e-4 (the 1e-4 limit is applied to the global and combined estimates).
+- The server run stops if any checkpoint is missing or if its predictions do not reproduce the values saved by the original run.
+Next: run preflight and `run` on the server, collect, push the small files. Waiting for Ehsan. Step 4B and Step 5 not started.

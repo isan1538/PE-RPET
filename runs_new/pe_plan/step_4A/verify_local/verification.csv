@@ -1,0 +1,58 @@
+stage,check,value,limit,status
+V0,"face-sum identity (random u, a): rel diff",2.0205977033275562e-14,<= 1e-09,PASS
+V0,area of the unit square by quadrature: abs error,1.1102230246251565e-16,<= 1e-12,PASS
+V0,max |v_k| on boundary nodes,0.0,<= 0,PASS
+V0,max rel diff discrete vs analytic B_k,8.392415095545849e-05,<= 0.001,PASS
+V0,min B_k,0.023219936507940044,>= 0.001,PASS
+V0,max |max v_k - 1|,0.0,<= 1e-12,PASS
+V0,number of test functions,46,== 46,PASS
+V0,"bilinear u, v, constant a: rel error",2.1988883206168183e-15,<= 1e-10,PASS
+V0,D7 identity sum_k B_k int(delta_c v_k) (random delta): rel,4.256993777933149e-16,<= 1e-10,PASS
+V0,D7 int(W delta_c) / int(W |delta|),4.2573593307849254e-16,<= 1e-10,PASS
+V0,|nodal weighted mean - quadrature mean| max (they are different operators),9.629278558098697e-05,,INFO
+V0,D7 constant field centres to zero: max |delta_c|,0.0,<= 1e-12,PASS
+V1,N=71 abs error max_k,0.009112784868992918,,INFO
+V1,N=71 abs error G,0.0020431520453776386,,INFO
+V1,N=71 abs error f_LS_all,0.0030669001949839014,,INFO
+V1,N=141 abs error max_k,0.0022906082207221345,,INFO
+V1,N=141 abs error G,0.0005109037929855731,,INFO
+V1,N=141 abs error f_LS_all,0.0007673469373852271,,INFO
+V1,N=281 abs error max_k,0.0005734349108301728,,INFO
+V1,N=281 abs error G,0.00012773318446868132,,INFO
+V1,N=281 abs error f_LS_all,0.00019190725263484865,,INFO
+V1,observed order max_k N=71->141,1.9921612841366092,>= 1.8,PASS
+V1,observed order G N=71->141,1.999673017636944,,INFO
+V1,observed order f_LS_all N=71->141,1.9988303082083603,,INFO
+V1,observed order max_k N=141->281,1.9980290812606416,>= 1.8,PASS
+V1,observed order G N=141->281,1.9999182674590528,,INFO
+V1,observed order f_LS_all N=141->281,1.9994697694829469,,INFO
+V2,N=71 abs error max_k,0.022089939051632257,,INFO
+V2,N=71 abs error G,0.004674027740637854,,INFO
+V2,N=71 abs error f_LS_all,0.0069761917715744914,,INFO
+V2,N=141 abs error max_k,0.005553133978871472,,INFO
+V2,N=141 abs error G,0.001168766976050506,,INFO
+V2,N=141 abs error f_LS_all,0.0017454481850798231,,INFO
+V2,N=281 abs error max_k,0.001390203886799668,,INFO
+V2,N=281 abs error G,0.0002922079963063595,,INFO
+V2,N=281 abs error f_LS_all,0.0004365207750467448,,INFO
+V2,observed order max_k N=71->141,1.9920153292058618,>= 1.8,PASS
+V2,observed order G N=71->141,1.9996789766884542,,INFO
+V2,observed order f_LS_all N=71->141,1.9988421694752387,,INFO
+V2,observed order max_k N=141->281,1.9980057202400303,>= 1.8,PASS
+V2,observed order G N=141->281,1.9999197566256106,,INFO
+V2,observed order f_LS_all N=141->281,1.9994753082176628,,INFO
+V3,N=71 |f_G - 1|,3.3898991109726495e-06,,INFO
+V3,N=71 |f_LS_all - 1|,1.285765365843794e-06,,INFO
+V3,N=71 max_k |f_k - 1| family G,3.3898991109726495e-06,,INFO
+V3,N=71 max_k |f_k - 1| family L35,9.904451176967477e-05,,INFO
+V3,N=71 max_k |f_k - 1| family L20,0.002150169688563297,,INFO
+V3,N=141 |f_G - 1|,4.2373738173839826e-07,<= 0.0001,PASS
+V3,N=141 |f_LS_all - 1|,1.4078866839017934e-07,<= 0.0001,PASS
+V3,N=141 max_k |f_k - 1| family G,4.2373738173839826e-07,,INFO
+V3,N=141 max_k |f_k - 1| family L35,1.2747367699184053e-05,,INFO
+V3,N=141 max_k |f_k - 1| family L20,0.0005343312634079611,,INFO
+V3,N=281 |f_G - 1|,5.2967173203022355e-08,,INFO
+V3,N=281 |f_LS_all - 1|,1.620049905337595e-08,,INFO
+V3,N=281 max_k |f_k - 1| family G,5.2967173203022355e-08,,INFO
+V3,N=281 max_k |f_k - 1| family L35,1.6165976279847172e-06,,INFO
+V3,N=281 max_k |f_k - 1| family L20,0.0001328233369810583,,INFO

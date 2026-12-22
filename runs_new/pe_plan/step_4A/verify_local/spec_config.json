@@ -1,0 +1,49 @@
+{
+  "spec": "code/darcy_pe/STEP4A_weak_form_spec.md",
+  "approved": "D1,D2,D3,D4,D5,D6,D7,D9",
+  "deferred": "D8",
+  "resolution": 141,
+  "h": 0.007142857142857143,
+  "u_scale": 0.006818724963430843,
+  "data_path": "D:/TXU/2026 Fall/R-PET/code/darcy/data/darcy_clean.npz",
+  "data_sha256": "60b9551f1b8d07d49f431329a266cdeb9c8077b160b48652c95e4adc346fc5f6",
+  "obs_idx_sha256": "36d92eb3662d7155e700b24ba38fd37b411419c58de182bbdbe7d66fbbed8170",
+  "splits": [
+    "train",
+    "val"
+  ],
+  "test_split_read": false,
+  "limit": 0,
+  "verify_only": true,
+  "device": "cpu",
+  "batch": 4,
+  "test_function_table_sha256": "abe13f797bb231eb9707657e779796fa99ef76d76b748efd8b5d1f1679ade108",
+  "script_sha256": {
+    "step4a_diagnostic.py": "6cf015f17a372952de002676993e46c058126f5f58f2a170dd99f48173be72aa",
+    "step4a_verify.py": "53e7a2ee7d849523538befa9df61c3311095559163f0cce01bae63822a5e84ed",
+    "weak_form.py": "0048091d80ba62150fca1be41ae7ea7b469e0001dbfb5dc07ff0266e9a288c02",
+    "darcy_pe.py": "2ff61b6693393c926fe138ff374223254eacb188de8359b56d65105b2c33d5a5",
+    "pe_plan_step2.py": "3fafbc324de2eb9245c81cdf4d4d6cd4b7e65b9584e8fa9310a7005705593efc"
+  },
+  "git": {
+    "commit": "c0f58b1b8c24ddca31d9ba2f1794972e68b48a65",
+    "branch": "main",
+    "remote": "origin\thttps://github.com/isan1538/PE-RPET.git (fetch)\norigin\thttps://github.com/isan1538/PE-RPET.git (push)",
+    "dirty_files": [
+      "?? code/darcy_pe/step4a_diagnostic.py",
+      "?? code/darcy_pe/step4a_verify.py",
+      "?? code/darcy_pe/weak_form.py"
+    ]
+  },
+  "environment": {
+    "python": "3.11.7 | packaged by Anaconda, Inc. | (main, Dec 15 2023, 18:05:47) [MSC v.1916 64 bit (AMD64)]",
+    "executable": "D:\\anaconda3\\python.exe",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "host": "Isan",
+    "torch": "2.2.0+cu121",
+    "cuda": "12.1",
+    "numpy": "1.26.4",
+    "cuda_available": true
+  },
+  "command": "step4a_diagnostic.py --verify_only --device cpu --data_path D:/TXU/2026 Fall/R-PET/code/darcy/data/darcy_clean.npz --out_dir ../../runs_new/pe_plan/step_4A/verify_local"
+}

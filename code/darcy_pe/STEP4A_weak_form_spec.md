@@ -74,3 +74,11 @@ algebra check (random and manufactured fields; no model, no dataset), not the di
 
 ## 12. Output layout (proposal)
 `runs_new/pe_plan/step_4A/diagnostic/`: `spec_config.json` (this spec, grid, test-function table hash, input hashes), `test_functions.csv`, `verification.csv` (V0-V3), `ground_truth_checks.csv` (V4), `model_summary.csv` (model x split), `per_testfunction.csv` (model x split x k: mean/std of A_k, f_k, valid count, interface fraction), `per_field.csv`, `coverage_matched.csv`, `validation.txt`, `manifest.json`, `code_snapshot/`, archive `runs_new/pe_plan/_collected/pe_plan_step_4A_<host>_<UTC>.tar.gz`.
+
+## 13. Approval and implementation notes (2026-12-22)
+Approved by Ehsan: D1, D2, D3, D4, D5, D6, D7, D9. D8 deferred until the diagnostic results are reviewed. Ehsan's D7 clarification: centering uses the same interpolation, integration and quadrature as the weak correction residual; verify sum_k B_k int(delta_c v_k) = 0 numerically.
+- Code: `weak_form.py`, `step4a_verify.py`, `step4a_diagnostic.py`, `run_pe_plan_step4a.sh`, `collect_pe_plan_step4a.py`, `test_step4a.py`.
+- D7: delta is nodal with 0 on boundary nodes; the constant m = int(W delta)/int(W) is subtracted at ALL nodes (otherwise the identity does not hold).
+- "Interface cell" (section 2) = bilinear cell whose four corner permeabilities are not all equal. The no-jump strong reference keeps its existing node definition.
+- V3 limit 1e-4 is applied to f_G and the combined f_LS at N=141 (the quantities behind the figure in section 11). Fixed in the code before the first run. Per-function values are reported without a limit; for L20 the largest is 5.3e-4 at N=141 (1.3e-4 at N=281).
+- Frozen predictions must reproduce the saved val / train-full pressure error and strong-form means (relative 1e-4; pretrained PET val error 1e-3) or the run stops.
