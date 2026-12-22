@@ -430,3 +430,20 @@ The run passed V0-V4 and stopped at the first model because I had compared the p
 
 ## 2026-12-22 - Step 4A results pulled and checked
 The server run finished and passed all checks (17 algebra/manufactured, 10 true-field, 69 reproduction of earlier saved values; none failed). I also checked on the laptop that file hashes and the archive match, that the combined estimate follows from the saved A and B values, and that the true-field values recomputed here equal the server's. Raw values are in `runs_new/pe_plan/step_4A/diagnostic/results_table.md`; MEMORY.md section 20 lists the validation means. No interpretation, no ranking, no training. Next: send the archive to ChatGPT for review; D8 stays open. Waiting for Ehsan.
+
+## 2026-12-22 - Step 4B-1 built: gradient calibration (no training), GPU run pending
+**What was built.** Code for the three physics losses and a program that measures, at the pretrained PET starting point, how strongly each loss pulls on the network compared with the data and boundary losses. No weight is changed anywhere.
+
+**Why calibrate.** The physics loss is multiplied by a weight. Step 1B showed 0.01 could overwhelm the data gradient. The three losses have different sizes, so the same weight would not mean the same strength.
+
+**What each loss calculates.**
+- Strong: the equation error at every interior grid point, squared and averaged.
+- Projected strong: the equation error is first averaged with each of the 46 test functions, then squared.
+- Weak: uses slopes of pressure against slopes of the test functions (integration by parts), then squared per test function.
+R-PET adds its correction after removing the average that could imitate the source.
+
+**Verified (laptop CPU only).** 51 algebra, gradient and manufactured-solution checks passed, and a small end-to-end test with a stand-in model passed. Nothing has been verified on the GPU.
+
+**Pending.** Server run, collection, ChatGPT's choice of weight (D8), and three small choices D10-D12 listed in `code/darcy_pe/STEP4B_design.md`.
+
+**Results will be in** `runs_new/pe_plan/step_4B1/calibration/` and `runs_new/pe_plan/_collected/pe_plan_step_4B1_*.tar.gz`.
