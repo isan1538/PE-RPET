@@ -465,3 +465,33 @@ The rerun with the training environment passed every check (0 failures) and chan
 
 ## 2026-12-23 - Step 4B-2: all 12 training runs finished
 The GPU checks passed, all 12 runs completed 60 epochs, and the validation had 0 failures. I checked the files on the laptop. Raw numbers are in `runs_new/pe_plan/step_4B2/summary/raw_results_table.md`; the archive for ChatGPT is `runs_new/pe_plan/_collected/pe_plan_step_4B2_cs-227162_20261223T174007Z.tar.gz`. Nothing has been interpreted or ranked, and Step 5 has not been started.
+
+## 2026-12-23 - Step 4C built (not yet run on the GPU)
+
+**Why.** Before Navier-Stokes we want three more Darcy tests.
+- A: do the results stay the same with other random seeds? (This is "fine-tuning seed robustness with a fixed pretrained model", not independent pretraining.)
+- B: can the method find other true sources (0.25, 0.5, 1, 1.5, 2, 3), not only 1?
+- C: if the equation we give the model is missing a term, can constrained R-PET learn that term and still find f?
+
+**Maths.** Residual per test function k: R_k = A_k - f B_k (+ C_k for R-PET). A_k is the weighted operator L_h(u), B_k the weight integral, C_k the weighted correction. The constrained correction is centred so that sum_k B_k C_k = 0. In C the truth is -div(a grad u) = 1 + eps*q, the model only knows -div(a grad u) = f, and the correct correction is -eps*q.
+
+**Runs.** A: 40 (32 new, 8 reused from Step 4B-2 if they pass the check). B: 24. C: 24. About 40 minutes each, so roughly 21 h (A), 16 h (B), 16-17 h (C) on one GPU; about half with two.
+
+**State.** Implemented and tested on the laptop with a tiny stand-in model. Not yet verified on the GPU. Production runs pending.
+
+**Server commands** (run one experiment at a time, inside tmux):
+    cd ~/PE-RPET && git pull --ff-only && cd code/darcy_pe
+    bash run_step4c_a.sh list
+    bash run_step4c_a.sh verify
+    bash run_step4c_a.sh all
+    bash run_step4c_a.sh collect
+    (same for b; for c first: bash run_step4c_c.sh data-test, then bash run_step4c_c.sh data)
+
+**If a run is interrupted:** start the same `all` command again. Finished runs are skipped; an unfinished run continues from its last epoch. `RESTART=1` moves a broken run folder aside (nothing is deleted). Use `GPU=1` to pick the second GPU, and `PART=1/2` / `PART=2/2` to split one experiment over two GPUs (run `verify` once first).
+
+**Returning results** (example for A):
+    cd ~/PE-RPET
+    git add -f runs_new/pe_plan/step_4C_A/summary runs_new/pe_plan/step_4C_A/verify/*.csv runs_new/pe_plan/step_4C_A/verify/status.json runs_new/pe_plan/_collected/pe_plan_step_4C_A_*.tar.gz
+    git commit -m "PE plan Step 4C-A results"
+    git pull --rebase && git push
+Then tell me "pull the results". No interpretation, ranking or Step 5 has been done.

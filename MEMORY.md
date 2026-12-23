@@ -459,3 +459,14 @@ Status split: **implemented**: `code/darcy_pe/{step4b_physics,step4b1_verify,ste
 - Raw fact recorded for the reviewer: from `calibration_summary.csv` (PET medians) the approved weights give R_weighted, training mode, strong 0.60, projected/weak 0.041 (f 0.936) and 0.61 (f 2.0); eval mode 0.0063, 0.0091 and 0.15.
 - Resume exactness verified on CPU only (GPU kernels may not be bitwise deterministic).
 - 2026-12-23, Step 4B-2 **executed and verified on GPU** (code 3d9eae6, results 0735767; supersedes "pending" above): verify 71 PASS 0 FAIL (D10-5: initial gradients equal 4B-1, difference 0); 12/12 runs complete, 60 epochs, 6180 updates each, no restarts, 39-43 min each; collector validation 112 PASS 0 FAIL; no update was clipped (pre-clip max 0.22). Laptop check: archive sha256 290952b8..., 168 files, manifest (167) and pushed copies match, code hashes match; archive unpacked into `runs_new/pe_plan/step_4B2/` (untracked). Raw values: `step_4B2/summary/raw_results_table.md`, `raw_comparison.csv`, `initialization_sensitivity.csv`, `source_estimates_final.csv`. No interpretation or ranking (ChatGPT). Step 5 not authorized.
+
+## 23. PE plan Step 4C: three Darcy experiments before Step 5 (2026-12-23)
+Why: ChatGPT/Ehsan want reproducibility and generality evidence before Navier-Stokes. Design: `code/darcy_pe/STEP4C_design.md`.
+- A seeds 0-4, configs A,B,D,E, f_init 0.936/2.0: 40 runs, 32 new (8 seed-0 reused from 4B-2 if `refs` checks + GPU replay pass).
+- B f_true 0.25,0.5,1,1.5,2,3 (pressure x c, normalisation unchanged), models B,E, f_init 0.4/2.5, seed 0: 24 runs + frozen PET baseline.
+- C -div(a grad u)=1+eps q, eps 0,0.1,0.25,0.5 (sparse float64 solver, same stencil), models B, U (unrestricted R-PET), E, f_init 0.936/2.0: 24 runs + baseline.
+- Code: `step4c_*.py`, `collect_step4c*.py`, `run_step4c_{a,b,c}.sh` (list|preflight|verify|one|all|status|collect; C also data-test|data). Optional, not approved: nonorthogonal forcing (OFFSET, no default), other-pretraining checkpoint (CKPT; existence unchecked).
+- **Implemented and CPU smoke-tested** (`test_step4c.py`, stand-in model, 2 epochs, 8 fields). Solver 29 checks PASS on laptop.
+- **Not verified on GPU**: verification, replay, production-mode trainer checks, data generation on server, launchers beyond `list`. **Production: pending** (Ehsan runs A, B, C separately). Step 5 not authorized.
+- Laptop only: Anaconda needs `KMP_DUPLICATE_LIB_OK=TRUE` when scipy and torch are both imported.
+- Local test found and fixed: collector dropped correction-recovery columns.
