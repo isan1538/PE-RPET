@@ -462,3 +462,6 @@ The rerun with the training environment passed every check (0 failures) and chan
 **Safety.** The launcher first repeats the mathematical checks and the calibration on the GPU and refuses to train if they fail. An interrupted run continues from its last finished epoch.
 
 **Status.** Tested on the laptop with a tiny stand-in model (14 checks passed). Nothing verified or trained on the GPU. Commands and file list: `code/darcy_pe/STEP4B2_implementation.md`; results will be in `runs_new/pe_plan/step_4B2/`.
+
+## 2026-12-23 - Step 4B-2: all 12 training runs finished
+The GPU checks passed, all 12 runs completed 60 epochs, and the validation had 0 failures. I checked the files on the laptop. Raw numbers are in `runs_new/pe_plan/step_4B2/summary/raw_results_table.md`; the archive for ChatGPT is `runs_new/pe_plan/_collected/pe_plan_step_4B2_cs-227162_20261223T174007Z.tar.gz`. Nothing has been interpreted or ranked, and Step 5 has not been started.
