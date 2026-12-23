@@ -1,0 +1,2 @@
+cwd: /home/qmb16/PE-RPET/code/darcy_pe
+/home/qmb16/RPET/RPET/.venv-gpu/bin/python3 /home/qmb16/PE-RPET/code/darcy_pe/step4b1_calibrate.py --data_path /home/qmb16/RPET/RPET/code/darcy/data/darcy_clean.npz --pretrained /home/qmb16/RPET/RPET/code/runs_remote/full/darcy/nobs_1000/pet_data/pet/seed_0/best.pt --out_dir /home/qmb16/PE-RPET/runs_new/pe_plan/step_4B1/calibration --device cuda --n_batches 16 --num_workers 4

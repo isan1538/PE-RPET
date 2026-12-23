@@ -1,0 +1,29 @@
+stage,check,value,limit,status
+B,"projected f_LS reproduces Step 4A s3_all (true_pressure, train, first 8 fields): max rel diff",2.242591874653317e-16,<= 1e-12,PASS
+C,"weak f_LS reproduces Step 4A weak_all (true_pressure, train, first 8 fields): max rel diff",3.3596590365558805e-16,<= 1e-12,PASS
+M,pet: backbone equals the saved Step 2 run,1.0,== 1,PASS
+M,pet: correction_init equals the saved Step 2 run,1.0,== 1,PASS
+M,pet: prediction equals the saved Step 2 run,1.0,== 1,PASS
+M,pet: data equals the saved Step 2 run,1.0,== 1,PASS
+M,pet: sensors equals the saved Step 2 run,1.0,== 1,PASS
+M,rpet: backbone equals the saved Step 3 run,1.0,== 1,PASS
+M,rpet: correction_init equals the saved Step 3 run,1.0,== 1,PASS
+M,rpet: prediction equals the saved Step 3 run,1.0,== 1,PASS
+M,rpet: data equals the saved Step 3 run,1.0,== 1,PASS
+M,rpet: sensors equals the saved Step 3 run,1.0,== 1,PASS
+M,PET and R-PET initial predictions bitwise equal,1.0,== 1,PASS
+M,PET and R-PET backbone weights identical,1.0,== 1,PASS
+A,"pet: strong full-domain loss equals the existing training loss code, relative",0.0,<= 1e-06,PASS
+A,"pet: strong gradient equals the existing code, ||diff||/||old||",0.0,<= 1e-05,PASS
+A,"rpet: strong full-domain loss equals the existing training loss code, relative",0.0,<= 1e-06,PASS
+A,"rpet: strong gradient equals the existing code, ||diff||/||old||",0.0,<= 1e-05,PASS
+B,"projected f_LS reproduces Step 4A s3_all (pretrained_pet, train, first 8 fields): max rel diff",1.593283018500293e-08,<= 1e-06,PASS
+C,"weak f_LS reproduces Step 4A weak_all (pretrained_pet, train, first 8 fields): max rel diff",1.763939680740883e-08,<= 1e-06,PASS
+K,"query-chunked prediction (333) vs default, max abs diff",4.76837158203125e-07,<= 1e-05,PASS
+K,"cell-chunked correction (1234) vs unchunked, max abs diff / max",2.480857403952541e-07,<= 1e-05,PASS
+N,observation loss has no gradient on log_f,1.0,== 1,PASS
+Q,pet: network weights bitwise unchanged,1.0,== 1,PASS
+Q,rpet: network weights bitwise unchanged,1.0,== 1,PASS
+Q,pretrained checkpoint file unchanged,1.0,== 1,PASS
+P,all calibration gradients finite,1.0,== 1,PASS
+P,rows with an invalid (zero or non-finite) gradient ratio,0,,INFO

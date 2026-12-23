@@ -1,0 +1,43 @@
+PASS  file present: calibration_config.json
+PASS  file present: status.json
+PASS  file present: calibration_per_batch.csv
+PASS  file present: calibration_summary.csv
+PASS  file present: gradient_ratios.csv
+PASS  file present: candidate_weights.csv
+PASS  file present: candidate_weights_summary.csv
+PASS  file present: candidate_weights_shared.csv
+PASS  file present: matched_reference_weights.csv
+PASS  file present: matched_reference_summary.csv
+PASS  file present: gradient_cosines.csv
+PASS  file present: source_gradients.csv
+PASS  file present: correction_diagnostics.csv
+PASS  file present: formulation_equivalence.csv
+PASS  file present: verification.csv
+PASS  file present: checkpoint_matching.json
+PASS  file present: precision_comparison.csv
+PASS  file present: commands.txt
+PASS  file present: raw_results_table.md
+PASS  status complete (not verify-only)
+PASS  no optimizer updates
+PASS  test split not read
+PASS  at least 16 batches
+PASS  real model (no stand-in)
+PASS  run on GPU
+PASS  verification.csv: no FAIL (51 PASS)
+PASS  formulation_equivalence.csv: no FAIL (27 PASS)
+PASS  item A present in the checkpoint checks
+PASS  item B present in the checkpoint checks
+PASS  item C present in the checkpoint checks
+PASS  item K present in the checkpoint checks
+PASS  item M present in the checkpoint checks
+PASS  item N present in the checkpoint checks
+PASS  item Q present in the checkpoint checks
+PASS  per-batch rows complete (384 of 384)
+PASS  all six configurations present
+PASS  all gradients finite
+PASS  all losses and gradient norms finite
+PASS  same observation gradient for every formulation and f_init of one batch
+PASS  correction identity sum_k B_k C_k (float32 physics) <= 1e-4
+PASS  precision rows present
+PASS  PET and R-PET share backbone weights and predictions
+checks failed: 0

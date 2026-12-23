@@ -1,0 +1,9 @@
+[warn] attention-correction weights not in checkpoint; they start from their own init (zero target layer, i.e. no correction).
+/home/qmb16/PE-RPET/code/darcy_pe/step4b1_verify.py:95: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  rows.append(row("E", f"{form} {tag}: loss larger on both sides of f_LS", float(up > float(t["res"]) < dn), "== 1", up > float(t["res"]) < dn))
+operator checks: 51 PASS, 0 FAIL (17s)
+checkpoint checks: 21 PASS, 2 FAIL (18s)
+FAIL {"stage": "M", "check": "pet: prediction equals the saved Step 2 run", "value": 0.0, "limit": "== 1", "status": "FAIL"}
+FAIL {"stage": "M", "check": "rpet: prediction equals the saved Step 3 run", "value": 0.0, "limit": "== 1", "status": "FAIL"}
+STOP: 2 failed check(s) in checkpoint verification

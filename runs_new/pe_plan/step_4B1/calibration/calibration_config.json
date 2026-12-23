@@ -1,0 +1,338 @@
+{
+  "stage": "4B-1 calibration",
+  "training": false,
+  "optimizer_updates": 0,
+  "seed": 0,
+  "n_batches": 16,
+  "batch_definition": "one update group = grad_accum microbatches; physics on the first pde_batch_size of each",
+  "batch_ids": [
+    [
+      [
+        560,
+        375,
+        640,
+        462
+      ],
+      [
+        46,
+        698,
+        73,
+        194
+      ]
+    ],
+    [
+      [
+        485,
+        515,
+        79,
+        122
+      ],
+      [
+        103,
+        741,
+        620,
+        567
+      ]
+    ],
+    [
+      [
+        125,
+        752,
+        710,
+        538
+      ],
+      [
+        647,
+        107,
+        281,
+        40
+      ]
+    ],
+    [
+      [
+        253,
+        92,
+        341,
+        531
+      ],
+      [
+        155,
+        781,
+        53,
+        47
+      ]
+    ],
+    [
+      [
+        543,
+        342,
+        731,
+        114
+      ],
+      [
+        431,
+        27,
+        343,
+        282
+      ]
+    ],
+    [
+      [
+        246,
+        542,
+        391,
+        512
+      ],
+      [
+        352,
+        628,
+        148,
+        582
+      ]
+    ],
+    [
+      [
+        676,
+        298,
+        180,
+        748
+      ],
+      [
+        310,
+        75,
+        77,
+        205
+      ]
+    ],
+    [
+      [
+        793,
+        344,
+        286,
+        745
+      ],
+      [
+        393,
+        681,
+        772,
+        203
+      ]
+    ],
+    [
+      [
+        287,
+        507,
+        365,
+        487
+      ],
+      [
+        89,
+        464,
+        351,
+        759
+      ]
+    ],
+    [
+      [
+        81,
+        170,
+        248,
+        42
+      ],
+      [
+        398,
+        117,
+        449,
+        358
+      ]
+    ],
+    [
+      [
+        7,
+        160,
+        271,
+        666
+      ],
+      [
+        4,
+        256,
+        69,
+        113
+      ]
+    ],
+    [
+      [
+        482,
+        402,
+        289,
+        325
+      ],
+      [
+        237,
+        701,
+        690,
+        5
+      ]
+    ],
+    [
+      [
+        605,
+        167,
+        96,
+        525
+      ],
+      [
+        694,
+        10,
+        470,
+        461
+      ]
+    ],
+    [
+      [
+        657,
+        110,
+        250,
+        559
+      ],
+      [
+        164,
+        32,
+        611,
+        659
+      ]
+    ],
+    [
+      [
+        61,
+        727,
+        24,
+        327
+      ],
+      [
+        22,
+        429,
+        200,
+        382
+      ]
+    ],
+    [
+      [
+        127,
+        514,
+        214,
+        111
+      ],
+      [
+        293,
+        356,
+        448,
+        100
+      ]
+    ]
+  ],
+  "modes": [
+    "eval",
+    "train"
+  ],
+  "f_init": [
+    0.936,
+    2.0
+  ],
+  "R_targets": [
+    0.01,
+    0.05,
+    0.1,
+    0.5,
+    1.0
+  ],
+  "fixed_lambdas": [
+    1e-05,
+    0.0001,
+    0.001,
+    0.01
+  ],
+  "reference_lambda_step1B": 1e-05,
+  "w_data": 1.0,
+  "w_bc": 1.0,
+  "w_delta_reg": 0.0001,
+  "batch_size": 4,
+  "grad_accum": 2,
+  "pde_batch_size": 2,
+  "dropout": 0.05,
+  "network_precision": "float32",
+  "physics_precision_primary": "float32",
+  "physics_precision_reference": "float64",
+  "spatial_masks": {
+    "strong": "all 139x139 interior nodes, uniform",
+    "projected_and_weak": "46 Step 4A test functions, full domain",
+    "penalty": "uniform mean over interior nodes of delta_c^2, inside the physics objective"
+  },
+  "test_function_table_sha256": "abe13f797bb231eb9707657e779796fa99ef76d76b748efd8b5d1f1679ade108",
+  "u_scale": 0.006818724963430843,
+  "n_obs": 1000,
+  "sensor_seed": 123,
+  "data_sha256": "60b9551f1b8d07d49f431329a266cdeb9c8077b160b48652c95e4adc346fc5f6",
+  "pretrained_sha256": "e1ff15d83fb4387d66ff34d04bc50b1101ea2f199f893b0979679b1a884518ae",
+  "obs_idx_sha256": "36d92eb3662d7155e700b24ba38fd37b411419c58de182bbdbe7d66fbbed8170",
+  "trainable_parameters": {
+    "pet": {
+      "network": 1355137,
+      "backbone": 1355137,
+      "attention": 0,
+      "equation": 0,
+      "source": 1
+    },
+    "rpet": {
+      "network": 1364162,
+      "backbone": 1355137,
+      "attention": 4480,
+      "equation": 4545,
+      "source": 1
+    }
+  },
+  "splits_used": {
+    "calibration": "train",
+    "matching_hash_only": "val[0:2]",
+    "test": "not read"
+  },
+  "script_sha256": {
+    "step4b1_calibrate.py": "3525ea494c86d94f13ba9431da7190d30d01e5e30403a521e560e06d40c45b5f",
+    "step4b1_verify.py": "4fa465b7878f607c6b93b6ba514ceb37769a860bc157d2e13533aa6c20591323",
+    "step4b_physics.py": "1ede361c85396a0f337758137a79266f07b6e48aac73c1566812f42d697e11e2",
+    "weak_form.py": "0048091d80ba62150fca1be41ae7ea7b469e0001dbfb5dc07ff0266e9a288c02",
+    "step4a_verify.py": "53e7a2ee7d849523538befa9df61c3311095559163f0cce01bae63822a5e84ed",
+    "darcy_pe.py": "2ff61b6693393c926fe138ff374223254eacb188de8359b56d65105b2c33d5a5",
+    "pe_plan_step2.py": "3fafbc324de2eb9245c81cdf4d4d6cd4b7e65b9584e8fa9310a7005705593efc",
+    "pe_plan_step3.py": "4a8048d30614d1231e7339c487fba69b21e8e4e0b40c818bde6a038948ac7459",
+    "pe_plan_common.py": "bf43eb9522bbffd308bcfbbef7696cd00dba68a3430d6d42b194d80b573715a2"
+  },
+  "git": {
+    "commit": "cc482bd65e4f9288fddba1a58ec2a0e7c4205cf9",
+    "branch": "main",
+    "remote": "origin\tgit@github.com:isan1538/PE-RPET.git (fetch)\norigin\tgit@github.com:isan1538/PE-RPET.git (push)",
+    "dirty_files": [
+      "?? code/darcy_pe/darcy_followups.out",
+      "?? code/darcy_pe/darcy_followups2.out",
+      "?? code/darcy_pe/darcy_pe_main.out"
+    ]
+  },
+  "environment": {
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "executable": "/home/qmb16/RPET/RPET/.venv-gpu/bin/python3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "host": "cs-227162",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "numpy": "2.5.5",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA RTX A6000",
+    "nvidia_smi": "index, name, memory.total [MiB], memory.used [MiB], driver_version\n0, NVIDIA RTX A6000, 49140 MiB, 4745 MiB, 595.99.02\n1, NVIDIA RTX A6000, 49140 MiB, 15 MiB, 595.99.02"
+  },
+  "tiny_stand_in": false,
+  "verify_only": false,
+  "step1B_reusability": {
+    "same": "PET, full-domain strong form, seed 0, same checkpoint, 60 epochs",
+    "differs": "f_init 0.936 only; trainer darcy_pe_v2 builds the model on the global random stream, so dropout masks and physics subsampling differ from a fork_rng trainer"
+  }
+}
