@@ -1,0 +1,113 @@
+PASS  all 12 runs have all expected files (12/12)
+PASS  A f_init 0.936: complete
+PASS  A f_init 0.936: config, start, fixed weight
+PASS  A f_init 0.936: same code and arguments from start to end
+PASS  A f_init 0.936: history and update rows complete
+PASS  A f_init 0.936: losses and gradients finite
+PASS  A f_init 0.936: every diagnostic epoch present
+PASS  A f_init 0.936: 60 epochs, 6180 updates, GPU, real model
+PASS  A f_init 0.936: final.pt present on this machine or result carries its hash
+PASS  A f_init 2.0: complete
+PASS  A f_init 2.0: config, start, fixed weight
+PASS  A f_init 2.0: same code and arguments from start to end
+PASS  A f_init 2.0: history and update rows complete
+PASS  A f_init 2.0: losses and gradients finite
+PASS  A f_init 2.0: every diagnostic epoch present
+PASS  A f_init 2.0: 60 epochs, 6180 updates, GPU, real model
+PASS  A f_init 2.0: final.pt present on this machine or result carries its hash
+PASS  B f_init 0.936: complete
+PASS  B f_init 0.936: config, start, fixed weight
+PASS  B f_init 0.936: same code and arguments from start to end
+PASS  B f_init 0.936: history and update rows complete
+PASS  B f_init 0.936: losses and gradients finite
+PASS  B f_init 0.936: every diagnostic epoch present
+PASS  B f_init 0.936: 60 epochs, 6180 updates, GPU, real model
+PASS  B f_init 0.936: final.pt present on this machine or result carries its hash
+PASS  B f_init 2.0: complete
+PASS  B f_init 2.0: config, start, fixed weight
+PASS  B f_init 2.0: same code and arguments from start to end
+PASS  B f_init 2.0: history and update rows complete
+PASS  B f_init 2.0: losses and gradients finite
+PASS  B f_init 2.0: every diagnostic epoch present
+PASS  B f_init 2.0: 60 epochs, 6180 updates, GPU, real model
+PASS  B f_init 2.0: final.pt present on this machine or result carries its hash
+PASS  C f_init 0.936: complete
+PASS  C f_init 0.936: config, start, fixed weight
+PASS  C f_init 0.936: same code and arguments from start to end
+PASS  C f_init 0.936: history and update rows complete
+PASS  C f_init 0.936: losses and gradients finite
+PASS  C f_init 0.936: every diagnostic epoch present
+PASS  C f_init 0.936: 60 epochs, 6180 updates, GPU, real model
+PASS  C f_init 0.936: final.pt present on this machine or result carries its hash
+PASS  C f_init 2.0: complete
+PASS  C f_init 2.0: config, start, fixed weight
+PASS  C f_init 2.0: same code and arguments from start to end
+PASS  C f_init 2.0: history and update rows complete
+PASS  C f_init 2.0: losses and gradients finite
+PASS  C f_init 2.0: every diagnostic epoch present
+PASS  C f_init 2.0: 60 epochs, 6180 updates, GPU, real model
+PASS  C f_init 2.0: final.pt present on this machine or result carries its hash
+PASS  D f_init 0.936: complete
+PASS  D f_init 0.936: config, start, fixed weight
+PASS  D f_init 0.936: same code and arguments from start to end
+PASS  D f_init 0.936: history and update rows complete
+PASS  D f_init 0.936: losses and gradients finite
+PASS  D f_init 0.936: every diagnostic epoch present
+PASS  D f_init 0.936: 60 epochs, 6180 updates, GPU, real model
+PASS  D f_init 0.936: final.pt present on this machine or result carries its hash
+PASS  D f_init 2.0: complete
+PASS  D f_init 2.0: config, start, fixed weight
+PASS  D f_init 2.0: same code and arguments from start to end
+PASS  D f_init 2.0: history and update rows complete
+PASS  D f_init 2.0: losses and gradients finite
+PASS  D f_init 2.0: every diagnostic epoch present
+PASS  D f_init 2.0: 60 epochs, 6180 updates, GPU, real model
+PASS  D f_init 2.0: final.pt present on this machine or result carries its hash
+PASS  E f_init 0.936: complete
+PASS  E f_init 0.936: config, start, fixed weight
+PASS  E f_init 0.936: same code and arguments from start to end
+PASS  E f_init 0.936: history and update rows complete
+PASS  E f_init 0.936: losses and gradients finite
+PASS  E f_init 0.936: every diagnostic epoch present
+PASS  E f_init 0.936: 60 epochs, 6180 updates, GPU, real model
+PASS  E f_init 0.936: final.pt present on this machine or result carries its hash
+PASS  E f_init 0.936: sum_k B_k C_k relative <= 1e-3 in every update (float32)
+PASS  E f_init 2.0: complete
+PASS  E f_init 2.0: config, start, fixed weight
+PASS  E f_init 2.0: same code and arguments from start to end
+PASS  E f_init 2.0: history and update rows complete
+PASS  E f_init 2.0: losses and gradients finite
+PASS  E f_init 2.0: every diagnostic epoch present
+PASS  E f_init 2.0: 60 epochs, 6180 updates, GPU, real model
+PASS  E f_init 2.0: final.pt present on this machine or result carries its hash
+PASS  E f_init 2.0: sum_k B_k C_k relative <= 1e-3 in every update (float32)
+PASS  F f_init 0.936: complete
+PASS  F f_init 0.936: config, start, fixed weight
+PASS  F f_init 0.936: same code and arguments from start to end
+PASS  F f_init 0.936: history and update rows complete
+PASS  F f_init 0.936: losses and gradients finite
+PASS  F f_init 0.936: every diagnostic epoch present
+PASS  F f_init 0.936: 60 epochs, 6180 updates, GPU, real model
+PASS  F f_init 0.936: final.pt present on this machine or result carries its hash
+PASS  F f_init 0.936: sum_k B_k C_k relative <= 1e-3 in every update (float32)
+PASS  F f_init 2.0: complete
+PASS  F f_init 2.0: config, start, fixed weight
+PASS  F f_init 2.0: same code and arguments from start to end
+PASS  F f_init 2.0: history and update rows complete
+PASS  F f_init 2.0: losses and gradients finite
+PASS  F f_init 2.0: every diagnostic epoch present
+PASS  F f_init 2.0: 60 epochs, 6180 updates, GPU, real model
+PASS  F f_init 2.0: final.pt present on this machine or result carries its hash
+PASS  F f_init 2.0: sum_k B_k C_k relative <= 1e-3 in every update (float32)
+PASS  all runs share the same backbone_sha256_at_init
+PASS  all runs share the same initial_prediction_sha256
+PASS  all runs share the same data_sha256
+PASS  all runs share the same obs_idx_sha256
+PASS  all runs share the same pretrained_sha256
+PASS  all runs share the same batch_order_sha256
+PASS  all runs share the same u_scale
+PASS  all runs used the same physics samples in every epoch
+PASS  all runs used the same code and torch
+PASS  D, E, F share the correction initialisation
+PASS  verification passed
+checks failed: 0

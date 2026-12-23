@@ -1,0 +1,118 @@
+stage,check,value,limit,status
+D-weak-V1,N=71 abs error max_k,0.009112784868992918,,INFO
+D-weak-V1,N=71 abs error G,0.002043152045370533,,INFO
+D-weak-V1,N=71 abs error f_LS_all,0.003066900194982125,,INFO
+D-weak-V1,N=141 abs error max_k,0.0022906082207221345,,INFO
+D-weak-V1,N=141 abs error G,0.0005109037929837967,,INFO
+D-weak-V1,N=141 abs error f_LS_all,0.000767346937379898,,INFO
+D-weak-V1,N=281 abs error max_k,0.0005734349108230674,,INFO
+D-weak-V1,N=281 abs error G,0.00012773318445447046,,INFO
+D-weak-V1,N=281 abs error f_LS_all,0.000191907252636625,,INFO
+D-weak-V1,observed order max_k N=71->141,1.9921612841366092,>= 1.8,PASS
+D-weak-V1,observed order G N=71->141,1.9996730176369426,,INFO
+D-weak-V1,observed order f_LS_all N=71->141,1.9988303082175443,,INFO
+D-weak-V1,observed order max_k N=141->281,1.998029081278518,>= 1.8,PASS
+D-weak-V1,observed order G N=141->281,1.9999182676145426,,INFO
+D-weak-V1,observed order f_LS_all N=141->281,1.9994697694595738,,INFO
+D-weak-V2,N=71 abs error max_k,0.022089939051639362,,INFO
+D-weak-V2,N=71 abs error G,0.004674027740623643,,INFO
+D-weak-V2,N=71 abs error f_LS_all,0.006976191771563833,,INFO
+D-weak-V2,N=141 abs error max_k,0.005553133978892788,,INFO
+D-weak-V2,N=141 abs error G,0.0011687669760398478,,INFO
+D-weak-V2,N=141 abs error f_LS_all,0.0017454481850549541,,INFO
+D-weak-V2,N=281 abs error max_k,0.0013902038868138789,,INFO
+D-weak-V2,N=281 abs error G,0.0002922079962779378,,INFO
+D-weak-V2,N=281 abs error f_LS_all,0.0004365207750183231,,INFO
+D-weak-V2,observed order max_k N=71->141,1.9920153292007878,>= 1.8,PASS
+D-weak-V2,observed order G N=71->141,1.999678976697224,,INFO
+D-weak-V2,observed order f_LS_all N=71->141,1.9988421694935903,,INFO
+D-weak-V2,observed order max_k N=141->281,1.998005720230821,>= 1.8,PASS
+D-weak-V2,observed order G N=141->281,1.9999197567527787,,INFO
+D-weak-V2,observed order f_LS_all N=141->281,1.9994753082910413,,INFO
+D-weak-V3,N=71 |f_G - 1|,3.389899111083672e-06,,INFO
+D-weak-V3,N=71 |f_LS_all - 1|,1.2857653660658386e-06,,INFO
+D-weak-V3,N=71 max_k |f_k - 1| family G,3.389899111083672e-06,,INFO
+D-weak-V3,N=71 max_k |f_k - 1| family L35,9.904451176923068e-05,,INFO
+D-weak-V3,N=71 max_k |f_k - 1| family L20,0.002150169688563741,,INFO
+D-weak-V3,N=141 |f_G - 1|,4.2373738251555437e-07,<= 0.0001,PASS
+D-weak-V3,N=141 |f_LS_all - 1|,1.4078866905631315e-07,<= 0.0001,PASS
+D-weak-V3,N=141 max_k |f_k - 1| family G,4.2373738251555437e-07,,INFO
+D-weak-V3,N=141 max_k |f_k - 1| family L35,1.2747367699184053e-05,,INFO
+D-weak-V3,N=141 max_k |f_k - 1| family L20,0.0005343312634086272,,INFO
+D-weak-V3,N=281 |f_G - 1|,5.2967172758933145e-08,,INFO
+D-weak-V3,N=281 |f_LS_all - 1|,1.6200498942353647e-08,,INFO
+D-weak-V3,N=281 max_k |f_k - 1| family G,5.2967172758933145e-08,,INFO
+D-weak-V3,N=281 max_k |f_k - 1| family L35,1.6165976273185834e-06,,INFO
+D-weak-V3,N=281 max_k |f_k - 1| family L20,0.0001328233369810583,,INFO
+D-projected-const,N=71 max_k abs error,0.003049948041862649,,INFO
+D-projected-const,N=141 max_k abs error,0.0007608801708016699,,INFO
+D-projected-const,N=281 max_k abs error,0.00019097890506003523,,INFO
+D-projected-const,observed order max_k N=71->141,2.0030434953607794,>= 1.8,PASS
+D-projected-const,observed order max_k N=141->281,1.9942559736032406,>= 1.8,PASS
+D-projected-smooth,N=71 max_k abs error,0.007334034628065922,,INFO
+D-projected-smooth,N=141 max_k abs error,0.0018632189955098966,,INFO
+D-projected-smooth,N=281 max_k abs error,0.00046766585793278637,,INFO
+D-projected-smooth,observed order max_k N=71->141,1.9768098248268713,>= 1.8,PASS
+D-projected-smooth,observed order max_k N=141->281,1.994247239617923,>= 1.8,PASS
+D-projected-discontinuous,N=141 |f_LS - 1|,1.4078866861222394e-07,<= 0.0001,PASS
+E,"projected PET: |dL/df| at f_LS = sum(AB)/sum(B^2), relative",8.312156173451828e-18,<= 1e-10,PASS
+E,projected PET: loss larger on both sides of f_LS,1.0,== 1,PASS
+F,"projected with correction: |dL/df| at f_LS = sum(AB)/sum(B^2), relative",2.078039043362957e-17,<= 1e-10,PASS
+E,projected with correction: loss larger on both sides of f_LS,1.0,== 1,PASS
+G,"projected sum_k B_k C_k = 0, sample 0: relative",7.978059912431143e-15,<= 1e-10,PASS
+G,"projected sum_k B_k C_k = 0, sample 1: relative",1.7504167258662919e-15,<= 1e-10,PASS
+G,"projected sum_k B_k C_k = 0, sample 2: relative",3.948760931411467e-15,<= 1e-10,PASS
+F,projected f_LS with A + C equals f_LS with A: relative,3.315854033765675e-16,<= 1e-10,PASS
+I,projected: max |d(sum_k B_k C_k)/d(delta)| / max |d C_0/d(delta)|,2.515880618176502e-15,<= 1e-10,PASS
+E,"weak PET: |dL/df| at f_LS = sum(AB)/sum(B^2), relative",6.359348598914212e-17,<= 1e-10,PASS
+E,weak PET: loss larger on both sides of f_LS,1.0,== 1,PASS
+F,"weak with correction: |dL/df| at f_LS = sum(AB)/sum(B^2), relative",4.2925603042670933e-16,<= 1e-10,PASS
+E,weak with correction: loss larger on both sides of f_LS,1.0,== 1,PASS
+G,"weak sum_k B_k C_k = 0, sample 0: relative",5.668751050576897e-15,<= 1e-10,PASS
+G,"weak sum_k B_k C_k = 0, sample 1: relative",3.052245958217112e-14,<= 1e-10,PASS
+G,"weak sum_k B_k C_k = 0, sample 2: relative",1.3279403663091689e-14,<= 1e-10,PASS
+F,weak f_LS with A + C equals f_LS with A: relative,1.3114552593811529e-15,<= 1e-10,PASS
+I,weak: max |d(sum_k B_k C_k)/d(delta)| / max |d C_0/d(delta)|,2.8330536171800533e-15,<= 1e-10,PASS
+H,strong: relative loss change when a constant is added to the raw correction,0.0,<= 1e-10,PASS
+H,projected: relative loss change when a constant is added to the raw correction,2.31920874841583e-16,<= 1e-10,PASS
+H,weak: relative loss change when a constant is added to the NETWORK OUTPUT (interior nodes only; boundary stays 0),2.276435438669757e-06,,INFO
+H,weak: max change of delta_c when a constant is added to the whole nodal field (all nodes),1.1102230246251565e-15,<= 1e-10,PASS
+K,"strong: res batched vs one sample at a time, relative",0.0,<= 1e-10,PASS
+K,"strong: pen batched vs one sample at a time, relative",0.0,<= 1e-10,PASS
+L,strong: changing sample 1 leaves delta_c of samples 0 and 2 unchanged,0.0,<= 0,PASS
+K,"projected: res batched vs one sample at a time, relative",6.146225849507918e-15,<= 1e-10,PASS
+K,"projected: pen batched vs one sample at a time, relative",0.0,<= 1e-10,PASS
+L,projected: changing sample 1 leaves delta_c of samples 0 and 2 unchanged,0.0,<= 0,PASS
+K,"weak: res batched vs one sample at a time, relative",3.024790603349213e-16,<= 1e-10,PASS
+K,"weak: pen batched vs one sample at a time, relative",2.6963427974108873e-16,<= 1e-10,PASS
+L,weak: changing sample 1 leaves delta_c of samples 0 and 2 unchanged,0.0,<= 0,PASS
+P,identity-stage values finite,1.0,== 1,PASS
+J,"strong: gradcheck (u, f, delta)",1.0,== 1,PASS
+J,"projected: gradcheck (u, f, delta)",1.0,== 1,PASS
+J,"weak: gradcheck (u, f, delta)",1.0,== 1,PASS
+O,"strong: loss float32 vs float64, relative",4.355518214877166e-08,<= 0.001,PASS
+O,"strong: gradient float32 vs float64, ||diff||/||ref||",7.332450472514041e-08,<= 0.001,PASS
+O,"projected: loss float32 vs float64, relative",1.16312206053471e-06,<= 0.001,PASS
+O,"projected: gradient float32 vs float64, ||diff||/||ref||",1.571634011936434e-05,<= 0.001,PASS
+O,"weak: loss float32 vs float64, relative",2.47232821316631e-07,<= 0.001,PASS
+O,"weak: gradient float32 vs float64, ||diff||/||ref||",3.7625756271402377e-06,<= 0.001,PASS
+D10-1,constant added to the raw correction on all nodes: max change of delta_c,8.881784197001252e-16,<= 1e-10,PASS
+D10-1,constant added to the raw correction: relative change of the physics objective,1.794680543327494e-16,<= 1e-10,PASS
+D10-2,"sum_k B_k C_k = 0, sample 0: relative",2.085468072825391e-14,<= 1e-10,PASS
+D10-2,"sum_k B_k C_k = 0, sample 1: relative",2.0888247797323048e-14,<= 1e-10,PASS
+D10-2,"sum_k B_k C_k = 0, sample 2: relative",1.3438038480090912e-14,<= 1e-10,PASS
+D10-3,gradient passes through the mean: max |d(sum B C)/d delta| / max |d C_0/d delta|,2.8330536171800533e-15,<= 1e-10,PASS
+D10-3,boundary-node correction receives gradient,1.0,== 1,PASS
+D10-3,"gradcheck of the D10 weak objective (u, f, delta)",1.0,== 1,PASS
+D10-4,raw correction on ALL nodes at initialisation: max abs,0.0,<= 0,PASS
+D10-4,R-PET predictions unchanged after evaluating the correction on the boundary,1.0,== 1,PASS
+D10-4,initial PET and R-PET predictions bitwise equal,1.0,== 1,PASS
+D10-4,initial predictions equal the Step 2 record (hash),1.0,== 1,PASS
+D10-1,"real correction network, +1.5 on the output bias: max change of delta_c / max |delta_c|",1.9217427733398936e-07,<= 0.0001,PASS
+D10-5,"A: initial gradient norms and R_raw vs 4B-1, largest relative difference",0.0,<= 0.0001,PASS
+D10-5,"B: initial gradient norms and R_raw vs 4B-1, largest relative difference",0.0,<= 0.0001,PASS
+D10-5,"C: initial gradient norms and R_raw vs 4B-1, largest relative difference",0.0,<= 0.0001,PASS
+D10-5,"D: initial gradient norms and R_raw vs 4B-1, largest relative difference",0.0,<= 0.0001,PASS
+D10-5,"E: initial gradient norms and R_raw vs 4B-1, largest relative difference",0.0,<= 0.0001,PASS
+D10-5,"F: initial gradient norms and R_raw vs 4B-1, largest relative difference",0.0,<= 0.0001,PASS
+Q,no weight changed during verification,1.0,== 1,PASS

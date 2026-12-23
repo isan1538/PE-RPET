@@ -1,0 +1,33 @@
+{
+ "state": "passed",
+ "at": "2026-12-22 19:03:57",
+ "script_sha256": {
+  "step4b2_train.py": "c1768ea3f5736e10869bef7a6709571336c2620b7681217beb04603debc16bcb",
+  "step4b2_physics.py": "0fd789b1476e802383256ec8d0d5d1c9f91e37300b1d3c3731282a1026dd3ba1",
+  "step4b2_diag.py": "41ffdff35ed708305e14c0548ba44ac5d35b0645fa599d5417b3adf4dac9f4fe",
+  "step4b2_verify.py": "558747ea173d8edaeb213cf3dfa499d2669921c5e59d8ef59c62dd5886cdf3d8",
+  "step4b1_calibrate.py": "3525ea494c86d94f13ba9431da7190d30d01e5e30403a521e560e06d40c45b5f",
+  "step4b1_verify.py": "4fa465b7878f607c6b93b6ba514ceb37769a860bc157d2e13533aa6c20591323",
+  "step4b_physics.py": "1ede361c85396a0f337758137a79266f07b6e48aac73c1566812f42d697e11e2",
+  "step4a_verify.py": "53e7a2ee7d849523538befa9df61c3311095559163f0cce01bae63822a5e84ed",
+  "weak_form.py": "0048091d80ba62150fca1be41ae7ea7b469e0001dbfb5dc07ff0266e9a288c02",
+  "darcy_pe.py": "2ff61b6693393c926fe138ff374223254eacb188de8359b56d65105b2c33d5a5",
+  "pe_plan_step2.py": "3fafbc324de2eb9245c81cdf4d4d6cd4b7e65b9584e8fa9310a7005705593efc",
+  "pe_plan_step3.py": "4a8048d30614d1231e7339c487fba69b21e8e4e0b40c818bde6a038948ac7459",
+  "pe_plan_common.py": "bf43eb9522bbffd308bcfbbef7696cd00dba68a3430d6d42b194d80b573715a2"
+ },
+ "tiny": false,
+ "failed": 0,
+ "environment": {
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "executable": "/home/qmb16/RPET/RPET/.venv-gpu/bin/python",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "host": "cs-227162",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "numpy": "2.5.5",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA RTX A6000",
+  "nvidia_smi": "index, name, memory.total [MiB], memory.used [MiB], driver_version\n0, NVIDIA RTX A6000, 49140 MiB, 16593 MiB, 595.99.02\n1, NVIDIA RTX A6000, 49140 MiB, 15 MiB, 595.99.02"
+ }
+}
