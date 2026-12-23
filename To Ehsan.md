@@ -450,3 +450,6 @@ R-PET adds its correction after removing the average that could imitate the sour
 
 ## 2026-12-22 - Step 4B-1 first server run stopped before calibrating
 A safety check failed: the starting predictions were not bit-for-bit those of the Step 2/3 runs, although weights, data and sensors matched. My launcher had picked a different Python (PyTorch 2.14.1 instead of the 2.6.0 used for training). I fixed the launcher; the rerun is pending.
+
+## 2026-12-22 - Step 4B-1 calibration finished on the GPU
+The rerun with the training environment passed every check (0 failures) and changed no weight. I checked the returned files on the laptop. The raw numbers are in `runs_new/pe_plan/step_4B1/calibration/raw_results_table.md`; the archive is `runs_new/pe_plan/_collected/pe_plan_step_4B1_cs-227162_20261223T002425Z.tar.gz`. No weight has been chosen and nothing was trained. Next: send the archive to ChatGPT for D8 (and D10-D12).
