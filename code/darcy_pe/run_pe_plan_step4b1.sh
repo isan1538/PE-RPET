@@ -6,8 +6,10 @@ MODE=${1:-}
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)/runs_new/pe_plan
 RPET_CODE=${RPET_CODE:-$HOME/RPET/RPET/code}
-VENV=${VENV:-$HOME/RPET/RPET/.venv}
-[ -f "$VENV/bin/activate" ] && source "$VENV/bin/activate"
+# Same environment as the Step 2 and Step 3 training runs (torch 2.6.0); never fall back to another Python silently.
+VENV=${VENV:-$RPET_CODE/../.venv-gpu}
+[ -f "$VENV/bin/activate" ] || { echo "MISSING environment $VENV (set VENV=...)"; exit 1; }
+source "$VENV/bin/activate"
 PYTHON=${PYTHON:-python3}
 DATA=$RPET_CODE/darcy/data/darcy_clean.npz
 PRE=$RPET_CODE/runs_remote/full/darcy/nobs_1000/pet_data/pet/seed_0/best.pt

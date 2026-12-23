@@ -447,3 +447,6 @@ R-PET adds its correction after removing the average that could imitate the sour
 **Pending.** Server run, collection, ChatGPT's choice of weight (D8), and three small choices D10-D12 listed in `code/darcy_pe/STEP4B_design.md`.
 
 **Results will be in** `runs_new/pe_plan/step_4B1/calibration/` and `runs_new/pe_plan/_collected/pe_plan_step_4B1_*.tar.gz`.
+
+## 2026-12-22 - Step 4B-1 first server run stopped before calibrating
+A safety check failed: the starting predictions were not bit-for-bit those of the Step 2/3 runs, although weights, data and sensors matched. My launcher had picked a different Python (PyTorch 2.14.1 instead of the 2.6.0 used for training). I fixed the launcher; the rerun is pending.
