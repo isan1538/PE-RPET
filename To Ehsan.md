@@ -453,3 +453,12 @@ A safety check failed: the starting predictions were not bit-for-bit those of th
 
 ## 2026-12-22 - Step 4B-1 calibration finished on the GPU
 The rerun with the training environment passed every check (0 failures) and changed no weight. I checked the returned files on the laptop. The raw numbers are in `runs_new/pe_plan/step_4B1/calibration/raw_results_table.md`; the archive is `runs_new/pe_plan/_collected/pe_plan_step_4B1_cs-227162_20261223T002425Z.tar.gz`. No weight has been chosen and nothing was trained. Next: send the archive to ChatGPT for D8 (and D10-D12).
+
+## 2026-12-22 - Step 4B-2 built: the 12 training runs are ready to launch
+**What it does.** Trains six methods (PET or R-PET, with strong, projected or weak physics), each from two starting values of f, with your approved fixed weights. Everything else matches Steps 2 and 3.
+
+**D10.** In the weak version of R-PET the correction is now also computed on the boundary, then its weighted average is removed.
+
+**Safety.** The launcher first repeats the mathematical checks and the calibration on the GPU and refuses to train if they fail. An interrupted run continues from its last finished epoch.
+
+**Status.** Tested on the laptop with a tiny stand-in model (14 checks passed). Nothing verified or trained on the GPU. Commands and file list: `code/darcy_pe/STEP4B2_implementation.md`; results will be in `runs_new/pe_plan/step_4B2/`.
