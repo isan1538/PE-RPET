@@ -527,3 +527,19 @@ It passed all checks and the files are on the laptop, in `runs_new/pe_plan/step_
 
 ## 2026-12-27 - Step 4D-2 finished
 All 17 runs passed the checks. Even when the correction network is shown the true answer (oracle run), it does not learn it (relative error 0.92; 1.0 means no better than zero). My guess, not yet tested: its learning rate is too small. This matters for 4D-3, where the new shape weights use a 100 times larger rate, so a win there could come from the rate and not from the shapes. I suggest testing this before 4D-3.
+
+## 2026-12-27 - Step 4D-X built: cross-attention with physics (not yet run on the server)
+**Why.** An earlier R-PET project got about 8.5% lower test error by adding a physics hint where a query point looks at the sensors (cross-attention). PE-RPET had the hint only where sensors talk to each other (self-attention). The cross hint was off in every run so far.
+
+**What it does.** A small, coarse version of the Darcy equation says how strongly each sensor influences each point. That score is added before the network decides which sensors to listen to. It is the old code, unchanged, with the old settings. It adds no trainable weights. It is different from the equation correction, which adds a missing term to the equation itself.
+
+**Six models.** Plain PET and constrained R-PET, each with no hint, a geometry-only hint (constant permeability) and a sensor-permeability hint.
+
+**Three experiments.** X1 looks at the frozen checkpoint. X2 trains (pilot of 12 first, then 48 in total). X3 (optional) uses fewer sensors.
+
+**Please keep in mind.**
+- The old gain came mostly from geometry: geometry-only gave 8.05%, sensor permeability 8.53%.
+- The old runs used a self-attention strength 4 times larger, no physics loss and 150 epochs. The gain may not repeat here.
+- In X1 the hint will probably make the frozen model look worse. The old pilot showed that too, until training adapted.
+
+**Checked.** 64 laptop checks pass with a tiny stand-in model. Nothing is verified on the GPU. Commands and time estimates: `code/darcy_pe/STEP4DX_run_guide.md`. Steps 4D-3 to 4D-6 and the learning-rate check are on hold, not dropped.
