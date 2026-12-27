@@ -1,0 +1,78 @@
+stage,check,value,limit,status
+objective,A equals the Step 4B-2 objective (residual + penalty),0.0,<= 0,PASS
+objective,B equals the Step 4B-2 objective (residual + penalty),0.0,<= 0,PASS
+objective,D equals the Step 4B-2 objective (residual + penalty),0.0,<= 0,PASS
+objective,E equals the Step 4B-2 objective (residual + penalty),0.0,<= 0,PASS
+objective,E: sum_k B_k C_k = 0 for every sample (relative),1.2072320044660446e-16,<= 1e-10,PASS
+objective,U: sum_k B_k C_k is NOT constrained,0.9977947769301306,> 1e-3,PASS
+objective,U equals the written formula,0.0,<= 1e-12,PASS
+objective,U with delta = 0 equals B,0.0,<= 1e-12,PASS
+preserved,weak_form.py unchanged since the Step 4B-2 verification,,,PASS
+preserved,step4b_physics.py unchanged since the Step 4B-2 verification,,,PASS
+preserved,step4b2_physics.py unchanged since the Step 4B-2 verification,,,PASS
+preserved,step4b2_diag.py unchanged since the Step 4B-2 verification,,,PASS
+preserved,darcy_pe.py unchanged since the Step 4B-2 verification,,,PASS
+preserved,pe_plan_step3.py unchanged since the Step 4B-2 verification,,,PASS
+matched,"seed 0: identical backbone, initial prediction and dropout/pick stream for ('B', 'U', 'E')",,,PASS
+matched,"seed 0: identical correction initialisation for ['U', 'E']",,,PASS
+matched,"seed 1: identical backbone, initial prediction and dropout/pick stream for ('B', 'U', 'E')",,,PASS
+matched,"seed 1: identical correction initialisation for ['U', 'E']",,,PASS
+seeds,changing the seed keeps the pretrained backbone,,,PASS
+seeds,changing the seed changes the dropout/pick stream,,,PASS
+seeds,changing the seed changes the correction initialisation,,,PASS
+seeds,changing the seed changes the batch order,,,PASS
+splits,training indices lie inside the training split only,818,< 819,PASS
+leakage,"the training batch holds only sensor values, sensor positions and permeability","['a', 'ctx_feat', 'ctx_pos']",,PASS
+finite,B: all losses and gradient norms finite (R_raw),38.91653359392735,,PASS
+finite,U: all losses and gradient norms finite (R_raw),38.91653359392735,,PASS
+finite,E: all losses and gradient norms finite (R_raw),38.91653359392735,,PASS
+data,darcy_sim_eps0.00.npz matches the manifest,d85f303b2a552d69,,PASS
+data,darcy_sim_eps0.10.npz matches the manifest,6d17237878d0535f,,PASS
+data,darcy_sim_eps0.25.npz matches the manifest,5c27313002d53f69,,PASS
+data,darcy_sim_eps0.50.npz matches the manifest,2132791a68fce424,,PASS
+data,evaluation_only_forcing.npz matches the manifest,4b0098bea8125272,,PASS
+data,complete data set (no field limit),0,0,PASS
+data,generated from the normalisation dataset,,,PASS
+forcing,W-weighted mean of q equals the declared offset 0.0,6.615392334395287e-18,<= 1e-12,PASS
+forcing,projected energy ratio (q is visible to the 46 test functions),0.2596665842656808,> 0.01,PASS
+leakage,eps=0.0: the data file holds only inputs and pressures,"['test_input', 'test_target', 'train_input', 'train_target', 'val_input', 'val_t",,PASS
+data,eps=0.0 train: same permeability fields in the same order,819,,PASS
+modified-PDE,eps=0.0 train: RMS of L_h u - 1 - eps q (float32 storage),0.0001107160224730964,<= 0.005,PASS
+modified-PDE,eps=0.0 train: projected source of the true pressure equals 1 + eps * (constant part of q),7.918186106792291e-10,<= 0.002,PASS
+data,eps=0.0 val: same permeability fields in the same order,102,,PASS
+modified-PDE,eps=0.0 val: RMS of L_h u - 1 - eps q (float32 storage),0.00010511163061719502,<= 0.005,PASS
+modified-PDE,eps=0.0 val: projected source of the true pressure equals 1 + eps * (constant part of q),1.2787950698367467e-09,<= 0.002,PASS
+data,eps=0.0 test: same permeability fields in the same order,103,,PASS
+modified-PDE,eps=0.0 test: RMS of L_h u - 1 - eps q (float32 storage),0.0001172901987598979,<= 0.005,PASS
+modified-PDE,eps=0.0 test: projected source of the true pressure equals 1 + eps * (constant part of q),1.3172374302428125e-09,<= 0.002,PASS
+leakage,eps=0.1: the data file holds only inputs and pressures,"['test_input', 'test_target', 'train_input', 'train_target', 'val_input', 'val_t",,PASS
+data,eps=0.1 train: same permeability fields in the same order,819,,PASS
+modified-PDE,eps=0.1 train: RMS of L_h u - 1 - eps q (float32 storage),0.00011020331894427446,<= 0.005,PASS
+modified-PDE,eps=0.1 train: projected source of the true pressure equals 1 + eps * (constant part of q),8.300420357672382e-10,<= 0.002,PASS
+data,eps=0.1 val: same permeability fields in the same order,102,,PASS
+modified-PDE,eps=0.1 val: RMS of L_h u - 1 - eps q (float32 storage),0.00010474781346442735,<= 0.005,PASS
+modified-PDE,eps=0.1 val: projected source of the true pressure equals 1 + eps * (constant part of q),1.140818329355571e-09,<= 0.002,PASS
+data,eps=0.1 test: same permeability fields in the same order,103,,PASS
+modified-PDE,eps=0.1 test: RMS of L_h u - 1 - eps q (float32 storage),0.00011639950076518088,<= 0.005,PASS
+modified-PDE,eps=0.1 test: projected source of the true pressure equals 1 + eps * (constant part of q),1.916837243824258e-09,<= 0.002,PASS
+leakage,eps=0.25: the data file holds only inputs and pressures,"['test_input', 'test_target', 'train_input', 'train_target', 'val_input', 'val_t",,PASS
+data,eps=0.25 train: same permeability fields in the same order,819,,PASS
+modified-PDE,eps=0.25 train: RMS of L_h u - 1 - eps q (float32 storage),0.0001104887141219438,<= 0.005,PASS
+modified-PDE,eps=0.25 train: projected source of the true pressure equals 1 + eps * (constant part of q),1.2720233771763467e-09,<= 0.002,PASS
+data,eps=0.25 val: same permeability fields in the same order,102,,PASS
+modified-PDE,eps=0.25 val: RMS of L_h u - 1 - eps q (float32 storage),0.00010511523831081249,<= 0.005,PASS
+modified-PDE,eps=0.25 val: projected source of the true pressure equals 1 + eps * (constant part of q),1.7538286395297653e-09,<= 0.002,PASS
+data,eps=0.25 test: same permeability fields in the same order,103,,PASS
+modified-PDE,eps=0.25 test: RMS of L_h u - 1 - eps q (float32 storage),0.0001178786118692845,<= 0.005,PASS
+modified-PDE,eps=0.25 test: projected source of the true pressure equals 1 + eps * (constant part of q),8.541760615581419e-10,<= 0.002,PASS
+leakage,eps=0.5: the data file holds only inputs and pressures,"['test_input', 'test_target', 'train_input', 'train_target', 'val_input', 'val_t",,PASS
+data,eps=0.5 train: same permeability fields in the same order,819,,PASS
+modified-PDE,eps=0.5 train: RMS of L_h u - 1 - eps q (float32 storage),0.0001111293611910371,<= 0.005,PASS
+modified-PDE,eps=0.5 train: projected source of the true pressure equals 1 + eps * (constant part of q),1.8176722316374441e-09,<= 0.002,PASS
+data,eps=0.5 val: same permeability fields in the same order,102,,PASS
+modified-PDE,eps=0.5 val: RMS of L_h u - 1 - eps q (float32 storage),0.00010760419986398579,<= 0.005,PASS
+modified-PDE,eps=0.5 val: projected source of the true pressure equals 1 + eps * (constant part of q),1.7788985873048243e-09,<= 0.002,PASS
+data,eps=0.5 test: same permeability fields in the same order,103,,PASS
+modified-PDE,eps=0.5 test: RMS of L_h u - 1 - eps q (float32 storage),0.00011876757791110654,<= 0.005,PASS
+modified-PDE,eps=0.5 test: projected source of the true pressure equals 1 + eps * (constant part of q),2.264353374784791e-09,<= 0.002,PASS
+sign,solved field: max |L_h u - f + delta| with delta = -eps q,6.5870416759983286e-12,<= 1e-07,PASS

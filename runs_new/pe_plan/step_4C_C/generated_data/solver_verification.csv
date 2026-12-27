@@ -1,0 +1,36 @@
+stage,check,value,limit,status
+solver-constant_a,N=71 max error,0.00016786732059181908,,INFO
+solver-constant_a,N=71 relative linear residual,1.605171851849842e-13,<= 1e-10,PASS
+solver-constant_a,N=141 max error,4.196366033237808e-05,,INFO
+solver-constant_a,N=141 relative linear residual,6.323248331921995e-13,<= 1e-10,PASS
+solver-constant_a,N=281 max error,1.0490717238686997e-05,,INFO
+solver-constant_a,N=281 relative linear residual,2.515933604954485e-12,<= 1e-10,PASS
+solver-constant_a,observed order 71->141,2.0001089729653434,>= 1.8,PASS
+solver-constant_a,observed order 141->281,2.000027207525252,>= 1.8,PASS
+solver-smooth_a,N=71 max error,0.00017042777020614963,,INFO
+solver-smooth_a,N=71 relative linear residual,1.6970642452413073e-13,<= 1e-10,PASS
+solver-smooth_a,N=141 max error,4.262439377789029e-05,,INFO
+solver-smooth_a,N=141 relative linear residual,6.825841980064812e-13,<= 1e-10,PASS
+solver-smooth_a,N=281 max error,1.0655894117639342e-05,,INFO
+solver-smooth_a,N=281 relative linear residual,2.6939833907555714e-12,<= 1e-10,PASS
+solver-smooth_a,observed order 71->141,1.9994092126404954,>= 1.8,PASS
+solver-smooth_a,observed order 141->281,2.0000276634207874,>= 1.8,PASS
+solver-discontinuous,N=71 max error against the exact solution,5.026389098199829e-06,<= 0.0001,PASS
+solver-discontinuous,N=71 flux through the interface face against the exact flux a u'(x0),3.5999205526993094e-05,<= 0.0001,PASS
+solver-discontinuous,N=71 matrix asymmetry (one shared flux per face),0.0,<= 1e-14,PASS
+solver-discontinuous,N=141 max error against the exact solution,1.2660364165674454e-06,<= 0.0001,PASS
+solver-discontinuous,N=141 flux through the interface face against the exact flux a u'(x0),9.015185895189237e-06,<= 0.0001,PASS
+solver-discontinuous,N=141 matrix asymmetry (one shared flux per face),0.0,<= 1e-14,PASS
+solver-discontinuous,N=281 max error against the exact solution,3.1769210539003834e-07,<= 0.0001,PASS
+solver-discontinuous,N=281 flux through the interface face against the exact flux a u'(x0),2.255967883113552e-06,<= 0.0001,PASS
+solver-discontinuous,N=281 matrix asymmetry (one shared flux per face),0.0,<= 1e-14,PASS
+solver-discontinuous,interface flux error order 141->281,1.99861071158205,>= 1.8,PASS
+solver-superposition,"direct solve of 1 + 0.25 q vs u0 + 0.25 uq, relative",1.4352130168729693e-15,<= 1e-10,PASS
+solver-boundary,boundary values are exactly zero,0.0,<= 0,PASS
+solver-conservation,"boundary outflow equals the total source, relative",1.6465846910221413e-13,<= 1e-10,PASS
+operator-agreement,max |L_h u - f - eps q| of a solved field (float64),8.215594871074927e-12,<= 1e-07,PASS
+sign,max |L_h u - f + delta_true| with delta_true = -eps q,8.215594871074927e-12,<= 1e-07,PASS
+sign,the opposite sign does not vanish: max |L_h u - f - delta_true|,0.9928571428578248,> 0.1,PASS
+forcing,W-weighted mean of q,6.615392334395287e-18,<= 1e-12,PASS
+forcing,|RMS(q) - 1|,0.0,<= 1e-12,PASS
+forcing,projected energy ratio (visible to the test functions),0.2596665842656808,> 0.01,PASS
