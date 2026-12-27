@@ -1,0 +1,113 @@
+PASS  reused A_f0.936_seed0: result.json unchanged since the reuse check
+PASS  reused A_f2.0_seed0: result.json unchanged since the reuse check
+PASS  reused B_f0.936_seed0: result.json unchanged since the reuse check
+PASS  reused B_f2.0_seed0: result.json unchanged since the reuse check
+PASS  reused D_f0.936_seed0: result.json unchanged since the reuse check
+PASS  reused D_f2.0_seed0: result.json unchanged since the reuse check
+PASS  reused E_f0.936_seed0: result.json unchanged since the reuse check
+PASS  reused E_f2.0_seed0: result.json unchanged since the reuse check
+PASS  all planned runs are present (40/40)
+PASS  verification passed with the collected code
+PASS  A_f0.936_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  A_f2.0_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_f0.936_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_f2.0_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  D_f0.936_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  D_f2.0_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_f0.936_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_f2.0_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  A_f0.936_seed1: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  A_f0.936_seed1: produced by the collected code
+PASS  A_f2.0_seed1: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  A_f2.0_seed1: produced by the collected code
+PASS  B_f0.936_seed1: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_f0.936_seed1: produced by the collected code
+PASS  B_f2.0_seed1: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_f2.0_seed1: produced by the collected code
+PASS  D_f0.936_seed1: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  D_f0.936_seed1: produced by the collected code
+PASS  D_f2.0_seed1: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  D_f2.0_seed1: produced by the collected code
+PASS  E_f0.936_seed1: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_f0.936_seed1: produced by the collected code
+PASS  E_f2.0_seed1: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_f2.0_seed1: produced by the collected code
+PASS  A_f0.936_seed2: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  A_f0.936_seed2: produced by the collected code
+PASS  A_f2.0_seed2: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  A_f2.0_seed2: produced by the collected code
+PASS  B_f0.936_seed2: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_f0.936_seed2: produced by the collected code
+PASS  B_f2.0_seed2: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_f2.0_seed2: produced by the collected code
+PASS  D_f0.936_seed2: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  D_f0.936_seed2: produced by the collected code
+PASS  D_f2.0_seed2: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  D_f2.0_seed2: produced by the collected code
+PASS  E_f0.936_seed2: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_f0.936_seed2: produced by the collected code
+PASS  E_f2.0_seed2: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_f2.0_seed2: produced by the collected code
+PASS  A_f0.936_seed3: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  A_f0.936_seed3: produced by the collected code
+PASS  A_f2.0_seed3: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  A_f2.0_seed3: produced by the collected code
+PASS  B_f0.936_seed3: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_f0.936_seed3: produced by the collected code
+PASS  B_f2.0_seed3: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_f2.0_seed3: produced by the collected code
+PASS  D_f0.936_seed3: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  D_f0.936_seed3: produced by the collected code
+PASS  D_f2.0_seed3: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  D_f2.0_seed3: produced by the collected code
+PASS  E_f0.936_seed3: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_f0.936_seed3: produced by the collected code
+PASS  E_f2.0_seed3: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_f2.0_seed3: produced by the collected code
+PASS  A_f0.936_seed4: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  A_f0.936_seed4: produced by the collected code
+PASS  A_f2.0_seed4: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  A_f2.0_seed4: produced by the collected code
+PASS  B_f0.936_seed4: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_f0.936_seed4: produced by the collected code
+PASS  B_f2.0_seed4: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_f2.0_seed4: produced by the collected code
+PASS  D_f0.936_seed4: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  D_f0.936_seed4: produced by the collected code
+PASS  D_f2.0_seed4: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  D_f2.0_seed4: produced by the collected code
+PASS  E_f0.936_seed4: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_f0.936_seed4: produced by the collected code
+PASS  E_f2.0_seed4: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_f2.0_seed4: produced by the collected code
+PASS  seed 0: identical backbone_sha256_at_init in all runs
+PASS  seed 0: identical obs_idx_sha256 in all runs
+PASS  seed 0: identical batch_order_sha256 in all runs
+PASS  seed 0: identical pretrained_sha256 in all runs
+PASS  seed 0: identical correction initialisation in all R-PET runs
+PASS  seed 0: identical physics-sample stream in all Step 4C runs
+PASS  seed 1: identical backbone_sha256_at_init in all runs
+PASS  seed 1: identical obs_idx_sha256 in all runs
+PASS  seed 1: identical batch_order_sha256 in all runs
+PASS  seed 1: identical pretrained_sha256 in all runs
+PASS  seed 1: identical correction initialisation in all R-PET runs
+PASS  seed 1: identical physics-sample stream in all Step 4C runs
+PASS  seed 2: identical backbone_sha256_at_init in all runs
+PASS  seed 2: identical obs_idx_sha256 in all runs
+PASS  seed 2: identical batch_order_sha256 in all runs
+PASS  seed 2: identical pretrained_sha256 in all runs
+PASS  seed 2: identical correction initialisation in all R-PET runs
+PASS  seed 2: identical physics-sample stream in all Step 4C runs
+PASS  seed 3: identical backbone_sha256_at_init in all runs
+PASS  seed 3: identical obs_idx_sha256 in all runs
+PASS  seed 3: identical batch_order_sha256 in all runs
+PASS  seed 3: identical pretrained_sha256 in all runs
+PASS  seed 3: identical correction initialisation in all R-PET runs
+PASS  seed 3: identical physics-sample stream in all Step 4C runs
+PASS  seed 4: identical backbone_sha256_at_init in all runs
+PASS  seed 4: identical obs_idx_sha256 in all runs
+PASS  seed 4: identical batch_order_sha256 in all runs
+PASS  seed 4: identical pretrained_sha256 in all runs
+PASS  seed 4: identical correction initialisation in all R-PET runs
+PASS  seed 4: identical physics-sample stream in all Step 4C runs
+checks failed: 0

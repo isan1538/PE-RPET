@@ -1,0 +1,3 @@
+Fine-tuning seed robustness with a fixed pretrained model (not independent pretraining).
+95% interval: mean +- t(n-1) * sd / sqrt(n); assumes the seed results are independent and roughly normal.
+With n = 5 this assumption cannot be tested. The two initial values of one seed are never pooled.
