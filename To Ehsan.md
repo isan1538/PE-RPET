@@ -498,3 +498,6 @@ Then tell me "pull the results". No interpretation, ranking or Step 5 has been d
 
 ## 2026-12-27 - Step 4C-A results pulled
 Experiment A is complete (32 new runs and 8 reused); its checks passed and the files are fine on the laptop. Tables are in `runs_new/pe_plan/step_4C_A/summary/`. Experiment C finished on the server but is not pushed yet. I have not seen the state of experiment B. Nothing has been interpreted.
+
+## 2026-12-27 - Step 4C complete (A, B, C)
+All three experiments are finished, checked and on the laptop. B and C each have 24 runs and 0 validation failures. Tables and plots are in `runs_new/pe_plan/step_4C_B/summary/` and `step_4C_C/summary/`; the three archives for ChatGPT are in `runs_new/pe_plan/_collected/` (names contain `4C_A`, `4C_B`, `4C_C`). Nothing has been interpreted. Extra seeds, the optional experiments and Step 5 have not been run.
