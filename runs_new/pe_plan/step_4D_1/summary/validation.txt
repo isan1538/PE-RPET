@@ -1,0 +1,11 @@
+Step 4D-1 collection 2026-12-27 13:47:50 on cs-227162: PASSED
+PASS  verification passed with the collected code
+PASS  projection_matrix_info.json present
+PASS  singular_values.csv present
+PASS  rank_summary.csv present
+PASS  projection_family_comparison.csv present
+PASS  theoretical_recovery.csv present
+PASS  energy_decomposition.csv present
+PASS  learned_correction_decomposition.csv present
+PASS  validation.txt present
+PASS  Step 4D-1 internal checks all passed
