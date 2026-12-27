@@ -521,3 +521,6 @@ Please check before running (details in `code/darcy_pe/STEP4D_design.md`):
 Early 4D-1 numbers from the laptop (saved maps only): the 46 averages keep 99.5% of the missing term, and a plain least-squares reconstruction from them has correlation 0.998, while the trained correction reached about 0.30. I have not interpreted this; please look at it before spending GPU time.
 
 The laptop test now passes all 52 checks. The commands are in `code/darcy_pe/STEP4D_run_guide.md`. The code is now on GitHub (commit d711816); the server still needs `git pull --rebase`. One caution about the 0.998 above: it is the best case, computed from the true missing term's own averages, without the pressure errors that real training has.
+
+## 2026-12-27 - Step 4D-1 finished on the server
+It passed all checks and the files are on the laptop, in `runs_new/pe_plan/step_4D_1/`. Main numbers at strength 0.5 (test fields): the 46 averages keep 99.5% of the missing term; a least-squares rebuild from them is off by 4.7 (correlation 0.998, best case with no pressure error); the trained constrained correction is off by 84.6; answering "zero everywhere" would be off by 69.5. I have not interpreted this. 4D-2 has not been started.
