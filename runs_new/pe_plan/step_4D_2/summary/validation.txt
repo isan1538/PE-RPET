@@ -1,0 +1,39 @@
+Step 4D-2 collection 2026-12-27 14:59:47 on cs-227162: PASSED
+PASS  verification passed with the collected code
+PASS  D2-A_eps0.00_seed0: pressure network and source frozen
+PASS  D2-A_eps0.00_seed0: complete
+PASS  D2-A_eps0.10_seed0: pressure network and source frozen
+PASS  D2-A_eps0.10_seed0: complete
+PASS  D2-A_eps0.25_seed0: pressure network and source frozen
+PASS  D2-A_eps0.25_seed0: complete
+PASS  D2-A_eps0.50_seed0: pressure network and source frozen
+PASS  D2-A_eps0.50_seed0: complete
+PASS  D2-B_eps0.00_seed0: pressure network and source frozen
+PASS  D2-B_eps0.00_seed0: complete
+PASS  D2-B_eps0.10_seed0: pressure network and source frozen
+PASS  D2-B_eps0.10_seed0: complete
+PASS  D2-B_eps0.25_seed0: pressure network and source frozen
+PASS  D2-B_eps0.25_seed0: complete
+PASS  D2-B_eps0.50_seed0: pressure network and source frozen
+PASS  D2-B_eps0.50_seed0: complete
+PASS  D2-C_eps0.00_seed0: pressure network and source frozen
+PASS  D2-C_eps0.00_seed0: complete
+PASS  D2-C_eps0.10_seed0: pressure network and source frozen
+PASS  D2-C_eps0.10_seed0: complete
+PASS  D2-C_eps0.25_seed0: pressure network and source frozen
+PASS  D2-C_eps0.25_seed0: complete
+PASS  D2-C_eps0.50_seed0: pressure network and source frozen
+PASS  D2-C_eps0.50_seed0: complete
+PASS  D2-D_eps0.00_seed0: pressure network and source frozen
+PASS  D2-D_eps0.00_seed0: complete
+PASS  D2-D_eps0.10_seed0: pressure network and source frozen
+PASS  D2-D_eps0.10_seed0: complete
+PASS  D2-D_eps0.25_seed0: pressure network and source frozen
+PASS  D2-D_eps0.25_seed0: complete
+PASS  D2-D_eps0.50_seed0: pressure network and source frozen
+PASS  D2-D_eps0.50_seed0: complete
+PASS  D2-E_eps0.50_seed0: pressure network and source frozen
+PASS  D2-E_eps0.50_seed0: complete
+PASS  all planned runs are present (17/17)
+PASS  identical correction_init_fingerprints_sha256 in all runs
+PASS  identical batch_order_sha256 in all runs
