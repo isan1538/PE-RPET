@@ -524,3 +524,6 @@ The laptop test now passes all 52 checks. The commands are in `code/darcy_pe/STE
 
 ## 2026-12-27 - Step 4D-1 finished on the server
 It passed all checks and the files are on the laptop, in `runs_new/pe_plan/step_4D_1/`. Main numbers at strength 0.5 (test fields): the 46 averages keep 99.5% of the missing term; a least-squares rebuild from them is off by 4.7 (correlation 0.998, best case with no pressure error); the trained constrained correction is off by 84.6; answering "zero everywhere" would be off by 69.5. I have not interpreted this. 4D-2 has not been started.
+
+## 2026-12-27 - Step 4D-2 finished
+All 17 runs passed the checks. Even when the correction network is shown the true answer (oracle run), it does not learn it (relative error 0.92; 1.0 means no better than zero). My guess, not yet tested: its learning rate is too small. This matters for 4D-3, where the new shape weights use a 100 times larger rate, so a win there could come from the rate and not from the shapes. I suggest testing this before 4D-3.
