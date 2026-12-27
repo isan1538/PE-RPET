@@ -501,3 +501,23 @@ Experiment A is complete (32 new runs and 8 reused); its checks passed and the f
 
 ## 2026-12-27 - Step 4C complete (A, B, C)
 All three experiments are finished, checked and on the laptop. B and C each have 24 runs and 0 validation failures. Tables and plots are in `runs_new/pe_plan/step_4C_B/summary/` and `step_4C_C/summary/`; the three archives for ChatGPT are in `runs_new/pe_plan/_collected/` (names contain `4C_A`, `4C_B`, `4C_C`). Nothing has been interpreted. Extra seeds, the optional experiments and Step 5 have not been run.
+
+## 2026-12-27 - Step 4D built (not yet run on the server)
+Goal: find out why R-PET gets the source right but not the missing spatial term. Six separate stages:
+1. **4D-1** (no training): can the 46 averages the physics loss uses even see the missing term?
+2. **4D-2**: freeze the pressure and the source, train only the correction. Tests whether pressure errors or joint training are the problem. One extra run teaches the correction the true answer directly, to test whether the network can draw it at all.
+3. **4D-3**: replace the free correction with a small set of fixed shapes (Fourier, Legendre, B-spline) and learn their weights.
+4. **4D-4**: try other physics weights or correction penalties. You and ChatGPT choose the basis first.
+5. **4D-5**: repeat with 500, 250, 100 and 50 sensors.
+6. **4D-6**: other kinds of missing physics (more frequencies, local source, wrong permeability, reaction terms). Needs your approval.
+
+Tested on the laptop with a tiny stand-in model only; nothing is verified on the GPU and no production run has started.
+
+Please check before running (details in `code/darcy_pe/STEP4D_design.md`):
+- The new shape weights use learning rate 5e-3 (the source's rate), because the network rate is too small to move them far enough.
+- The Fourier set contains the missing term exactly (as two of its waves), which favours it.
+- The 4D-6 strengths are only proposals.
+
+Early 4D-1 numbers from the laptop (saved maps only): the 46 averages keep 99.5% of the missing term, and a plain least-squares reconstruction from them has correlation 0.998, while the trained correction reached about 0.30. I have not interpreted this; please look at it before spending GPU time.
+
+The laptop test now passes all 52 checks. The commands are in `code/darcy_pe/STEP4D_run_guide.md`. The code is committed on the laptop but not pushed yet, so the server does not have it. One caution about the 0.998 above: it is the best case, computed from the true missing term's own averages, without the pressure errors that real training has.
