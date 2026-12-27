@@ -495,3 +495,6 @@ The GPU checks passed, all 12 runs completed 60 epochs, and the validation had 0
     git commit -m "PE plan Step 4C-A results"
     git pull --rebase && git push
 Then tell me "pull the results". No interpretation, ranking or Step 5 has been done.
+
+## 2026-12-27 - Step 4C-A results pulled
+Experiment A is complete (32 new runs and 8 reused); its checks passed and the files are fine on the laptop. Tables are in `runs_new/pe_plan/step_4C_A/summary/`. Experiment C finished on the server but is not pushed yet. I have not seen the state of experiment B. Nothing has been interpreted.
