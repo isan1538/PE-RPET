@@ -1,0 +1,70 @@
+stage,check,value,limit,status
+objective,A equals the Step 4B-2 objective (residual + penalty),0.0,<= 0,PASS
+objective,B equals the Step 4B-2 objective (residual + penalty),0.0,<= 0,PASS
+objective,D equals the Step 4B-2 objective (residual + penalty),0.0,<= 0,PASS
+objective,E equals the Step 4B-2 objective (residual + penalty),0.0,<= 0,PASS
+objective,E: sum_k B_k C_k = 0 for every sample (relative),1.2072320044660446e-16,<= 1e-10,PASS
+objective,U: sum_k B_k C_k is NOT constrained,0.9977947769301306,> 1e-3,PASS
+objective,U equals the written formula,0.0,<= 1e-12,PASS
+objective,U with delta = 0 equals B,0.0,<= 1e-12,PASS
+preserved,weak_form.py unchanged since the Step 4B-2 verification,,,PASS
+preserved,step4b_physics.py unchanged since the Step 4B-2 verification,,,PASS
+preserved,step4b2_physics.py unchanged since the Step 4B-2 verification,,,PASS
+preserved,step4b2_diag.py unchanged since the Step 4B-2 verification,,,PASS
+preserved,darcy_pe.py unchanged since the Step 4B-2 verification,,,PASS
+preserved,pe_plan_step3.py unchanged since the Step 4B-2 verification,,,PASS
+matched,"seed 0: identical backbone, initial prediction and dropout/pick stream for ('B', 'E')",,,PASS
+matched,seed 0: identical correction initialisation for ['E'],,,PASS
+matched,"seed 1: identical backbone, initial prediction and dropout/pick stream for ('B', 'E')",,,PASS
+matched,seed 1: identical correction initialisation for ['E'],,,PASS
+seeds,changing the seed keeps the pretrained backbone,,,PASS
+seeds,changing the seed changes the dropout/pick stream,,,PASS
+seeds,changing the seed changes the correction initialisation,,,PASS
+seeds,changing the seed changes the batch order,,,PASS
+splits,training indices lie inside the training split only,818,< 819,PASS
+leakage,"the training batch holds only sensor values, sensor positions and permeability","['a', 'ctx_feat', 'ctx_pos']",,PASS
+finite,B: all losses and gradient norms finite (R_raw),353.48989523953156,,PASS
+finite,E: all losses and gradient norms finite (R_raw),353.48989523953156,,PASS
+scaling,c=0.25: normalisation scale is the original one,0.006818724963430843,,PASS
+scaling,c=0.25: sensor values equal c times the original,0.0,<= 1e-06,PASS
+scaling,c=0.25: permeability and sensor positions unchanged,,,PASS
+scaling,c=0.25: stored boundary values equal c times the original (not forced to zero),0.0,<= 1e-06,PASS
+scaling,c=0.25: strong_full estimate from true pressure scales by c (relative),0.0,<= 0.0001,PASS
+scaling,c=0.25: projected_all estimate from true pressure scales by c (relative),3.352397051880166e-16,<= 0.0001,PASS
+scaling,c=0.25: weak_all estimate from true pressure scales by c (relative),0.0,<= 0.0001,PASS
+scaling,c=0.5: normalisation scale is the original one,0.006818724963430843,,PASS
+scaling,c=0.5: sensor values equal c times the original,0.0,<= 1e-06,PASS
+scaling,c=0.5: permeability and sensor positions unchanged,,,PASS
+scaling,c=0.5: stored boundary values equal c times the original (not forced to zero),0.0,<= 1e-06,PASS
+scaling,c=0.5: strong_full estimate from true pressure scales by c (relative),0.0,<= 0.0001,PASS
+scaling,c=0.5: projected_all estimate from true pressure scales by c (relative),0.0,<= 0.0001,PASS
+scaling,c=0.5: weak_all estimate from true pressure scales by c (relative),0.0,<= 0.0001,PASS
+scaling,c=1.0: normalisation scale is the original one,0.006818724963430843,,PASS
+scaling,c=1.0: sensor values equal c times the original,0.0,<= 1e-06,PASS
+scaling,c=1.0: permeability and sensor positions unchanged,,,PASS
+scaling,c=1.0: stored boundary values equal c times the original (not forced to zero),0.0,<= 1e-06,PASS
+scaling,c=1.0: strong_full estimate from true pressure scales by c (relative),0.0,<= 0.0001,PASS
+scaling,c=1.0: projected_all estimate from true pressure scales by c (relative),0.0,<= 0.0001,PASS
+scaling,c=1.0: weak_all estimate from true pressure scales by c (relative),0.0,<= 0.0001,PASS
+scaling,c=1.5: normalisation scale is the original one,0.006818724963430843,,PASS
+scaling,c=1.5: sensor values equal c times the original,8.258286499085443e-08,<= 1e-06,PASS
+scaling,c=1.5: permeability and sensor positions unchanged,,,PASS
+scaling,c=1.5: stored boundary values equal c times the original (not forced to zero),4.616370068352053e-08,<= 1e-06,PASS
+scaling,c=1.5: strong_full estimate from true pressure scales by c (relative),2.718259424204687e-09,<= 0.0001,PASS
+scaling,c=1.5: projected_all estimate from true pressure scales by c (relative),2.062678900388979e-09,<= 0.0001,PASS
+scaling,c=1.5: weak_all estimate from true pressure scales by c (relative),1.6265970924496116e-09,<= 0.0001,PASS
+scaling,c=2.0: normalisation scale is the original one,0.006818724963430843,,PASS
+scaling,c=2.0: sensor values equal c times the original,0.0,<= 1e-06,PASS
+scaling,c=2.0: permeability and sensor positions unchanged,,,PASS
+scaling,c=2.0: stored boundary values equal c times the original (not forced to zero),0.0,<= 1e-06,PASS
+scaling,c=2.0: strong_full estimate from true pressure scales by c (relative),0.0,<= 0.0001,PASS
+scaling,c=2.0: projected_all estimate from true pressure scales by c (relative),1.11925584443024e-16,<= 0.0001,PASS
+scaling,c=2.0: weak_all estimate from true pressure scales by c (relative),0.0,<= 0.0001,PASS
+scaling,c=3.0: normalisation scale is the original one,0.006818724963430843,,PASS
+scaling,c=3.0: sensor values equal c times the original,8.258286499085443e-08,<= 1e-06,PASS
+scaling,c=3.0: permeability and sensor positions unchanged,,,PASS
+scaling,c=3.0: stored boundary values equal c times the original (not forced to zero),4.616370068352053e-08,<= 1e-06,PASS
+scaling,c=3.0: strong_full estimate from true pressure scales by c (relative),2.718259424204687e-09,<= 0.0001,PASS
+scaling,c=3.0: projected_all estimate from true pressure scales by c (relative),2.062678900388979e-09,<= 0.0001,PASS
+scaling,c=3.0: weak_all estimate from true pressure scales by c (relative),1.6265970924496116e-09,<= 0.0001,PASS
+scaling,"note: rescaled data, not independent simulations; discretisation error and boundary values scale too",,,INFO

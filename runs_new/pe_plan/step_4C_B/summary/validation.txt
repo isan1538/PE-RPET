@@ -1,0 +1,58 @@
+PASS  all planned runs are present (24/24)
+PASS  verification passed with the collected code
+PASS  B_ftrue0.25_f0.4_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_ftrue0.25_f0.4_seed0: produced by the collected code
+PASS  B_ftrue0.25_f2.5_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_ftrue0.25_f2.5_seed0: produced by the collected code
+PASS  E_ftrue0.25_f0.4_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_ftrue0.25_f0.4_seed0: produced by the collected code
+PASS  E_ftrue0.25_f2.5_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_ftrue0.25_f2.5_seed0: produced by the collected code
+PASS  B_ftrue0.5_f0.4_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_ftrue0.5_f0.4_seed0: produced by the collected code
+PASS  B_ftrue0.5_f2.5_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_ftrue0.5_f2.5_seed0: produced by the collected code
+PASS  E_ftrue0.5_f0.4_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_ftrue0.5_f0.4_seed0: produced by the collected code
+PASS  E_ftrue0.5_f2.5_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_ftrue0.5_f2.5_seed0: produced by the collected code
+PASS  B_ftrue1.0_f0.4_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_ftrue1.0_f0.4_seed0: produced by the collected code
+PASS  B_ftrue1.0_f2.5_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_ftrue1.0_f2.5_seed0: produced by the collected code
+PASS  E_ftrue1.0_f0.4_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_ftrue1.0_f0.4_seed0: produced by the collected code
+PASS  E_ftrue1.0_f2.5_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_ftrue1.0_f2.5_seed0: produced by the collected code
+PASS  B_ftrue1.5_f0.4_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_ftrue1.5_f0.4_seed0: produced by the collected code
+PASS  B_ftrue1.5_f2.5_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_ftrue1.5_f2.5_seed0: produced by the collected code
+PASS  E_ftrue1.5_f0.4_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_ftrue1.5_f0.4_seed0: produced by the collected code
+PASS  E_ftrue1.5_f2.5_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_ftrue1.5_f2.5_seed0: produced by the collected code
+PASS  B_ftrue2.0_f0.4_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_ftrue2.0_f0.4_seed0: produced by the collected code
+PASS  B_ftrue2.0_f2.5_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_ftrue2.0_f2.5_seed0: produced by the collected code
+PASS  E_ftrue2.0_f0.4_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_ftrue2.0_f0.4_seed0: produced by the collected code
+PASS  E_ftrue2.0_f2.5_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_ftrue2.0_f2.5_seed0: produced by the collected code
+PASS  B_ftrue3.0_f0.4_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_ftrue3.0_f0.4_seed0: produced by the collected code
+PASS  B_ftrue3.0_f2.5_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  B_ftrue3.0_f2.5_seed0: produced by the collected code
+PASS  E_ftrue3.0_f0.4_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_ftrue3.0_f0.4_seed0: produced by the collected code
+PASS  E_ftrue3.0_f2.5_seed0: complete, 60 epochs, 6180 updates, approved weight, finite
+PASS  E_ftrue3.0_f2.5_seed0: produced by the collected code
+PASS  seed 0: identical backbone_sha256_at_init in all runs
+PASS  seed 0: identical obs_idx_sha256 in all runs
+PASS  seed 0: identical batch_order_sha256 in all runs
+PASS  seed 0: identical pretrained_sha256 in all runs
+PASS  seed 0: identical correction initialisation in all R-PET runs
+PASS  seed 0: identical physics-sample stream in all Step 4C runs
+PASS  frozen pretrained baseline present
+checks failed: 0
