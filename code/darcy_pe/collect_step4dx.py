@@ -292,9 +292,12 @@ def main(argv=None) -> int:
                      [{**pick(r, "_ms_", "memory"), **next(({"train_seconds": q["res"].get("train_seconds_including_diagnostics"),
                                                              "train_peak_memory_gb": q["res"].get("peak_memory_gb"),
                                                              "median_epoch_seconds": float(np.median([float(x["seconds"]) for x in c4.read_csv(q["dir"] / "history.csv")])),
-                                                             **{f"parameters_{k}": v for k, v in q["res"]["trainable_parameters"].items()},
+                                                             **{f"parameters_{k}": v for k, v in (q["res"].get("trainable_parameters") or {}).items()},
                                                              "parameters_added_by_cross_bias": 0}
                                                             for q in runs if q["tag"] == r["tag"]), {})} for r in rows])
+    uncounted = [r["tag"] for r in runs if not r["res"].get("trainable_parameters")]
+    if uncounted:
+        rep.note(f"parameter counts left blank, the reused run did not record them: {', '.join(uncounted)}")
     if attention:
         c4.write_csv(summ / "cross_attention_statistics.csv", attention)
     if runs:

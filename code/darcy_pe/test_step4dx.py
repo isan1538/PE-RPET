@@ -5,6 +5,7 @@ Usage: python test_step4dx.py --data_path <darcy_clean.npz> --work <empty dir>""
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 from pathlib import Path
 
@@ -148,6 +149,24 @@ if __name__ == "__main__":
     for f in ("attention_weights_interface", "attention_difference_interface", "attention_bias_interface", "correction_maps",
               "parameter_trajectories", "attention_entropy_comparison"):
         ok((summ / "plots" / f"{f}.png").exists(), f"figure {f}")
+
+    # ---- collection with reused Step 4C-C style runs (no parameter count, no attention history) -----
+    reused = []
+    for arch in ("XA", "XD"):
+        tag = dx.spec(arch, 0.936, 0.5)["tag"]
+        old = work / "old" / "runs" / tag
+        shutil.copytree(work / "x2" / "runs" / tag, old)
+        shutil.rmtree(work / "x2" / "runs" / tag)
+        for name in ("result.json", "run.json"):
+            record = c4.read_json(old / name)
+            record.pop("trainable_parameters", None)
+            (old / name).write_text(json.dumps(record))
+        (old / "attention.csv").unlink(missing_ok=True)
+        reused.append({"tag": tag, "source": str(old), "result_sha256": cal.pc.sha256_file(old / "result.json"),
+                       "final_pt_sha256": cal.pc.sha256_file(old / "final.pt")})
+    c4.write_csv(work / "x2" / "reused_runs_part0.csv", reused)
+    ok(col.main(["--stage", "2", "--subset", "pilot", "--dir", str(work / "x2"), "--collected", str(work / "collected_reuse"), "--partial", "--tiny"]) == 0,
+       "X2 pilot collection with reused runs")
 
     # ---- X3 ---------------------------------------------------------------------------------------------
     for n in (50, 500):

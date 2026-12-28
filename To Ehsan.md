@@ -543,3 +543,5 @@ All 17 runs passed the checks. Even when the correction network is shown the tru
 - In X1 the hint will probably make the frozen model look worse. The old pilot showed that too, until training adapted.
 
 **Checked.** 64 laptop checks pass with a tiny stand-in model. Nothing is verified on the GPU. Commands and time estimates: `code/darcy_pe/STEP4DX_run_guide.md`. Steps 4D-3 to 4D-6 and the learning-rate check are on hold, not dropped.
+
+**Fix, same day.** The first server collection of Step 4D-X2 crashed on the reused XA/XD runs, which have no saved parameter count. The collector is fixed (65 laptop checks pass). No retraining is needed; only run `collect` again.
