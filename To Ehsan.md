@@ -545,3 +545,5 @@ All 17 runs passed the checks. Even when the correction network is shown the tru
 **Checked.** 64 laptop checks pass with a tiny stand-in model. Nothing is verified on the GPU. Commands and time estimates: `code/darcy_pe/STEP4DX_run_guide.md`. Steps 4D-3 to 4D-6 and the learning-rate check are on hold, not dropped.
 
 **Fix, same day.** The first server collection of Step 4D-X2 crashed on the reused XA/XD runs, which have no saved parameter count. The collector is fixed (65 laptop checks pass). No retraining is needed; only run `collect` again.
+
+**Step 4D-X2 pilot results, same day.** All 12 runs passed the checks (results commit cccbb53). Error 0.5, seed 0 only. Test pressure error: no hint 0.01303 (PET) and 0.01304 (R-PET); geometry hint 0.01211 and 0.01212; sensor hint 0.01188 and 0.01189. Learned f is about 1.012 in all of them. The R-PET correction still does not resemble the true missing term (correlation about 0.30). These are raw numbers; no model was selected and the full X2 run has not been started.
