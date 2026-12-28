@@ -1,0 +1,44 @@
+stage,check,value,limit,status
+data,Step 4C-C darcy_sim_eps0.00.npz matches its manifest,d85f303b2a552d69,,PASS
+data,Step 4C-C darcy_sim_eps0.10.npz matches its manifest,6d17237878d0535f,,PASS
+data,Step 4C-C darcy_sim_eps0.25.npz matches its manifest,5c27313002d53f69,,PASS
+data,Step 4C-C darcy_sim_eps0.50.npz matches its manifest,2132791a68fce424,,PASS
+data,Step 4C-C evaluation_only_forcing.npz matches its manifest,4b0098bea8125272,,PASS
+data,complete data set,0,0,PASS
+data,generated from the normalisation dataset,,,PASS
+checkpoint,pretrained checkpoint sha256,e1ff15d83fb4387d,,PASS
+mechanism,models.py is byte-identical to the validated R-PET file,4feb23ab888bffe6,,PASS
+parity,identical shared backbone weights in all six,,,PASS
+parity,PET: identical correction initialisation,,,PASS
+parity,PET: the bias adds no parameter and no checkpoint key,[1355137],,PASS
+parity,R-PET: identical correction initialisation,,,PASS
+parity,R-PET: the bias adds no parameter and no checkpoint key,[1364162],,PASS
+parity,XA with the switch off equals the unswitched model,0.0,<= 0,PASS
+parity,XB: strength 0 equals ordinary cross-attention,0.0,<= 1e-06,PASS
+active,XB: the bias changes the prediction,0.053965792059898376,>1e-6,PASS
+active,XB: and reproducibly,0.0,<= 0,PASS
+chunking,XB: query chunks of 7 equal one pass,2.3530677140115586e-07,<= 1e-05,PASS
+shape,"XB: bias is (fields, queries, sensors)","(2, 256, 1000)",,PASS
+logits,XB: softmax(logits + bias) reproduces the layer output,0.0,<= 1e-05,PASS
+parity,XC: strength 0 equals ordinary cross-attention,0.0,<= 1e-06,PASS
+active,XC: the bias changes the prediction,0.06892966479063034,>1e-6,PASS
+active,XC: and reproducibly,0.0,<= 0,PASS
+chunking,XC: query chunks of 7 equal one pass,1.904415682929539e-07,<= 1e-05,PASS
+shape,"XC: bias is (fields, queries, sensors)","(2, 256, 1000)",,PASS
+logits,XC: softmax(logits + bias) reproduces the layer output,0.0,<= 1e-05,PASS
+constant_vs_sensor,they differ for the real two-valued permeability,0.3666020631790161,>1e-3,PASS
+constant_vs_sensor,uniform permeability: sensor bias equals constant bias (row normalisation removes the scale),1.430511474609375e-06,<= 0.0001,PASS
+leakage,XC: changing the permeability away from the sensors changes nothing,0.0,<= 0,PASS
+leakage,XF: changing the permeability away from the sensors changes nothing,0.0,<= 0,PASS
+leakage,"the training step receives only sensor values, positions and permeability","('ctx_feat', 'ctx_pos', 'a')",,PASS
+gradient,cross.q_proj.weight receives a gradient with the bias on,0.8307955265045166,>0,PASS
+gradient,cross.k_proj.weight receives a gradient with the bias on,1.012055516242981,>0,PASS
+gradient,cross.v_proj.weight receives a gradient with the bias on,1.72556471824646,>0,PASS
+gradient,cross.out_proj.weight receives a gradient with the bias on,1.3168100118637085,>0,PASS
+gradient,the source parameter is trainable,-0.2187587469816208,!=0,PASS
+centring,sum_k B_k C_k = 0 for every field (relative),3.0639493060664154e-14,<= 1e-10,PASS
+matching,batch order depends only on the seed,,,PASS
+replay,XA: largest relative loss difference over 103 updates,0.0,<= 0.02,PASS
+replay,XA: largest difference of f,0.0,<= 0.0002,PASS
+replay,XD: largest relative loss difference over 103 updates,0.0,<= 0.02,PASS
+replay,XD: largest difference of f,0.0,<= 0.0002,PASS

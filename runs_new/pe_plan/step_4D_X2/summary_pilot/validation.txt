@@ -1,0 +1,55 @@
+Step 4D-X2 pilot collection 2026-12-27 23:57:14 on cs-227162: PASSED
+PASS  verification passed with the collected code
+      epoch-1 replay of Step 4C-C: reproduced
+PASS  reused XA_eps0.50_f0.936_n1000_seed0: result.json and checkpoint unchanged since accepted
+PASS  XA_eps0.50_f0.936_n1000_seed0: complete, 60 epochs, 6180 updates, finite
+PASS  XA_eps0.50_f0.936_n1000_seed0: evaluation matches the checkpoint and code
+PASS  reused XA_eps0.50_f2.0_n1000_seed0: result.json and checkpoint unchanged since accepted
+PASS  XA_eps0.50_f2.0_n1000_seed0: complete, 60 epochs, 6180 updates, finite
+PASS  XA_eps0.50_f2.0_n1000_seed0: evaluation matches the checkpoint and code
+PASS  XB_eps0.50_f0.936_n1000_seed0: complete, 60 epochs, 6180 updates, finite
+PASS  XB_eps0.50_f0.936_n1000_seed0: evaluation matches the checkpoint and code
+PASS  XB_eps0.50_f0.936_n1000_seed0: produced by the collected code
+PASS  XB_eps0.50_f0.936_n1000_seed0: bias active in every training pass
+PASS  XB_eps0.50_f2.0_n1000_seed0: complete, 60 epochs, 6180 updates, finite
+PASS  XB_eps0.50_f2.0_n1000_seed0: evaluation matches the checkpoint and code
+PASS  XB_eps0.50_f2.0_n1000_seed0: produced by the collected code
+PASS  XB_eps0.50_f2.0_n1000_seed0: bias active in every training pass
+PASS  XC_eps0.50_f0.936_n1000_seed0: complete, 60 epochs, 6180 updates, finite
+PASS  XC_eps0.50_f0.936_n1000_seed0: evaluation matches the checkpoint and code
+PASS  XC_eps0.50_f0.936_n1000_seed0: produced by the collected code
+PASS  XC_eps0.50_f0.936_n1000_seed0: bias active in every training pass
+PASS  XC_eps0.50_f2.0_n1000_seed0: complete, 60 epochs, 6180 updates, finite
+PASS  XC_eps0.50_f2.0_n1000_seed0: evaluation matches the checkpoint and code
+PASS  XC_eps0.50_f2.0_n1000_seed0: produced by the collected code
+PASS  XC_eps0.50_f2.0_n1000_seed0: bias active in every training pass
+PASS  reused XD_eps0.50_f0.936_n1000_seed0: result.json and checkpoint unchanged since accepted
+PASS  XD_eps0.50_f0.936_n1000_seed0: complete, 60 epochs, 6180 updates, finite
+PASS  XD_eps0.50_f0.936_n1000_seed0: evaluation matches the checkpoint and code
+PASS  reused XD_eps0.50_f2.0_n1000_seed0: result.json and checkpoint unchanged since accepted
+PASS  XD_eps0.50_f2.0_n1000_seed0: complete, 60 epochs, 6180 updates, finite
+PASS  XD_eps0.50_f2.0_n1000_seed0: evaluation matches the checkpoint and code
+PASS  XE_eps0.50_f0.936_n1000_seed0: complete, 60 epochs, 6180 updates, finite
+PASS  XE_eps0.50_f0.936_n1000_seed0: evaluation matches the checkpoint and code
+PASS  XE_eps0.50_f0.936_n1000_seed0: produced by the collected code
+PASS  XE_eps0.50_f0.936_n1000_seed0: bias active in every training pass
+PASS  XE_eps0.50_f2.0_n1000_seed0: complete, 60 epochs, 6180 updates, finite
+PASS  XE_eps0.50_f2.0_n1000_seed0: evaluation matches the checkpoint and code
+PASS  XE_eps0.50_f2.0_n1000_seed0: produced by the collected code
+PASS  XE_eps0.50_f2.0_n1000_seed0: bias active in every training pass
+PASS  XF_eps0.50_f0.936_n1000_seed0: complete, 60 epochs, 6180 updates, finite
+PASS  XF_eps0.50_f0.936_n1000_seed0: evaluation matches the checkpoint and code
+PASS  XF_eps0.50_f0.936_n1000_seed0: produced by the collected code
+PASS  XF_eps0.50_f0.936_n1000_seed0: bias active in every training pass
+PASS  XF_eps0.50_f2.0_n1000_seed0: complete, 60 epochs, 6180 updates, finite
+PASS  XF_eps0.50_f2.0_n1000_seed0: evaluation matches the checkpoint and code
+PASS  XF_eps0.50_f2.0_n1000_seed0: produced by the collected code
+PASS  XF_eps0.50_f2.0_n1000_seed0: bias active in every training pass
+PASS  all planned runs are present and evaluated (12/12)
+PASS  identical backbone_sha256_at_init in all runs
+PASS  identical batch_order_sha256 in all runs
+PASS  identical pretrained_sha256 in all runs
+PASS  n_obs=1000: identical sensors
+PASS  PET: identical correction initialisation
+PASS  R-PET: identical correction initialisation
+      parameter counts left blank, the reused run did not record them: XA_eps0.50_f0.936_n1000_seed0, XA_eps0.50_f2.0_n1000_seed0, XD_eps0.50_f0.936_n1000_seed0, XD_eps0.50_f2.0_n1000_seed0
